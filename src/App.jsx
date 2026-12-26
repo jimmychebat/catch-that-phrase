@@ -3,7 +3,7 @@ import PHRASES from "./phrases.json";
 
 /* Categories and difficulties are derived from the data file. */
 const CATEGORIES = Object.keys(PHRASES);
-const DIFF_ORDER = ["Easy", "Medium", "Hard", "Advanced"];
+const DIFF_ORDER = ["Kids", "Easy", "Medium", "Hard", "Advanced"];
 const DIFFICULTIES = (() => {
   const found = new Set();
   CATEGORIES.forEach((c) => Object.keys(PHRASES[c]).forEach((d) => found.add(d)));
@@ -12,17 +12,18 @@ const DIFFICULTIES = (() => {
   return ordered;
 })();
 const DIFF_DESC = {
-  Easy: "Single common words — great for kids & casual play",
+  Kids: "For ages 8–11 — school, toys, and kid-world favorites",
+  Easy: "Single common words — great for casual play",
   Medium: "Familiar short phrases — the classic experience",
   Hard: "Idioms & trickier terms — for seasoned players",
   Advanced: "Obscure & expert-level — bragging rights only",
 };
 
 /* Lifetime Player Rating always uses these standard weights, in every mode. */
-const STD_WEIGHT = { Easy: 1, Medium: 1.25, Hard: 1.5, Advanced: 2 };
+const STD_WEIGHT = { Kids: 0.75, Easy: 1, Medium: 1.25, Hard: 1.5, Advanced: 2 };
 /* High Stakes mode: match points per correct, and skip penalty after the free one. */
-const HS_POINTS = { Easy: 1, Medium: 2, Hard: 3, Advanced: 5 };
-const HS_PENALTY = { Easy: 1, Medium: 1, Hard: 2, Advanced: 3 };
+const HS_POINTS = { Kids: 1, Easy: 1, Medium: 2, Hard: 3, Advanced: 5 };
+const HS_PENALTY = { Kids: 1, Easy: 1, Medium: 1, Hard: 2, Advanced: 3 };
 
 const MIN_SECONDS = 30;
 const MAX_SECONDS = 120;
@@ -71,6 +72,7 @@ const emptyPlayerStats = (name) => ({
   skips: 0, penaltyPoints: 0, clutch: 0,
   weightedPoints: 0, minutes: 0,
   gamesPlayed: 0, gamesWon: 0,
+  currentStreak: 0, bestStreak: 0,
   bestTurn: null,
 });
 const emptyDuoStats = (names) => ({
@@ -235,6 +237,7 @@ export default function App() {
   const [newName, setNewName] = useState("");
   const [lbTab, setLbTab] = useState("players");
   const [editingPlayer, setEditingPlayer] = useState(null); // { id, value }
+  const [profile, setProfile] = useState(null); // { id, from } — player profile screen
   const sounds = useSounds();
   const timeLeftRef = useRef(60);
   const turnRecRef = useRef({ correct: 0, skips: 0, penalized: 0, clutch: 0 });
@@ -416,13 +419,23 @@ export default function App() {
         const d = next.duos[key];
         d.turns += 1; d.minutes += minutes; d.weightedPoints += wPoints;
       }
+      const modeName = diffMode === "highstakes" ? "High Stakes" : diffMode === "handicap" ? "Handicap" : "Classic";
+      const stamp = {
+        giver: giver.name, guesser: guesser.name,
+        category: roundCategory, difficulty: activeDiff, date: today, mode: modeName,
+      };
       const rb = next.recordBook.bestTurn;
       if (!rb || rec.correct > rb.corrects) {
-        next.recordBook.bestTurn = {
-          corrects: rec.correct, giver: giver.name, guesser: guesser.name,
-          category: roundCategory, difficulty: activeDiff, date: today,
-          mode: diffMode === "highstakes" ? "High Stakes" : diffMode === "handicap" ? "Handicap" : "Classic",
-        };
+        next.recordBook.bestTurn = { corrects: rec.correct, ...stamp };
+      }
+      const turnPts = rec.correct * ptsPer - rec.penalized * penPer;
+      const rp = next.recordBook.bestPointsTurn;
+      if (turnPts > 0 && (!rp || turnPts > rp.points)) {
+        next.recordBook.bestPointsTurn = { points: turnPts, ...stamp };
+      }
+      const rc = next.recordBook.bestClutchTurn;
+      if (rec.clutch > 0 && (!rc || rec.clutch > rc.clutch)) {
+        next.recordBook.bestClutchTurn = { clutch: rec.clutch, ...stamp };
       }
       return next;
     });
@@ -531,8 +544,15 @@ export default function App() {
         team.players.forEach((p) => {
           if (p.guest) return;
           if (!next.players[p.id]) next.players[p.id] = emptyPlayerStats(p.name);
-          next.players[p.id].gamesPlayed += 1;
-          if (win) next.players[p.id].gamesWon += 1;
+          const sp = next.players[p.id];
+          sp.gamesPlayed += 1;
+          if (win) {
+            sp.gamesWon += 1;
+            sp.currentStreak = (sp.currentStreak ?? 0) + 1;
+            sp.bestStreak = Math.max(sp.bestStreak ?? 0, sp.currentStreak);
+          } else {
+            sp.currentStreak = 0;
+          }
         });
         if (!team.players.some((p) => p.guest)) {
           const key = duoKeyOf(team.players[0].id, team.players[1].id);
@@ -541,6 +561,15 @@ export default function App() {
           if (win) next.duos[key].gamesWon += 1;
         }
       });
+      const rg = next.recordBook?.bestGameScore;
+      const winnersLabel = teams.filter((t, i) => banked[i] === top && t.players[0] && t.players[1]).map(teamLabel).join(" & ");
+      if (winnersLabel && (!rg || top > rg.score)) {
+        next.recordBook.bestGameScore = {
+          score: top, team: winnersLabel,
+          mode: diffMode === "highstakes" ? "High Stakes" : diffMode === "handicap" ? "Handicap" : "Classic",
+          date: new Date().toISOString().slice(0, 10),
+        };
+      }
       return next;
     });
   }, [screen]); // eslint-disable-line
@@ -705,6 +734,7 @@ export default function App() {
     .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .diff-opt { background: rgba(243,250,255,0.06); border: 2px solid rgba(243,250,255,0.12); color: #D8ECFA;
       border-radius: 14px; padding: 14px 8px; font-size: 15px; font-weight: 900; cursor: pointer; font-family: 'Bungee', cursive; letter-spacing:.5px; }
+    .diff-opt.d-Kids.active { background: #9333EA; border-color: #C084FC; color: #fff; }
     .diff-opt.d-Easy.active { background: #17B368; border-color: #35E08A; color: #fff; }
     .diff-opt.d-Medium.active { background: #0E9DB8; border-color: #22D3EE; color: #fff; }
     .diff-opt.d-Hard.active { background: #E08A17; border-color: #FFC43D; color: #fff; }
@@ -712,9 +742,10 @@ export default function App() {
     .diff-desc { font-size: 12px; color: #8FB8D9; text-align: center; margin-top: 10px; min-height: 16px; }
     .hc-team { margin-bottom: 12px; }
     .hc-name { font-size: 14px; font-weight: 900; color: #fff; margin-bottom: 6px; }
-    .hc-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .hc-opts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
     .hc-opt { background: rgba(243,250,255,0.06); border: 2px solid rgba(243,250,255,0.12); color: #D8ECFA;
-      border-radius: 10px; padding: 8px 2px; font-size: 11.5px; font-weight: 900; cursor: pointer; font-family: inherit; }
+      border-radius: 10px; padding: 8px 1px; font-size: 10px; font-weight: 900; cursor: pointer; font-family: inherit; }
+    .hc-opt.d-Kids.sel { background: #9333EA; border-color: #C084FC; color: #fff; }
     .hc-opt.d-Easy.sel { background: #17B368; border-color: #35E08A; color: #fff; }
     .hc-opt.d-Medium.sel { background: #0E9DB8; border-color: #22D3EE; color: #fff; }
     .hc-opt.d-Hard.sel { background: #E08A17; border-color: #FFC43D; color: #fff; }
@@ -724,6 +755,7 @@ export default function App() {
       border-radius: 14px; padding: 12px 8px; cursor: pointer; font-family: inherit; text-align: center; }
     .hs-opt .hs-name { font-family: 'Bungee'; font-size: 14px; }
     .hs-opt .hs-pts { font-size: 11px; font-weight: 700; opacity: .85; margin-top: 3px; }
+    .hs-opt.d-Kids.sel { background: #9333EA; border-color: #C084FC; color: #fff; }
     .hs-opt.d-Easy.sel { background: #17B368; border-color: #35E08A; color: #fff; }
     .hs-opt.d-Medium.sel { background: #0E9DB8; border-color: #22D3EE; color: #fff; }
     .hs-opt.d-Hard.sel { background: #E08A17; border-color: #FFC43D; color: #fff; }
@@ -754,6 +786,7 @@ export default function App() {
       min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .giver-btn.sel { background: #A3E635; border-color: #A3E635; color: #0A2540; }
     .mini-diff { font-size: 10px; font-weight: 900; letter-spacing: .5px; border-radius: 6px; padding: 2px 7px; margin-left: 8px; vertical-align: middle; }
+    .mini-diff.d-Kids { background: rgba(192,132,252,.2); color: #C084FC; }
     .mini-diff.d-Easy { background: rgba(53,224,138,.18); color: #35E08A; }
     .mini-diff.d-Medium { background: rgba(34,211,238,.18); color: #22D3EE; }
     .mini-diff.d-Hard { background: rgba(255,196,61,.18); color: #FFC43D; }
@@ -838,6 +871,14 @@ export default function App() {
     .lb-row:last-child { border-bottom: none; }
     .lb-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
     .lb-name { font-size: 16px; font-weight: 900; color: #fff; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-name-btn { background: none; border: none; font-family: inherit; font-size: 16px; font-weight: 900; color: #fff;
+      cursor: pointer; padding: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+    .lb-name-btn .chev { color: #8FB8D9; font-weight: 700; margin-left: 6px; font-size: 13px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-tile { background: rgba(243,250,255,0.05); border: 1px solid rgba(243,250,255,0.1); border-radius: 14px;
+      padding: 12px; text-align: center; }
+    .stat-big { font-family: 'Bungee'; font-size: 21px; color: #A3E635; }
+    .stat-lab { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #8FB8D9; margin-top: 3px; }
     .lb-rank { color: #A3E635; font-family: 'Bungee'; margin-right: 8px; font-size: 14px; }
     .lb-rating { font-family: 'Bungee'; font-size: 20px; color: #A3E635; flex-shrink: 0; }
     .lb-rating.unranked { color: #6E95B5; font-size: 12px; font-family: 'Archivo'; font-weight: 700; }
@@ -1071,8 +1112,110 @@ export default function App() {
         </div>
       )}
 
+      {/* ================= PLAYER PROFILE ================= */}
+      {profile && (() => {
+        const p = stats.players[profile.id];
+        const rosterP = roster.players.find((r) => r.id === profile.id);
+        const name = p?.name || rosterP?.name || "Player";
+        const back = () => setProfile(null);
+        if (!p) {
+          return (
+            <>
+              <div className="wiz-head">
+                <button className="back-btn" onClick={back} aria-label="Back">←</button>
+                <div className="wiz-title">{name}</div>
+              </div>
+              <div className="small-note">No games on record yet — stats appear after their first turn.</div>
+              <button className="big-btn" onClick={back}>BACK</button>
+            </>
+          );
+        }
+        const turns = p.giverTurns + p.guesserTurns;
+        const rating = p.minutes > 0 ? p.weightedPoints / p.minutes : 0;
+        const winPct = p.gamesPlayed > 0 ? Math.round((p.gamesWon / p.gamesPlayed) * 100) : 0;
+        const avgG = p.giverTurns > 0 ? (p.giverCorrects / p.giverTurns).toFixed(1) : "—";
+        const avgU = p.guesserTurns > 0 ? (p.guesserCorrects / p.guesserTurns).toFixed(1) : "—";
+        const myDuos = Object.entries(stats.duos).filter(([k]) => k.split("|").includes(profile.id));
+        return (
+          <>
+            <div className="wiz-head">
+              <button className="back-btn" onClick={back} aria-label="Back">←</button>
+              <div className="wiz-title">{name}</div>
+            </div>
+
+            <div className="panel">
+              <div className="label">Overview</div>
+              <div className="stat-grid">
+                <div className="stat-tile">
+                  <div className="stat-big">{turns >= RATING_MIN_TURNS ? fmtRate(rating) : "—"}</div>
+                  <div className="stat-lab">{turns >= RATING_MIN_TURNS ? "Rating (pts/min)" : `${RATING_MIN_TURNS - turns} turns to rank`}</div>
+                </div>
+                <div className="stat-tile">
+                  <div className="stat-big">{turns}</div>
+                  <div className="stat-lab">Turns played</div>
+                </div>
+                <div className="stat-tile">
+                  <div className="stat-big">{p.gamesWon}/{p.gamesPlayed}</div>
+                  <div className="stat-lab">Games won ({winPct}%)</div>
+                </div>
+                <div className="stat-tile">
+                  <div className="stat-big">{p.currentStreak ?? 0} / {p.bestStreak ?? 0}</div>
+                  <div className="stat-lab">Streak now / best</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="panel">
+              <div className="label">🎤 Giving clues</div>
+              <div className="stat-grid">
+                <div className="stat-tile"><div className="stat-big">{p.giverCorrects}</div><div className="stat-lab">Correct in {p.giverTurns} turn{p.giverTurns === 1 ? "" : "s"}</div></div>
+                <div className="stat-tile"><div className="stat-big">{avgG}</div><div className="stat-lab">Avg per turn</div></div>
+              </div>
+            </div>
+
+            <div className="panel">
+              <div className="label">👂 Guessing</div>
+              <div className="stat-grid">
+                <div className="stat-tile"><div className="stat-big">{p.guesserCorrects}</div><div className="stat-lab">Correct in {p.guesserTurns} turn{p.guesserTurns === 1 ? "" : "s"}</div></div>
+                <div className="stat-tile"><div className="stat-big">{avgU}</div><div className="stat-lab">Avg per turn</div></div>
+              </div>
+            </div>
+
+            <div className="panel">
+              <div className="label">The fine print</div>
+              <div className="stat-grid">
+                <div className="stat-tile"><div className="stat-big">{p.clutch}</div><div className="stat-lab">⚡ Clutch answers</div></div>
+                <div className="stat-tile"><div className="stat-big">{p.skips}</div><div className="stat-lab">Skips (−{p.penaltyPoints} pts)</div></div>
+              </div>
+              {p.bestTurn && (
+                <div className="small-note" style={{ textAlign: "left" }}>
+                  🔥 Personal best: {p.bestTurn.corrects} correct in one turn as {p.bestTurn.role} with {p.bestTurn.partner} — {p.bestTurn.category} · {p.bestTurn.difficulty} · {p.bestTurn.date}
+                </div>
+              )}
+            </div>
+
+            {myDuos.length > 0 && (
+              <div className="panel">
+                <div className="label">Duos</div>
+                {myDuos.map(([k, d]) => (
+                  <div className="lb-row" key={k}>
+                    <div className="lb-top">
+                      <span className="lb-name">{d.names.join(" & ")}</span>
+                      <span className="lb-rating">{d.minutes > 0 ? fmtRate(d.weightedPoints / d.minutes) : "—"}</span>
+                    </div>
+                    <div className="lb-sub">{d.turns} turn{d.turns === 1 ? "" : "s"} together · 🏆 {d.gamesWon}/{d.gamesPlayed} games won</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <button className="big-btn" onClick={back}>BACK</button>
+          </>
+        );
+      })()}
+
       {/* ================= PLAYERS (roster management) ================= */}
-      {screen === "players" && (
+      {screen === "players" && !profile && (
         <>
           <div className="wiz-head">
             <button className="back-btn" onClick={() => setScreen("title")} aria-label="Back to title">←</button>
@@ -1098,7 +1241,8 @@ export default function App() {
                     </div>
                   ) : (
                     <div className="lb-top">
-                      <span className="lb-name">{p.name}</span>
+                      <button className="lb-name-btn" onClick={() => setProfile({ id: p.id, from: "players" })}
+                        aria-label={`View ${p.name}'s stats`}>{p.name}<span className="chev">›</span></button>
                       <span style={{ display: "flex", gap: 8, flexShrink: 0 }}>
                         <button className="pencil-btn" onClick={() => setEditingPlayer({ id: p.id, value: p.name })}
                           aria-label={`Rename ${p.name}`}>✏️</button>
@@ -1275,7 +1419,7 @@ export default function App() {
       )}
 
       {/* ================= LEADERBOARD ================= */}
-      {screen === "leaderboard" && (
+      {screen === "leaderboard" && !profile && (
         <>
           <div className="wiz-head">
             <button className="back-btn" onClick={() => setScreen("title")} aria-label="Back to title">←</button>
@@ -1294,9 +1438,10 @@ export default function App() {
               {rankedPlayers.map((p, idx) => (
                 <div className="lb-row" key={p.id}>
                   <div className="lb-top">
-                    <span className="lb-name">
-                      {p.qualified && <span className="lb-rank">#{idx + 1}</span>}{p.name}
-                    </span>
+                    <button className="lb-name-btn" onClick={() => setProfile({ id: p.id, from: "leaderboard" })}
+                      aria-label={`View ${p.name}'s stats`}>
+                      {p.qualified && <span className="lb-rank">#{idx + 1}</span>}{p.name}<span className="chev">›</span>
+                    </button>
                     {p.qualified
                       ? <span className="lb-rating">{fmtRate(p.rating)}</span>
                       : <span className="lb-rating unranked">{RATING_MIN_TURNS - p.turns} turns to rank</span>}
@@ -1353,16 +1498,53 @@ export default function App() {
           {lbTab === "records" && (
             <div className="panel">
               <div className="label">Record book</div>
-              {!stats.recordBook.bestTurn && <div className="small-note">No records yet — set one tonight.</div>}
+              {!stats.recordBook.bestTurn && !stats.recordBook.bestPointsTurn && !stats.recordBook.bestGameScore && !stats.recordBook.bestClutchTurn && (
+                <div className="small-note">No records yet — set one tonight.</div>
+              )}
               {stats.recordBook.bestTurn && (
                 <div className="lb-row">
                   <div className="lb-top">
-                    <span className="lb-name">🔥 Best turn ever</span>
+                    <span className="lb-name">🔥 Best turn</span>
                     <span className="lb-rating">{stats.recordBook.bestTurn.corrects}</span>
                   </div>
                   <div className="lb-sub">
-                    correct in one turn — {stats.recordBook.bestTurn.giver} giving to {stats.recordBook.bestTurn.guesser}<br />
+                    most correct in one turn — {stats.recordBook.bestTurn.giver} giving to {stats.recordBook.bestTurn.guesser}<br />
                     {stats.recordBook.bestTurn.category} · {stats.recordBook.bestTurn.difficulty} · {stats.recordBook.bestTurn.mode} · {stats.recordBook.bestTurn.date}
+                  </div>
+                </div>
+              )}
+              {stats.recordBook.bestPointsTurn && (
+                <div className="lb-row">
+                  <div className="lb-top">
+                    <span className="lb-name">💰 Richest turn</span>
+                    <span className="lb-rating">{stats.recordBook.bestPointsTurn.points}</span>
+                  </div>
+                  <div className="lb-sub">
+                    most points in one turn — {stats.recordBook.bestPointsTurn.giver} giving to {stats.recordBook.bestPointsTurn.guesser}<br />
+                    {stats.recordBook.bestPointsTurn.category} · {stats.recordBook.bestPointsTurn.difficulty} · {stats.recordBook.bestPointsTurn.mode} · {stats.recordBook.bestPointsTurn.date}
+                  </div>
+                </div>
+              )}
+              {stats.recordBook.bestGameScore && (
+                <div className="lb-row">
+                  <div className="lb-top">
+                    <span className="lb-name">🏔️ Highest game score</span>
+                    <span className="lb-rating">{stats.recordBook.bestGameScore.score}</span>
+                  </div>
+                  <div className="lb-sub">
+                    by {stats.recordBook.bestGameScore.team} · {stats.recordBook.bestGameScore.mode} · {stats.recordBook.bestGameScore.date}
+                  </div>
+                </div>
+              )}
+              {stats.recordBook.bestClutchTurn && (
+                <div className="lb-row">
+                  <div className="lb-top">
+                    <span className="lb-name">⚡ Most clutch turn</span>
+                    <span className="lb-rating">{stats.recordBook.bestClutchTurn.clutch}</span>
+                  </div>
+                  <div className="lb-sub">
+                    answers in the final {CLUTCH_WINDOW} seconds — {stats.recordBook.bestClutchTurn.giver} giving to {stats.recordBook.bestClutchTurn.guesser}<br />
+                    {stats.recordBook.bestClutchTurn.category} · {stats.recordBook.bestClutchTurn.difficulty} · {stats.recordBook.bestClutchTurn.mode} · {stats.recordBook.bestClutchTurn.date}
                   </div>
                 </div>
               )}
