@@ -229,11 +229,12 @@ export default function App() {
   const [count, setCount] = useState(3);
   const [phraseKey, setPhraseKey] = useState(0);
   const [recycledNote, setRecycledNote] = useState(false);
-  const [confirmAction, setConfirmAction] = useState(null);
+  const [confirmAction, setConfirmAction] = useState(null); // "restart" | "end" | "resetstats" | {kind:"removeplayer",id,name}
   const [editScores, setEditScores] = useState(false);
   const [picker, setPicker] = useState(null);
   const [newName, setNewName] = useState("");
   const [lbTab, setLbTab] = useState("players");
+  const [editingPlayer, setEditingPlayer] = useState(null); // { id, value }
   const sounds = useSounds();
   const timeLeftRef = useRef(60);
   const turnRecRef = useRef({ correct: 0, skips: 0, penalized: 0, clutch: 0 });
@@ -581,6 +582,48 @@ export default function App() {
   };
   const setFirstGiver = (ti, idx) =>
     setTeams((prev) => prev.map((t, i) => (i === ti ? { ...t, firstGiver: idx } : t)));
+  /* rename a roster player everywhere: roster, team slots, lifetime stats, duo labels, records */
+  const renamePlayer = (id, raw) => {
+    const name = raw.trim().slice(0, 18);
+    const old = roster.players.find((p) => p.id === id)?.name;
+    if (!name || !old || name === old) { setEditingPlayer(null); return; }
+    setRoster((r) => ({ players: r.players.map((p) => (p.id === id ? { ...p, name } : p)) }));
+    setTeams((ts) => ts.map((t) => ({ ...t, players: t.players.map((p) => (p && p.id === id ? { ...p, name } : p)) })));
+    setStats((prev) => {
+      const next = JSON.parse(JSON.stringify(prev));
+      if (next.players[id]) next.players[id].name = name;
+      for (const key in next.duos) {
+        if (key.split("|").includes(id)) {
+          next.duos[key].names = next.duos[key].names.map((n) => (n === old ? name : n)).sort();
+        }
+      }
+      for (const pid in next.players) {
+        const bt = next.players[pid].bestTurn;
+        if (bt && bt.partner === old) bt.partner = name;
+      }
+      const rb = next.recordBook.bestTurn;
+      if (rb) {
+        if (rb.giver === old) rb.giver = name;
+        if (rb.guesser === old) rb.guesser = name;
+      }
+      return next;
+    });
+    setEditingPlayer(null);
+  };
+  /* remove a roster player: roster entry, team slots, lifetime stats and duos */
+  const removePlayer = (id) => {
+    setRoster((r) => ({ players: r.players.filter((p) => p.id !== id) }));
+    setTeams((ts) => ts.map((t) => ({ ...t, players: t.players.map((p) => (p && p.id === id ? null : p)) })));
+    setStats((prev) => {
+      const next = JSON.parse(JSON.stringify(prev));
+      delete next.players[id];
+      for (const key of Object.keys(next.duos)) {
+        if (key.split("|").includes(id)) delete next.duos[key];
+      }
+      return next;
+    });
+    setConfirmAction(null);
+  };
   const setTeamDiff = (i, diff) => setTeams((t) => t.map((tm, j) => (j === i ? { ...tm, diff } : tm)));
   const setTeamHsDiff = (i, diff) => setTeams((t) => t.map((tm, j) => (j === i ? { ...tm, hsDiff: diff } : tm)));
   const addTeam = () => setTeams((t) => (t.length < 6 ? [...t, makeTeam()] : t));
@@ -898,29 +941,28 @@ export default function App() {
       <style>{css}</style>
 
       {/* ================= CONFIRM DIALOG ================= */}
-      {confirmAction && (
-        <div className="confirm-overlay" onClick={() => setConfirmAction(null)}>
-          <div className="confirm-box" onClick={(e) => e.stopPropagation()}>
-            <div className="confirm-title">
-              {confirmAction === "restart" ? "Restart game?" : confirmAction === "end" ? "End game?" : "Reset all stats?"}
-            </div>
-            <div className="confirm-text">
-              {confirmAction === "restart"
-                ? "Scores reset to zero and the game starts over at Round 1 with the same teams and settings."
-                : confirmAction === "end"
-                ? "The game ends and you'll go back to the title screen. Turn stats already played are kept, but no game win is awarded."
-                : "Every leaderboard, record, and lifetime stat is permanently erased. The player roster is kept. This cannot be undone."}
-            </div>
-            <div className="confirm-row">
-              <button className="confirm-btn confirm-cancel" onClick={() => setConfirmAction(null)}>Cancel</button>
-              <button className="confirm-btn confirm-go"
-                onClick={() => (confirmAction === "restart" ? beginGame() : confirmAction === "end" ? endToTitle() : resetStats())}>
-                {confirmAction === "restart" ? "Restart" : confirmAction === "end" ? "End game" : "Reset stats"}
-              </button>
+      {confirmAction && (() => {
+        const ca = typeof confirmAction === "string" ? { kind: confirmAction } : confirmAction;
+        const copy = {
+          restart: ["Restart game?", "Scores reset to zero and the game starts over at Round 1 with the same teams and settings.", "Restart", beginGame],
+          end: ["End game?", "The game ends and you'll go back to the title screen. Turn stats already played are kept, but no game win is awarded.", "End game", endToTitle],
+          resetstats: ["Reset all stats?", "Every leaderboard, record, and lifetime stat is permanently erased. The player roster is kept. This cannot be undone.", "Reset stats", resetStats],
+          removeplayer: [`Remove ${ca.name}?`, "They come off the roster and their lifetime stats, duo records, and leaderboard spots are permanently erased. This cannot be undone.", "Remove", () => removePlayer(ca.id)],
+        }[ca.kind];
+        if (!copy) return null;
+        return (
+          <div className="confirm-overlay" onClick={() => setConfirmAction(null)}>
+            <div className="confirm-box" onClick={(e) => e.stopPropagation()}>
+              <div className="confirm-title">{copy[0]}</div>
+              <div className="confirm-text">{copy[1]}</div>
+              <div className="confirm-row">
+                <button className="confirm-btn confirm-cancel" onClick={() => setConfirmAction(null)}>Cancel</button>
+                <button className="confirm-btn confirm-go" onClick={copy[3]}>{copy[2]}</button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* ================= PLAYER PICKER ================= */}
       {picker && (
@@ -957,7 +999,8 @@ export default function App() {
               ))}
               <button className="pick-item"
                 onClick={() => {
-                  const name = (newName.trim() || "Guest").slice(0, 18);
+                  const guestCount = teams.flatMap((t) => t.players).filter((p) => p && p.guest).length;
+                  const name = (newName.trim() || `Guest ${guestCount + 1}`).slice(0, 18);
                   assignPlayer(picker.teamIdx, picker.slot, { id: newId("g"), name, guest: true });
                 }}>
                 👤 Play as guest{newName.trim() ? ` — "${newName.trim()}"` : ""}
@@ -1022,8 +1065,62 @@ export default function App() {
           <button className="secondary-btn" onClick={() => { setLbTab("players"); setScreen("leaderboard"); }}>🏆 LEADERBOARDS</button>
           <div style={{ marginTop: 16 }}>
             <button className="link-btn" onClick={() => setScreen("howto")}>How to play</button>
+            {" · "}
+            <button className="link-btn" onClick={() => { setEditingPlayer(null); setScreen("players"); }}>👥 Manage players</button>
           </div>
         </div>
+      )}
+
+      {/* ================= PLAYERS (roster management) ================= */}
+      {screen === "players" && (
+        <>
+          <div className="wiz-head">
+            <button className="back-btn" onClick={() => setScreen("title")} aria-label="Back to title">←</button>
+            <div className="wiz-title">👥 Players</div>
+          </div>
+          <div className="panel">
+            <div className="label">Roster — {roster.players.length} player{roster.players.length === 1 ? "" : "s"}</div>
+            {roster.players.length === 0 && (
+              <div className="small-note" style={{ marginTop: 0 }}>No players yet — they're added when you build teams.</div>
+            )}
+            {roster.players.map((p) => {
+              const s = stats.players[p.id];
+              const turns = s ? s.giverTurns + s.guesserTurns : 0;
+              const editing = editingPlayer?.id === p.id;
+              return (
+                <div className="lb-row" key={p.id}>
+                  {editing ? (
+                    <div className="new-row" style={{ marginBottom: 0 }}>
+                      <input className="new-input" value={editingPlayer.value} maxLength={18} autoFocus
+                        onChange={(e) => setEditingPlayer({ id: p.id, value: e.target.value })}
+                        onKeyDown={(e) => { if (e.key === "Enter") renamePlayer(p.id, editingPlayer.value); }} />
+                      <button className="add-btn" onClick={() => renamePlayer(p.id, editingPlayer.value)}>Save</button>
+                    </div>
+                  ) : (
+                    <div className="lb-top">
+                      <span className="lb-name">{p.name}</span>
+                      <span style={{ display: "flex", gap: 8, flexShrink: 0 }}>
+                        <button className="pencil-btn" onClick={() => setEditingPlayer({ id: p.id, value: p.name })}
+                          aria-label={`Rename ${p.name}`}>✏️</button>
+                        <button className="pencil-btn" onClick={() => setConfirmAction({ kind: "removeplayer", id: p.id, name: p.name })}
+                          aria-label={`Remove ${p.name}`}>🗑️</button>
+                      </span>
+                    </div>
+                  )}
+                  <div className="lb-sub">
+                    {s
+                      ? <>{turns} turn{turns === 1 ? "" : "s"} · 🎤 {s.giverCorrects} / 👂 {s.guesserCorrects} correct · 🏆 {s.gamesWon}/{s.gamesPlayed} games</>
+                      : "No games played yet"}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="small-note" style={{ maxWidth: 400 }}>
+            Renaming keeps all stats and records — they follow the player. Removing erases their stats for good. Guests never appear here.
+          </div>
+          <button className="big-btn" onClick={() => setScreen("title")}>BACK</button>
+        </>
       )}
 
       {/* ================= WIZARD STEP 1 — GAME TYPE ================= */}
