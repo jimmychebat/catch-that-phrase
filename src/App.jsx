@@ -30,11 +30,19 @@ const RATING_MIN_TURNS = 10;
 const DUO_MIN_TURNS = 6;
 const CLUTCH_WINDOW = 10; // seconds
 
+const GAME_TYPES = [
+  { id: "same", name: "Classic", desc: "One difficulty for everyone. The classic race against the clock." },
+  { id: "handicap", name: "Handicap", desc: "Each team plays its own difficulty. Level the playing field." },
+  { id: "highstakes", name: "High Stakes", desc: "Pick your difficulty every turn. Harder words = more points. Easy 1 · Medium 2 · Hard 3 · Advanced 5." },
+];
+
 /* ============================= PERSISTENCE ============================= */
 const USED_KEY = "ctp_used_v1";
-const SETTINGS_KEY = "ctp_settings_v3";
+const SETTINGS_KEY = "ctp_settings_v4";
+const OLD_SETTINGS_KEY = "ctp_settings_v3";
 const ROSTER_KEY = "ctp_roster_v1";
 const STATS_KEY = "ctp_stats_v1";
+const HOWTO_KEY = "fm_howto_seen_v1";
 
 const loadJSON = (key, fallback) => {
   try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
@@ -63,7 +71,7 @@ const emptyPlayerStats = (name) => ({
   skips: 0, penaltyPoints: 0, clutch: 0,
   weightedPoints: 0, minutes: 0,
   gamesPlayed: 0, gamesWon: 0,
-  bestTurn: null, // { corrects, category, difficulty, partner, date }
+  bestTurn: null,
 });
 const emptyDuoStats = (names) => ({
   names,
@@ -73,11 +81,11 @@ const emptyDuoStats = (names) => ({
 const duoKeyOf = (a, b) => [a, b].sort().join("|");
 
 const makeTeam = () => ({
-  players: [null, null], // { id, name, guest }
+  players: [null, null],
   firstGiver: 0,
   score: 0,
-  diff: "Medium",    // handicap mode
-  hsDiff: "Medium",  // high stakes current pick
+  diff: "Medium",
+  hsDiff: "Medium",
 });
 
 /* ============================= SOUND ============================= */
@@ -116,8 +124,9 @@ function useSounds() {
     unlock: () => { try { getCtx(); if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(""); window.speechSynthesis.speak(u); } } catch (e) {} },
     correct: () => { try { tone(660, 0, 0.09, "square", 0.1); tone(990, 0.09, 0.14, "square", 0.1); } catch (e) {} },
     skip: () => { try { tone(220, 0, 0.16, "sawtooth", 0.09); } catch (e) {} },
+    /* alternating tick / tock; louder & sharper in the final 10 seconds */
     tickTock: (high, urgent) => {
-      try { tone(high ? 1680 : 1120, 0, 0.035, "square", urgent ? 0.1 : 0.055); } catch (e) {}
+      try { tone(high ? 1680 : 1120, 0, 0.04, "square", urgent ? 0.14 : 0.08); } catch (e) {}
     },
     countBeep: (n) => {
       try {
@@ -133,9 +142,9 @@ function useSounds() {
     },
     alarm: () => {
       try {
-        for (let i = 0; i < 3; i++) {
-          tone(415, i * 0.42, 0.32, "sawtooth", 0.16);
-          tone(311, i * 0.42, 0.32, "square", 0.12);
+        for (let i = 0; i < 4; i++) {
+          tone(415, i * 0.4, 0.3, "sawtooth", 0.24);
+          tone(311, i * 0.4, 0.3, "square", 0.18);
         }
       } catch (e) {}
       speak("Time's up!", 1.1);
@@ -150,6 +159,24 @@ const fmtRate = (r) => (Math.round(r * 10) / 10).toFixed(1);
 const teamLabel = (t) =>
   t.players[0] && t.players[1] ? `${t.players[0].name} & ${t.players[1].name}` : "Pick 2 players";
 
+/* ============================= BRAND MARK ============================= */
+/* The Fumble Mumble stopwatch-F: crown, zero marker, cyan ring, lime arc,
+   tapered "!" stem as the F's spine, cyan arms. */
+const Mark = ({ size = 120, marker = "#F3FAFF", ring = "#22D3EE", arc = "#A3E635", stem = "#A3E635", arms = "#22D3EE", label }) => (
+  <svg width={size} height={size} viewBox="0 0 132 132"
+    role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+    <circle cx="66" cy="68" r="50" stroke={ring} strokeWidth="11" fill="none" />
+    <circle cx="66" cy="68" r="50" stroke={arc} strokeWidth="11" fill="none"
+      strokeLinecap="round" strokeDasharray="110 204" transform="rotate(-90 66 68)" />
+    <circle cx="66" cy="18" r="7" fill={marker} />
+    <rect x="56" y="1" width="20" height="8" rx="4" fill={ring} />
+    <path d="M48 41 L56 41 Q60 41 59.7 45 L58.2 70 Q58 75 52 75 Q46 75 45.8 70 L44.3 45 Q44 41 48 41 Z" fill={stem} />
+    <rect x="45.5" y="82" width="13" height="13" rx="4.5" fill={stem} />
+    <path d="M65 41 L84 41 Q89 41 89 46 Q89 51 84 51 L65 52 Z" fill={arms} />
+    <path d="M65 60 L77 60 Q82 60 82 64.5 Q82 69 77 69 L65 70 Z" fill={arms} />
+  </svg>
+);
+
 /* ============================= APP ============================= */
 export default function App() {
   /* ---------- persistent stores ---------- */
@@ -158,9 +185,11 @@ export default function App() {
   useEffect(() => { saveJSON(ROSTER_KEY, roster); }, [roster]);
   useEffect(() => { saveJSON(STATS_KEY, stats); }, [stats]);
 
-  /* ---------- settings ---------- */
-  const saved = loadJSON(SETTINGS_KEY, null);
-  const [screen, setScreen] = useState("setup"); // setup | leaderboard | preturn | countdown | play | turnend | final
+  /* ---------- settings (migrates from the previous version's key) ---------- */
+  const saved = loadJSON(SETTINGS_KEY, null) || loadJSON(OLD_SETTINGS_KEY, null);
+  const [screen, setScreen] = useState(() => {
+    try { return localStorage.getItem(HOWTO_KEY) ? "title" : "howto"; } catch (e) { return "title"; }
+  });
   const [teams, setTeams] = useState(() => {
     if (saved?.teams?.length >= 2) {
       return saved.teams.map((t) => ({
@@ -184,6 +213,7 @@ export default function App() {
   const [diffMode, setDiffMode] = useState(
     ["same", "handicap", "highstakes"].includes(saved?.diffMode) ? saved.diffMode : "same"
   );
+  const [tickOn, setTickOn] = useState(saved?.tickOn ?? true);
 
   /* ---------- game state ---------- */
   const [round, setRound] = useState(1);
@@ -199,9 +229,9 @@ export default function App() {
   const [count, setCount] = useState(3);
   const [phraseKey, setPhraseKey] = useState(0);
   const [recycledNote, setRecycledNote] = useState(false);
-  const [confirmAction, setConfirmAction] = useState(null); // "restart" | "end" | "resetstats"
+  const [confirmAction, setConfirmAction] = useState(null);
   const [editScores, setEditScores] = useState(false);
-  const [picker, setPicker] = useState(null); // { teamIdx, slot }
+  const [picker, setPicker] = useState(null);
   const [newName, setNewName] = useState("");
   const [lbTab, setLbTab] = useState("players");
   const sounds = useSounds();
@@ -209,7 +239,6 @@ export default function App() {
   const turnRecRef = useRef({ correct: 0, skips: 0, penalized: 0, clutch: 0 });
   const gameRef = useRef({ players: {}, committed: true });
 
-  /* difficulty in effect for the team currently playing */
   const activeDiff =
     diffMode === "handicap" ? (teams[teamIdx]?.diff || "Medium")
     : diffMode === "highstakes" ? (teams[teamIdx]?.hsDiff || "Medium")
@@ -222,13 +251,12 @@ export default function App() {
   const curGiver = curTeam?.players[giverIdxOf(curTeam, round)];
   const curGuesser = curTeam?.players[1 - giverIdxOf(curTeam, round)];
 
-  /* persist settings */
   useEffect(() => {
     saveJSON(SETTINGS_KEY, {
       teams: teams.map((t) => ({ players: t.players, firstGiver: t.firstGiver, diff: t.diff, hsDiff: t.hsDiff })),
-      totalRounds, turnSeconds, difficulty, diffMode,
+      totalRounds, turnSeconds, difficulty, diffMode, tickOn,
     });
-  }, [teams, totalRounds, turnSeconds, difficulty, diffMode]);
+  }, [teams, totalRounds, turnSeconds, difficulty, diffMode, tickOn]);
   useEffect(() => { saveUsed(usedPhrases); }, [usedPhrases]);
 
   const totalPhraseCount = CATEGORIES.reduce(
@@ -262,7 +290,6 @@ export default function App() {
     });
   }, [roundCategory, activeDiff, drawPhrase]);
 
-  /* ---------- round / category setup ---------- */
   const pickRandomCategory = useCallback((exclude) => {
     let pool = CATEGORIES.filter((c) => !exclude.includes(c));
     if (pool.length === 0) pool = CATEGORIES.slice();
@@ -283,11 +310,16 @@ export default function App() {
     setScreen("preturn");
   };
 
-  const endToSetup = () => {
+  const endToTitle = () => {
     setEditScores(false); setConfirmAction(null);
     setRound(1); setTeamIdx(0);
     gameRef.current.committed = true; // abandoned games award no wins
-    setScreen("setup");
+    setScreen("title");
+  };
+
+  const dismissHowto = () => {
+    try { localStorage.setItem(HOWTO_KEY, "1"); } catch (e) {}
+    setScreen("title");
   };
 
   const shuffleCategory = () => {
@@ -341,11 +373,10 @@ export default function App() {
     const guesser = team.players[1 - gIdx];
     const rec = turnRecRef.current;
     const w = STD_WEIGHT[activeDiff] || 1;
-    const wPoints = rec.correct * w - rec.penalized; // standard weighting in every mode
+    const wPoints = rec.correct * w - rec.penalized;
     const minutes = turnSeconds / 60;
     const today = new Date().toISOString().slice(0, 10);
 
-    /* per-game accumulation (guests included — they can be Game MVP) */
     const g = gameRef.current;
     [giver, guesser].forEach((p) => {
       if (!g.players[p.id]) g.players[p.id] = { name: p.name, weightedPoints: 0, minutes: 0, corrects: 0 };
@@ -354,7 +385,6 @@ export default function App() {
       g.players[p.id].corrects += rec.correct;
     });
 
-    /* lifetime stats (roster players only) */
     setStats((prev) => {
       const next = JSON.parse(JSON.stringify(prev));
       const touch = (p) => {
@@ -404,7 +434,8 @@ export default function App() {
       setTimeLeft((t) => {
         const nt = t - 1;
         timeLeftRef.current = nt;
-        if (nt <= 5 && nt > 0) sounds.countdownVoice(nt);
+        /* spoken countdown only when the ticker is off — the frantic tick carries the warning otherwise */
+        if (!tickOn && nt <= 5 && nt > 0) sounds.countdownVoice(nt);
         if (nt <= 0) {
           clearInterval(iv);
           sounds.alarm();
@@ -418,9 +449,9 @@ export default function App() {
     return () => clearInterval(iv);
   }, [screen]); // eslint-disable-line
 
-  /* ---------- accelerating tick-tock, runs the whole turn ---------- */
+  /* ---------- accelerating tick-tock, runs the whole turn when enabled ---------- */
   useEffect(() => {
-    if (screen !== "play") return;
+    if (screen !== "play" || !tickOn) return;
     let stopped = false;
     let alt = false;
     let timer = null;
@@ -440,7 +471,7 @@ export default function App() {
     };
     timer = setTimeout(loop, 250);
     return () => { stopped = true; if (timer) clearTimeout(timer); };
-  }, [screen, turnSeconds]); // eslint-disable-line
+  }, [screen, turnSeconds, tickOn]); // eslint-disable-line
 
   const handleCorrect = () => {
     sounds.correct();
@@ -577,7 +608,6 @@ export default function App() {
   ];
   const shameRows = [...playerRows].sort((a, b) => b.skips - a.skips || b.penaltyPoints - a.penaltyPoints);
 
-  /* game MVP (this game) */
   const mvp = (() => {
     const entries = Object.values(gameRef.current.players).filter((p) => p.minutes > 0);
     if (entries.length === 0) return null;
@@ -589,199 +619,239 @@ export default function App() {
   const css = `
     @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Archivo:wght@500;700;900&display=swap');
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body { background: #0e0c26; }
-    .cp-root {
+    body { background: #061728; }
+    .fm-root {
       min-height: 100vh; min-height: 100dvh; width: 100%;
-      background: radial-gradient(1200px 800px at 50% -10%, #2b2564 0%, #17143a 45%, #0e0c26 100%);
-      color: #F4F2FF; font-family: 'Archivo', system-ui, sans-serif;
+      background: radial-gradient(1200px 800px at 50% -10%, #14406B 0%, #0A2540 45%, #061728 100%);
+      color: #F3FAFF; font-family: 'Archivo', system-ui, sans-serif;
       display: flex; flex-direction: column; align-items: center;
       padding: 20px 16px 40px; position: relative; overflow-x: hidden;
     }
-    .cp-logo { font-family: 'Bungee', cursive; font-size: clamp(26px, 6vw, 40px); letter-spacing: 1px;
-      color: #FFD23F; text-shadow: 0 3px 0 #B8860B, 0 6px 18px rgba(0,0,0,.45); text-align:center; }
-    .cp-sub { color: #9B94D9; font-weight: 500; font-size: 13px; margin-top: 4px; text-align: center; }
-    .panel { width: 100%; max-width: 480px; background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; margin-top: 18px;
+    .fm-logo { font-family: 'Bungee', cursive; font-size: clamp(26px, 6vw, 40px); letter-spacing: 1px;
+      line-height: 1.08; text-align: center; }
+    .fm-logo .l1 { color: #F3FAFF; display: block; }
+    .fm-logo .l2 { color: #22D3EE; display: block; }
+    .panel { width: 100%; max-width: 480px; background: rgba(243,250,255,0.05);
+      border: 1px solid rgba(243,250,255,0.1); border-radius: 20px; padding: 20px; margin-top: 18px;
       backdrop-filter: blur(6px); }
-    .label { font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #9B94D9; margin-bottom: 10px; }
+    .label { font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #8FB8D9; margin-bottom: 10px; }
     .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .label-row .label { margin-bottom: 0; }
-    .pencil-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #DDD9FF;
+    .pencil-btn { background: rgba(243,250,255,0.08); border: 1px solid rgba(243,250,255,0.16); color: #D8ECFA;
       border-radius: 10px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
-    .pencil-btn.active { background: #FFD23F; border-color: #FFD23F; color: #241a00; }
-    .team-block { border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px; margin-bottom: 12px; position: relative; }
-    .team-title { font-size: 12px; font-weight: 900; color: #9B94D9; letter-spacing: 1px; margin-bottom: 8px; }
+    .pencil-btn.active { background: #A3E635; border-color: #A3E635; color: #0A2540; }
+    .team-block { border: 1px solid rgba(243,250,255,0.1); border-radius: 14px; padding: 12px; margin-bottom: 12px; position: relative; }
+    .team-title { font-size: 12px; font-weight: 900; color: #8FB8D9; letter-spacing: 1px; margin-bottom: 8px; }
     .slot-row { display: flex; gap: 8px; }
-    .player-slot { flex: 1; background: rgba(0,0,0,0.3); border: 1px dashed rgba(255,255,255,0.25); color: #C9C4F2;
+    .player-slot { flex: 1; background: rgba(0,0,0,0.3); border: 1px dashed rgba(243,250,255,0.25); color: #BFDDF2;
       border-radius: 12px; padding: 13px 10px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
       min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .player-slot.filled { border-style: solid; border-color: rgba(255,255,255,0.18); color: #fff; }
-    .player-slot .guest-tag { font-size: 10px; color: #FFB23F; font-weight: 900; margin-left: 5px; }
-    .remove-team { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14); color: #C9C4F2; border-radius: 10px; width: 30px; height: 30px;
+    .player-slot.filled { border-style: solid; border-color: rgba(243,250,255,0.18); color: #fff; }
+    .player-slot .guest-tag { font-size: 10px; color: #A3E635; font-weight: 900; margin-left: 5px; }
+    .remove-team { position: absolute; top: 8px; right: 8px; background: rgba(243,250,255,0.08);
+      border: 1px solid rgba(243,250,255,0.14); color: #BFDDF2; border-radius: 10px; width: 30px; height: 30px;
       font-size: 15px; cursor: pointer; }
-    .ghost-btn { background: transparent; border: 1px dashed rgba(255,255,255,0.3); color: #C9C4F2;
+    .ghost-btn { background: transparent; border: 1px dashed rgba(243,250,255,0.3); color: #BFDDF2;
       border-radius: 12px; padding: 11px; width: 100%; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
     .rounds-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
-    .round-num { font-family: 'Bungee'; font-size: 44px; color: #FFD23F; min-width: 70px; text-align: center; }
-    .round-unit { font-size: 13px; color: #9B94D9; font-weight: 700; display:block; text-align:center; margin-top:-4px; }
-    .stepper { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #fff;
+    .round-num { font-family: 'Bungee'; font-size: 44px; color: #A3E635; min-width: 70px; text-align: center; }
+    .round-unit { font-size: 13px; color: #8FB8D9; font-weight: 700; display:block; text-align:center; margin-top:-4px; }
+    .stepper { background: rgba(243,250,255,0.08); border: 1px solid rgba(243,250,255,0.16); color: #fff;
       border-radius: 50%; width: 52px; height: 52px; font-size: 26px; cursor: pointer; font-weight: 700; }
     .stepper:disabled { opacity: .3; cursor: default; }
-    .mode-row { display: flex; gap: 6px; margin-bottom: 14px; }
-    .mode-btn { flex: 1; background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.12); color: #DDD9FF;
-      border-radius: 12px; padding: 11px 4px; font-size: 11.5px; font-weight: 900; cursor: pointer; font-family: inherit; }
-    .mode-btn.active { background: #7C5CFF; border-color: #7C5CFF; color: #fff; }
     .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .diff-opt { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.12); color: #DDD9FF;
+    .diff-opt { background: rgba(243,250,255,0.06); border: 2px solid rgba(243,250,255,0.12); color: #D8ECFA;
       border-radius: 14px; padding: 14px 8px; font-size: 15px; font-weight: 900; cursor: pointer; font-family: 'Bungee', cursive; letter-spacing:.5px; }
     .diff-opt.d-Easy.active { background: #17B368; border-color: #35E08A; color: #fff; }
-    .diff-opt.d-Medium.active { background: #5A3FE0; border-color: #7C5CFF; color: #fff; }
-    .diff-opt.d-Hard.active { background: #E08A17; border-color: #FFB23F; color: #fff; }
+    .diff-opt.d-Medium.active { background: #0E9DB8; border-color: #22D3EE; color: #fff; }
+    .diff-opt.d-Hard.active { background: #E08A17; border-color: #FFC43D; color: #fff; }
     .diff-opt.d-Advanced.active { background: #E0356B; border-color: #FF5D8F; color: #fff; }
-    .diff-desc { font-size: 12px; color: #9B94D9; text-align: center; margin-top: 10px; min-height: 16px; }
+    .diff-desc { font-size: 12px; color: #8FB8D9; text-align: center; margin-top: 10px; min-height: 16px; }
     .hc-team { margin-bottom: 12px; }
     .hc-name { font-size: 14px; font-weight: 900; color: #fff; margin-bottom: 6px; }
     .hc-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .hc-opt { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.12); color: #DDD9FF;
+    .hc-opt { background: rgba(243,250,255,0.06); border: 2px solid rgba(243,250,255,0.12); color: #D8ECFA;
       border-radius: 10px; padding: 8px 2px; font-size: 11.5px; font-weight: 900; cursor: pointer; font-family: inherit; }
     .hc-opt.d-Easy.sel { background: #17B368; border-color: #35E08A; color: #fff; }
-    .hc-opt.d-Medium.sel { background: #5A3FE0; border-color: #7C5CFF; color: #fff; }
-    .hc-opt.d-Hard.sel { background: #E08A17; border-color: #FFB23F; color: #fff; }
+    .hc-opt.d-Medium.sel { background: #0E9DB8; border-color: #22D3EE; color: #fff; }
+    .hc-opt.d-Hard.sel { background: #E08A17; border-color: #FFC43D; color: #fff; }
     .hc-opt.d-Advanced.sel { background: #E0356B; border-color: #FF5D8F; color: #fff; }
     .hs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-    .hs-opt { background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.12); color: #DDD9FF;
+    .hs-opt { background: rgba(243,250,255,0.06); border: 2px solid rgba(243,250,255,0.12); color: #D8ECFA;
       border-radius: 14px; padding: 12px 8px; cursor: pointer; font-family: inherit; text-align: center; }
     .hs-opt .hs-name { font-family: 'Bungee'; font-size: 14px; }
     .hs-opt .hs-pts { font-size: 11px; font-weight: 700; opacity: .85; margin-top: 3px; }
     .hs-opt.d-Easy.sel { background: #17B368; border-color: #35E08A; color: #fff; }
-    .hs-opt.d-Medium.sel { background: #5A3FE0; border-color: #7C5CFF; color: #fff; }
-    .hs-opt.d-Hard.sel { background: #E08A17; border-color: #FFB23F; color: #fff; }
+    .hs-opt.d-Medium.sel { background: #0E9DB8; border-color: #22D3EE; color: #fff; }
+    .hs-opt.d-Hard.sel { background: #E08A17; border-color: #FFC43D; color: #fff; }
     .hs-opt.d-Advanced.sel { background: #E0356B; border-color: #FF5D8F; color: #fff; }
     .big-btn { width: 100%; max-width: 480px; margin-top: 20px; border: none; border-radius: 18px; padding: 18px;
       font-family: 'Bungee'; font-size: 20px; letter-spacing: 1px; cursor: pointer;
-      background: linear-gradient(180deg, #FFD23F, #F5A623); color: #241a00;
-      box-shadow: 0 6px 0 #A66B00, 0 12px 24px rgba(0,0,0,.4); transition: transform .08s; }
-    .big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #A66B00; }
-    .big-btn:disabled { opacity: .45; cursor: default; box-shadow: 0 6px 0 #6b5433; }
-    .secondary-btn { width: 100%; max-width: 480px; margin-top: 12px; border: 1px solid rgba(255,255,255,0.2);
+      background: linear-gradient(180deg, #B6F24E, #8FD321); color: #0A2540;
+      box-shadow: 0 6px 0 #4D7C0F, 0 12px 24px rgba(0,0,0,.4); transition: transform .08s; }
+    .big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #4D7C0F; }
+    .big-btn:disabled { opacity: .45; cursor: default; box-shadow: 0 6px 0 #3f5523; }
+    .secondary-btn { width: 100%; max-width: 480px; margin-top: 12px; border: 1px solid rgba(243,250,255,0.25);
       border-radius: 18px; padding: 14px; font-family: 'Bungee'; font-size: 15px; letter-spacing: 1px; cursor: pointer;
-      background: rgba(255,255,255,0.06); color: #DDD9FF; }
-    .small-note { font-size: 12px; color: #8B84C9; margin-top: 14px; text-align: center; line-height: 1.5; }
-    .warn-note { color: #FFB23F; }
-    .link-btn { background: none; border: none; color: #9B94D9; text-decoration: underline; cursor: pointer; font-size: 12px; font-family: inherit; }
-    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #9B94D9; text-align: center; }
+      background: rgba(243,250,255,0.06); color: #D8ECFA; }
+    .small-note { font-size: 12px; color: #7FA6C6; margin-top: 14px; text-align: center; line-height: 1.5; }
+    .warn-note { color: #FFC43D; }
+    .link-btn { background: none; border: none; color: #8FB8D9; text-decoration: underline; cursor: pointer; font-size: 12px; font-family: inherit; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #8FB8D9; text-align: center; }
     .up-next { font-family: 'Bungee'; font-size: clamp(24px, 6.5vw, 38px); text-align: center; color: #fff; margin-top: 6px; text-shadow: 0 4px 16px rgba(0,0,0,.4); }
-    .cat-chip { display: inline-block; background: linear-gradient(180deg, #7C5CFF, #5A3FE0); border-radius: 999px;
-      padding: 10px 22px; font-weight: 900; font-size: 17px; color: #fff; box-shadow: 0 4px 0 #3B2A99; }
-    .diff-chip { display: inline-block; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 12px; color: #DDD9FF; margin-left: 8px; }
+    .cat-chip { display: inline-block; background: linear-gradient(180deg, #22D3EE, #0E9DB8); border-radius: 999px;
+      padding: 10px 22px; font-weight: 900; font-size: 17px; color: #06283D; box-shadow: 0 4px 0 #0A5B6E; }
+    .diff-chip { display: inline-block; background: rgba(243,250,255,0.1); border: 1px solid rgba(243,250,255,0.2);
+      border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 12px; color: #D8ECFA; margin-left: 8px; }
     .role-line { margin-top: 14px; font-size: 16px; font-weight: 900; color: #fff; text-align: center; }
-    .role-line .vs { color: #9B94D9; font-weight: 700; font-size: 13px; }
+    .role-line .vs { color: #8FB8D9; font-weight: 700; font-size: 13px; }
     .giver-pick { display: flex; gap: 10px; margin-top: 10px; }
-    .giver-btn { flex: 1; background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.14); color: #DDD9FF;
+    .giver-btn { flex: 1; background: rgba(243,250,255,0.06); border: 2px solid rgba(243,250,255,0.14); color: #D8ECFA;
       border-radius: 14px; padding: 13px 8px; font-size: 14px; font-weight: 900; cursor: pointer; font-family: inherit;
       min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .giver-btn.sel { background: #FFD23F; border-color: #FFD23F; color: #241a00; }
+    .giver-btn.sel { background: #A3E635; border-color: #A3E635; color: #0A2540; }
     .mini-diff { font-size: 10px; font-weight: 900; letter-spacing: .5px; border-radius: 6px; padding: 2px 7px; margin-left: 8px; vertical-align: middle; }
     .mini-diff.d-Easy { background: rgba(53,224,138,.18); color: #35E08A; }
-    .mini-diff.d-Medium { background: rgba(124,92,255,.22); color: #B9A8FF; }
-    .mini-diff.d-Hard { background: rgba(255,178,63,.18); color: #FFB23F; }
+    .mini-diff.d-Medium { background: rgba(34,211,238,.18); color: #22D3EE; }
+    .mini-diff.d-Hard { background: rgba(255,196,61,.18); color: #FFC43D; }
     .mini-diff.d-Advanced { background: rgba(255,93,143,.18); color: #FF5D8F; }
     .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-    .cat-opt { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #DDD9FF;
+    .cat-opt { background: rgba(243,250,255,0.06); border: 1px solid rgba(243,250,255,0.12); color: #D8ECFA;
       border-radius: 12px; padding: 10px 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
-    .cat-opt.active { background: #7C5CFF; border-color: #7C5CFF; color: #fff; }
-    .hud { width: 100%; max-width: 520px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; color: #B9B3E8; gap: 8px; }
-    .hud .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .timer-wrap { position: relative; width: min(60vw, 230px); height: min(60vw, 230px); margin: 12px auto 8px; }
+    .cat-opt.active { background: #0E9DB8; border-color: #22D3EE; color: #fff; }
+    /* ---- play screen ---- */
+    .hud-names { width: 100%; max-width: 520px; display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 14px; color: #BFDDF2; gap: 10px; }
+    .hud-names .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; color: #F3FAFF; }
+    .hud-names .meta { flex-shrink: 0; font-size: 12.5px; color: #8FB8D9; }
+    .score-banner { width: 100%; max-width: 520px; margin-top: 10px; display: flex; justify-content: center; }
+    .score-banner .inner { background: rgba(163,230,53,0.12); border: 1.5px solid rgba(163,230,53,0.45);
+      border-radius: 999px; padding: 7px 28px; font-family: 'Bungee'; font-size: 24px; color: #A3E635; }
+    .timer-wrap { position: relative; width: min(54vw, 205px); height: min(54vw, 205px); margin: 10px auto 6px; }
     .timer-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-family: 'Bungee'; font-size: clamp(50px, 14vw, 72px); }
-    .phrase-card { width: 100%; max-width: 520px; min-height: 150px; background: #fff; color: #17143a;
+      font-family: 'Bungee'; font-size: clamp(46px, 13vw, 66px); }
+    .phrase-card { width: 100%; max-width: 520px; min-height: 150px; background: #fff; color: #0A2540;
       border-radius: 22px; display: flex; align-items: center; justify-content: center; text-align: center;
-      padding: 26px 22px; font-weight: 900; font-size: clamp(28px, 8.5vw, 46px); line-height: 1.15;
+      padding: 26px 22px; font-weight: 900; font-size: clamp(30px, 9vw, 48px); line-height: 1.15;
       box-shadow: 0 10px 0 rgba(0,0,0,.25), 0 20px 40px rgba(0,0,0,.35); animation: pop .18s ease; }
     @keyframes pop { from { transform: scale(.94); opacity: .4; } to { transform: scale(1); opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .phrase-card, .countdown-big { animation: none; } }
     .action-row { display: flex; gap: 12px; width: 100%; max-width: 520px; margin-top: 18px; }
-    .act-btn { flex: 1; border: none; border-radius: 18px; padding: 20px 10px; font-family: 'Bungee'; font-size: 18px;
+    .act-btn { flex: 1; border: none; border-radius: 18px; padding: 18px 10px; font-family: 'Bungee'; font-size: 19px;
       cursor: pointer; color: #fff; transition: transform .06s; }
     .act-btn:active { transform: translateY(3px); }
     .skip-btn { background: linear-gradient(180deg, #FF5D8F, #E0356B); box-shadow: 0 5px 0 #A01C48; }
-    .got-btn { background: linear-gradient(180deg, #35E08A, #17B368); box-shadow: 0 5px 0 #0B7A45; }
-    .act-sub { display: block; font-family: 'Archivo'; font-weight: 700; font-size: 11px; opacity: .85; margin-top: 4px; letter-spacing: .5px; }
-    .turn-score-pill { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 999px; padding: 6px 16px; font-weight: 900; font-size: 15px; color: #FFD23F; flex-shrink: 0; }
+    .got-btn { background: linear-gradient(180deg, #B6F24E, #8FD321); box-shadow: 0 5px 0 #4D7C0F; color: #0A2540; }
+    .act-sub { display: block; font-family: 'Archivo'; font-weight: 900; font-size: 16px; margin-top: 5px; letter-spacing: .5px; }
+    .skip-btn .act-sub { color: #FFE2EC; }
+    .got-btn .act-sub { color: #23420B; }
+    /* ---- scoreboard ---- */
     .score-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 4px;
-      border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 16px; font-weight: 700; gap: 10px; }
+      border-bottom: 1px solid rgba(243,250,255,0.08); font-size: 16px; font-weight: 700; gap: 10px; }
     .score-row:last-child { border-bottom: none; }
     .score-row .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .score-val { font-family: 'Bungee'; font-size: 22px; color: #FFD23F; }
+    .score-val { font-family: 'Bungee'; font-size: 22px; color: #A3E635; }
     .edit-ctrl { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .mini-step { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff;
+    .mini-step { background: rgba(243,250,255,0.1); border: 1px solid rgba(243,250,255,0.2); color: #fff;
       border-radius: 50%; width: 38px; height: 38px; font-size: 20px; font-weight: 900; cursor: pointer; }
-    .edit-val { font-family: 'Bungee'; font-size: 22px; color: #FFD23F; min-width: 44px; text-align: center; }
-    .leader { color: #35E08A; font-size: 11px; font-weight: 900; letter-spacing: 1px; margin-left: 8px; }
-    .countdown-big { font-family: 'Bungee'; font-size: 110px; color: #FFD23F; text-shadow: 0 8px 0 #B8860B, 0 16px 40px rgba(0,0,0,.5); animation: pop .3s ease; }
-    .winner-name { font-family: 'Bungee'; font-size: clamp(28px, 7.5vw, 46px); color: #FFD23F; text-align: center; text-shadow: 0 4px 0 #B8860B, 0 10px 26px rgba(0,0,0,.5); }
+    .edit-val { font-family: 'Bungee'; font-size: 22px; color: #A3E635; min-width: 44px; text-align: center; }
+    .leader { color: #22D3EE; font-size: 11px; font-weight: 900; letter-spacing: 1px; margin-left: 8px; }
+    .countdown-big { font-family: 'Bungee'; font-size: 110px; color: #A3E635; text-shadow: 0 8px 0 #4D7C0F, 0 16px 40px rgba(0,0,0,.5); animation: pop .3s ease; }
+    .winner-name { font-family: 'Bungee'; font-size: clamp(28px, 7.5vw, 46px); color: #A3E635; text-align: center; text-shadow: 0 4px 0 #4D7C0F, 0 10px 26px rgba(0,0,0,.5); }
     .confetti { position: absolute; top: -10px; font-size: 22px; animation: fall linear forwards; }
     @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .8; } }
     .game-footer { display: flex; gap: 22px; justify-content: center; margin-top: 26px; }
-    .footer-btn { background: none; border: none; color: #7A74B8; font-size: 13px; font-weight: 700;
+    .footer-btn { background: none; border: none; color: #6E95B5; font-size: 13px; font-weight: 700;
       cursor: pointer; font-family: inherit; padding: 8px 10px; }
-    .footer-btn:active { color: #C9C4F2; }
-    .confirm-overlay { position: fixed; inset: 0; background: rgba(8,6,25,0.78); display: flex;
+    .footer-btn:active { color: #BFDDF2; }
+    .confirm-overlay { position: fixed; inset: 0; background: rgba(4,14,26,0.8); display: flex;
       align-items: center; justify-content: center; z-index: 50; padding: 24px; }
-    .confirm-box { background: #1E1A45; border: 1px solid rgba(255,255,255,0.18); border-radius: 20px;
+    .confirm-box { background: #10324F; border: 1px solid rgba(243,250,255,0.18); border-radius: 20px;
       padding: 26px 22px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.6);
       max-height: 80vh; overflow-y: auto; }
-    .confirm-title { font-family: 'Bungee'; font-size: 20px; color: #FFD23F; margin-bottom: 8px; }
-    .confirm-text { font-size: 14px; color: #C9C4F2; line-height: 1.5; margin-bottom: 20px; }
+    .confirm-title { font-family: 'Bungee'; font-size: 20px; color: #A3E635; margin-bottom: 8px; }
+    .confirm-text { font-size: 14px; color: #D8ECFA; line-height: 1.5; margin-bottom: 20px; }
     .confirm-row { display: flex; gap: 10px; }
     .confirm-btn { flex: 1; border: none; border-radius: 14px; padding: 14px 8px; font-family: 'Bungee';
       font-size: 14px; cursor: pointer; }
-    .confirm-cancel { background: rgba(255,255,255,0.1); color: #DDD9FF; border: 1px solid rgba(255,255,255,0.2); }
+    .confirm-cancel { background: rgba(243,250,255,0.1); color: #D8ECFA; border: 1px solid rgba(243,250,255,0.2); }
     .confirm-go { background: linear-gradient(180deg, #FF5D8F, #E0356B); color: #fff; box-shadow: 0 4px 0 #A01C48; }
     .pick-list { text-align: left; max-height: 44vh; overflow-y: auto; margin-bottom: 14px; }
-    .pick-item { display: block; width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+    .pick-item { display: block; width: 100%; background: rgba(243,250,255,0.06); border: 1px solid rgba(243,250,255,0.14);
       color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 700; cursor: pointer;
       font-family: inherit; margin-bottom: 7px; text-align: left; }
-    .pick-item:disabled { opacity: .35; cursor: default; }
-    .pick-item .tag { float: right; font-size: 11px; color: #9B94D9; font-weight: 700; }
+    .pick-item .tag { float: right; font-size: 11px; color: #8FB8D9; font-weight: 700; }
     .new-row { display: flex; gap: 8px; margin-bottom: 8px; }
-    .new-input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.18); color: #fff;
+    .new-input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid rgba(243,250,255,0.18); color: #fff;
       border-radius: 12px; padding: 12px 14px; font-size: 16px; font-family: inherit; font-weight: 700; outline: none; min-width: 0; }
-    .new-input:focus { border-color: #FFD23F; }
-    .add-btn { background: #FFD23F; border: none; color: #241a00; border-radius: 12px; padding: 0 16px;
+    .new-input:focus { border-color: #A3E635; }
+    .add-btn { background: #A3E635; border: none; color: #0A2540; border-radius: 12px; padding: 0 16px;
       font-weight: 900; font-size: 14px; cursor: pointer; font-family: inherit; }
     .lb-tabs { display: flex; gap: 6px; width: 100%; max-width: 480px; margin-top: 16px; }
-    .lb-tab { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #C9C4F2;
+    .lb-tab { flex: 1; background: rgba(243,250,255,0.06); border: 1px solid rgba(243,250,255,0.12); color: #BFDDF2;
       border-radius: 12px; padding: 10px 4px; font-size: 11.5px; font-weight: 900; cursor: pointer; font-family: inherit; }
-    .lb-tab.active { background: #FFD23F; border-color: #FFD23F; color: #241a00; }
-    .lb-row { padding: 12px 4px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .lb-tab.active { background: #A3E635; border-color: #A3E635; color: #0A2540; }
+    .lb-row { padding: 12px 4px; border-bottom: 1px solid rgba(243,250,255,0.08); }
     .lb-row:last-child { border-bottom: none; }
     .lb-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
     .lb-name { font-size: 16px; font-weight: 900; color: #fff; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .lb-rank { color: #FFD23F; font-family: 'Bungee'; margin-right: 8px; font-size: 14px; }
-    .lb-rating { font-family: 'Bungee'; font-size: 20px; color: #FFD23F; flex-shrink: 0; }
-    .lb-rating.unranked { color: #7A74B8; font-size: 12px; font-family: 'Archivo'; font-weight: 700; }
-    .lb-sub { font-size: 12px; color: #9B94D9; font-weight: 700; margin-top: 4px; line-height: 1.5; }
-    .mvp-card { width: 100%; max-width: 480px; margin-top: 16px; background: linear-gradient(180deg, rgba(255,210,63,.16), rgba(255,210,63,.06));
-      border: 1px solid rgba(255,210,63,.4); border-radius: 18px; padding: 16px; text-align: center; }
-    .mvp-title { font-size: 11px; font-weight: 900; letter-spacing: 2px; color: #FFD23F; }
+    .lb-rank { color: #A3E635; font-family: 'Bungee'; margin-right: 8px; font-size: 14px; }
+    .lb-rating { font-family: 'Bungee'; font-size: 20px; color: #A3E635; flex-shrink: 0; }
+    .lb-rating.unranked { color: #6E95B5; font-size: 12px; font-family: 'Archivo'; font-weight: 700; }
+    .lb-sub { font-size: 12px; color: #8FB8D9; font-weight: 700; margin-top: 4px; line-height: 1.5; }
+    .mvp-card { width: 100%; max-width: 480px; margin-top: 16px; background: linear-gradient(180deg, rgba(163,230,53,.16), rgba(163,230,53,.05));
+      border: 1px solid rgba(163,230,53,.45); border-radius: 18px; padding: 16px; text-align: center; }
+    .mvp-title { font-size: 11px; font-weight: 900; letter-spacing: 2px; color: #A3E635; }
     .mvp-name { font-family: 'Bungee'; font-size: 24px; color: #fff; margin-top: 4px; }
-    .mvp-sub { font-size: 12px; color: #C9C4F2; font-weight: 700; margin-top: 3px; }
+    .mvp-sub { font-size: 12px; color: #D8ECFA; font-weight: 700; margin-top: 3px; }
+    /* ---- title & wizard ---- */
+    .title-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; max-width: 480px; min-height: 70vh; gap: 0; }
+    .title-tag { font-size: 14px; font-weight: 700; color: #8FB8D9; margin-top: 10px; text-align: center; }
+    .step-dots { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(243,250,255,0.2); }
+    .dot.on { background: #A3E635; }
+    .wiz-head { display: flex; align-items: center; width: 100%; max-width: 480px; margin-top: 6px; gap: 10px; }
+    .back-btn { background: rgba(243,250,255,0.08); border: 1px solid rgba(243,250,255,0.16); color: #D8ECFA;
+      border-radius: 12px; padding: 8px 14px; font-size: 14px; font-weight: 900; cursor: pointer; font-family: inherit; flex-shrink: 0; }
+    .wiz-title { font-family: 'Bungee'; font-size: 20px; color: #F3FAFF; }
+    .type-card { width: 100%; background: rgba(243,250,255,0.05); border: 2px solid rgba(243,250,255,0.12);
+      border-radius: 18px; padding: 18px; margin-top: 12px; cursor: pointer; text-align: left; font-family: inherit; }
+    .type-card.sel { border-color: #A3E635; background: rgba(163,230,53,0.08); }
+    .type-card .t-name { font-family: 'Bungee'; font-size: 18px; color: #F3FAFF; }
+    .type-card.sel .t-name { color: #A3E635; }
+    .type-card .t-desc { font-size: 13px; font-weight: 600; color: #BFDDF2; margin-top: 6px; line-height: 1.45; }
+    .howto-card { width: 100%; max-width: 480px; background: rgba(243,250,255,0.05); border: 1px solid rgba(243,250,255,0.12);
+      border-radius: 18px; padding: 18px; margin-top: 14px; display: flex; gap: 14px; align-items: flex-start; }
+    .howto-emoji { font-size: 28px; line-height: 1; }
+    .howto-card .h-title { font-weight: 900; font-size: 15px; color: #F3FAFF; margin-bottom: 4px; }
+    .howto-card .h-text { font-size: 13.5px; font-weight: 600; color: #BFDDF2; line-height: 1.5; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .toggle-text { font-size: 14px; font-weight: 700; color: #F3FAFF; }
+    .toggle-sub { font-size: 12px; color: #8FB8D9; font-weight: 600; margin-top: 3px; line-height: 1.4; }
+    .toggle { width: 58px; height: 32px; border-radius: 999px; border: none; cursor: pointer; position: relative; flex-shrink: 0;
+      background: rgba(243,250,255,0.15); transition: background .15s; }
+    .toggle.on { background: #A3E635; }
+    .toggle .knob { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%;
+      background: #fff; transition: left .15s; }
+    .toggle.on .knob { left: 29px; }
   `;
 
   /* ============================= RENDER ============================= */
   const timerPct = timeLeft / turnSeconds;
-  const ringColor = timerPct > 0.34 ? "#35E08A" : timeLeft > 10 ? "#FFD23F" : "#FF5D8F";
+  const ringColor = timerPct > 0.34 ? "#A3E635" : timeLeft > 10 ? "#FFC43D" : "#FF5D8F";
   const R = 100, C = 2 * Math.PI * R;
 
   const effScores = teams.map((t, i) => displayedScore(t, i));
   const sortedTeams = teams.map((t, i) => ({ ...t, i, eff: effScores[i] })).sort((a, b) => b.eff - a.eff);
   const topScore = sortedTeams[0]?.eff ?? 0;
   const winners = sortedTeams.filter((t) => t.eff === topScore);
+
+  const StepDots = ({ step }) => (
+    <div className="step-dots">
+      {[0, 1, 2].map((i) => <span key={i} className={"dot" + (i === step ? " on" : "")} />)}
+    </div>
+  );
 
   const Scoreboard = ({ label, showMic, showDiffs }) => (
     <div className="panel">
@@ -824,7 +894,7 @@ export default function App() {
   const availableRoster = roster.players.filter((p) => !usedPlayerIds.has(p.id));
 
   return (
-    <div className="cp-root">
+    <div className="fm-root">
       <style>{css}</style>
 
       {/* ================= CONFIRM DIALOG ================= */}
@@ -838,13 +908,13 @@ export default function App() {
               {confirmAction === "restart"
                 ? "Scores reset to zero and the game starts over at Round 1 with the same teams and settings."
                 : confirmAction === "end"
-                ? "The game ends and you'll go back to the setup screen. Turn stats already played are kept, but no game win is awarded."
+                ? "The game ends and you'll go back to the title screen. Turn stats already played are kept, but no game win is awarded."
                 : "Every leaderboard, record, and lifetime stat is permanently erased. The player roster is kept. This cannot be undone."}
             </div>
             <div className="confirm-row">
               <button className="confirm-btn confirm-cancel" onClick={() => setConfirmAction(null)}>Cancel</button>
               <button className="confirm-btn confirm-go"
-                onClick={() => (confirmAction === "restart" ? beginGame() : confirmAction === "end" ? endToSetup() : resetStats())}>
+                onClick={() => (confirmAction === "restart" ? beginGame() : confirmAction === "end" ? endToTitle() : resetStats())}>
                 {confirmAction === "restart" ? "Restart" : confirmAction === "end" ? "End game" : "Reset stats"}
               </button>
             </div>
@@ -901,13 +971,107 @@ export default function App() {
         </div>
       )}
 
-      {/* ================= SETUP ================= */}
-      {screen === "setup" && (
+      {/* ================= HOW TO PLAY ================= */}
+      {screen === "howto" && (
         <>
-          <div style={{ marginTop: 10 }}>
-            <div className="cp-logo">CATCH THAT PHRASE</div>
-            <div className="cp-sub">Say it. Act it. Just don't say the words on the card.</div>
+          <div style={{ marginTop: 18, display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <Mark size={92} label="Fumble Mumble stopwatch logo" />
+            <div className="fm-logo" style={{ marginTop: 10, fontSize: 24 }}>
+              <span className="l1">FUMBLE</span><span className="l2">MUMBLE</span>
+            </div>
           </div>
+          <div className="howto-card">
+            <div className="howto-emoji">🎤</div>
+            <div>
+              <div className="h-title">One teammate gives clues</div>
+              <div className="h-text">A word or phrase appears on screen. Say anything to describe it — except the words themselves (or rhymes with them).</div>
+            </div>
+          </div>
+          <div className="howto-card">
+            <div className="howto-emoji">⏱️</div>
+            <div>
+              <div className="h-title">Your partner guesses fast</div>
+              <div className="h-text">Nail as many as you can before the buzzer. Tap GOT IT for points. Tap SKIP to pass — the first skip each turn is free, after that it costs you.</div>
+            </div>
+          </div>
+          <div className="howto-card">
+            <div className="howto-emoji">🔁</div>
+            <div>
+              <div className="h-title">Pass the phone</div>
+              <div className="h-text">Teams of two take turns, and giver and guesser swap roles every round. Highest score when the rounds run out wins.</div>
+            </div>
+          </div>
+          <button className="big-btn" onClick={dismissHowto}>LET'S PLAY</button>
+        </>
+      )}
+
+      {/* ================= TITLE ================= */}
+      {screen === "title" && (
+        <div className="title-wrap">
+          <Mark size={150} label="Fumble Mumble stopwatch logo" />
+          <div className="fm-logo" style={{ marginTop: 16 }}>
+            <span className="l1">FUMBLE</span><span className="l2">MUMBLE</span>
+          </div>
+          <div className="title-tag">The fast-talking, clock-beating phrase game</div>
+          <button className="big-btn" onClick={() => setScreen("type")}>START GAME</button>
+          {canStart && (
+            <button className="secondary-btn" onClick={beginGame}>
+              ⚡ RUN IT BACK — {teams.map((t) => teamLabel(t)).join(" vs ")}
+            </button>
+          )}
+          <button className="secondary-btn" onClick={() => { setLbTab("players"); setScreen("leaderboard"); }}>🏆 LEADERBOARDS</button>
+          <div style={{ marginTop: 16 }}>
+            <button className="link-btn" onClick={() => setScreen("howto")}>How to play</button>
+          </div>
+        </div>
+      )}
+
+      {/* ================= WIZARD STEP 1 — GAME TYPE ================= */}
+      {screen === "type" && (
+        <>
+          <div className="wiz-head">
+            <button className="back-btn" onClick={() => setScreen("title")} aria-label="Back to title">←</button>
+            <div className="wiz-title">Choose your game</div>
+          </div>
+          <div style={{ width: "100%", maxWidth: 480 }}>
+            {GAME_TYPES.map((gt) => (
+              <button key={gt.id} className={"type-card" + (diffMode === gt.id ? " sel" : "")}
+                onClick={() => { setDiffMode(gt.id); setScreen("teams"); }}>
+                <div className="t-name">{gt.name}{diffMode === gt.id ? "  ✓" : ""}</div>
+                <div className="t-desc">{gt.desc}</div>
+              </button>
+            ))}
+          </div>
+          <StepDots step={0} />
+          <div className="small-note">Tap a game type to continue.</div>
+        </>
+      )}
+
+      {/* ================= WIZARD STEP 2 — TEAMS ================= */}
+      {screen === "teams" && (
+        <>
+          <div className="wiz-head">
+            <button className="back-btn" onClick={() => setScreen("type")} aria-label="Back to game type">←</button>
+            <div className="wiz-title">Build your teams</div>
+          </div>
+
+          {diffMode === "same" && (
+            <div className="panel">
+              <div className="label">Difficulty — one level for everyone</div>
+              <div className="diff-grid">
+                {DIFFICULTIES.map((d) => (
+                  <button key={d} className={`diff-opt d-${d}` + (d === difficulty ? " active" : "")}
+                    onClick={() => setDifficulty(d)}>{d}</button>
+                ))}
+              </div>
+              <div className="diff-desc">{DIFF_DESC[difficulty] || ""}</div>
+            </div>
+          )}
+          {diffMode === "highstakes" && (
+            <div className="small-note" style={{ maxWidth: 400 }}>
+              High Stakes: each team picks its difficulty fresh before every turn — no setup needed here.
+            </div>
+          )}
 
           <div className="panel">
             <div className="label">Teams — 2 players each</div>
@@ -927,36 +1091,8 @@ export default function App() {
                     </button>
                   ))}
                 </div>
-              </div>
-            ))}
-            {teams.length < 6 && (
-              <button className="ghost-btn" onClick={addTeam}>+ Add team</button>
-            )}
-          </div>
-
-          <div className="panel">
-            <div className="label">Game type</div>
-            <div className="mode-row">
-              <button className={"mode-btn" + (diffMode === "same" ? " active" : "")} onClick={() => setDiffMode("same")}>CLASSIC</button>
-              <button className={"mode-btn" + (diffMode === "handicap" ? " active" : "")} onClick={() => setDiffMode("handicap")}>HANDICAP</button>
-              <button className={"mode-btn" + (diffMode === "highstakes" ? " active" : "")} onClick={() => setDiffMode("highstakes")}>HIGH STAKES</button>
-            </div>
-            {diffMode === "same" && (
-              <>
-                <div className="diff-grid">
-                  {DIFFICULTIES.map((d) => (
-                    <button key={d} className={`diff-opt d-${d}` + (d === difficulty ? " active" : "")}
-                      onClick={() => setDifficulty(d)}>{d}</button>
-                  ))}
-                </div>
-                <div className="diff-desc">{DIFF_DESC[difficulty] || ""}</div>
-              </>
-            )}
-            {diffMode === "handicap" && (
-              <>
-                {teams.map((t, i) => (
-                  <div className="hc-team" key={i}>
-                    <div className="hc-name">{teamLabel(t)}</div>
+                {diffMode === "handicap" && (
+                  <div style={{ marginTop: 10 }}>
                     <div className="hc-opts">
                       {DIFFICULTIES.map((d) => (
                         <button key={d} className={`hc-opt d-${d}` + (t.diff === d ? " sel" : "")}
@@ -964,17 +1100,26 @@ export default function App() {
                       ))}
                     </div>
                   </div>
-                ))}
-                <div className="diff-desc">Each team plays its own level all game — same category every round keeps it fair.</div>
-              </>
-            )}
-            {diffMode === "highstakes" && (
-              <div className="diff-desc" style={{ textAlign: "left", lineHeight: 1.6 }}>
-                Risk it for points: before every turn, each team picks a difficulty.
-                Correct answers are worth <b>Easy 1 · Medium 2 · Hard 3 · Advanced 5</b> points.
-                Skips after the free one cost <b>1 / 1 / 2 / 3</b>. Go easy for volume, or gamble hard for the comeback.
+                )}
               </div>
+            ))}
+            {teams.length < 6 && (
+              <button className="ghost-btn" onClick={addTeam}>+ Add team</button>
             )}
+          </div>
+
+          <button className="big-btn" onClick={() => setScreen("gamesettings")} disabled={!canStart}>NEXT</button>
+          {!canStart && <div className="small-note warn-note">Every team needs 2 players to continue.</div>}
+          <StepDots step={1} />
+        </>
+      )}
+
+      {/* ================= WIZARD STEP 3 — MATCH SETTINGS ================= */}
+      {screen === "gamesettings" && (
+        <>
+          <div className="wiz-head">
+            <button className="back-btn" onClick={() => setScreen("teams")} aria-label="Back to teams">←</button>
+            <div className="wiz-title">Match settings</div>
           </div>
 
           <div className="panel">
@@ -1004,16 +1149,27 @@ export default function App() {
               <button className="stepper" disabled={turnSeconds >= MAX_SECONDS}
                 onClick={() => setTurnSeconds((s) => Math.min(MAX_SECONDS, s + 10))} aria-label="More time">+</button>
             </div>
-            <div className="small-note">{MIN_SECONDS} to {MAX_SECONDS} seconds, in 10-second steps. Applies to every turn in the game.</div>
+            <div className="small-note">{MIN_SECONDS} to {MAX_SECONDS} seconds, in 10-second steps.</div>
+          </div>
+
+          <div className="panel">
+            <div className="label">Sound</div>
+            <div className="toggle-row">
+              <div>
+                <div className="toggle-text">⏱️ Ticking clock</div>
+                <div className="toggle-sub">Tick-tock speeds up as time runs out. Off: a spoken 5-second countdown warns you instead. The buzzer always sounds.</div>
+              </div>
+              <button className={"toggle" + (tickOn ? " on" : "")} onClick={() => setTickOn((v) => !v)}
+                role="switch" aria-checked={tickOn} aria-label="Ticking clock sound">
+                <span className="knob" />
+              </button>
+            </div>
           </div>
 
           <button className="big-btn" onClick={beginGame} disabled={!canStart}>START GAME</button>
-          {!canStart && <div className="small-note warn-note">Every team needs 2 players before you can start.</div>}
-
-          <button className="secondary-btn" onClick={() => { setLbTab("players"); setScreen("leaderboard"); }}>🏆 LEADERBOARDS</button>
-
+          <StepDots step={2} />
           <div className="small-note">
-            {totalPhraseCount.toLocaleString()} phrases · {CATEGORIES.length} categories × {DIFFICULTIES.length} difficulty levels · {usedCount} played so far{" "}
+            {totalPhraseCount.toLocaleString()} phrases · {CATEGORIES.length} categories × {DIFFICULTIES.length} levels · {usedCount} played so far{" "}
             {usedCount > 0 && (
               <button className="link-btn" onClick={refreshPhrases}>Refresh phrase pool</button>
             )}
@@ -1024,8 +1180,9 @@ export default function App() {
       {/* ================= LEADERBOARD ================= */}
       {screen === "leaderboard" && (
         <>
-          <div style={{ marginTop: 10 }}>
-            <div className="cp-logo">🏆 LEADERBOARDS</div>
+          <div className="wiz-head">
+            <button className="back-btn" onClick={() => setScreen("title")} aria-label="Back to title">←</button>
+            <div className="wiz-title">🏆 Leaderboards</div>
           </div>
           <div className="lb-tabs">
             {[["players", "PLAYERS"], ["duos", "DREAM TEAMS"], ["shame", "HALL OF SHAME"], ["records", "RECORDS"]].map(([k, lbl]) => (
@@ -1115,7 +1272,7 @@ export default function App() {
             </div>
           )}
 
-          <button className="big-btn" onClick={() => setScreen("setup")}>BACK TO SETUP</button>
+          <button className="big-btn" onClick={() => setScreen("title")}>BACK</button>
           <div style={{ marginTop: 12 }}>
             <button className="link-btn" onClick={() => setConfirmAction("resetstats")}>Reset all stats</button>
           </div>
@@ -1204,14 +1361,17 @@ export default function App() {
       {/* ================= PLAY ================= */}
       {screen === "play" && curTeam && (
         <>
-          <div className="hud">
-            <span className="who">🎤 {curGiver?.name} → {curGuesser?.name} · R{round} · {activeDiff}</span>
-            <span className="turn-score-pill">Turn: {turnScore > 0 ? "+" : ""}{turnScore}</span>
+          <div className="hud-names">
+            <span className="who">🎤 {curGiver?.name} → {curGuesser?.name}</span>
+            <span className="meta">R{round}/{totalRounds} · {activeDiff}</span>
+          </div>
+          <div className="score-banner">
+            <span className="inner">{turnScore > 0 ? "+" : ""}{turnScore} PTS</span>
           </div>
 
           <div className="timer-wrap">
             <svg viewBox="0 0 220 220" style={{ width: "100%", height: "100%", transform: "rotate(-90deg)" }}>
-              <circle cx="110" cy="110" r={R} stroke="rgba(255,255,255,0.1)" strokeWidth="14" fill="none" />
+              <circle cx="110" cy="110" r={R} stroke="rgba(243,250,255,0.12)" strokeWidth="14" fill="none" />
               <circle cx="110" cy="110" r={R} stroke={ringColor} strokeWidth="14" fill="none"
                 strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C * (1 - timerPct)}
                 style={{ transition: "stroke-dashoffset 1s linear, stroke .4s" }} />
@@ -1245,14 +1405,14 @@ export default function App() {
           <div style={{ marginTop: 30, textAlign: "center" }}>
             <div className="eyebrow">Time's up!</div>
             <div className="up-next">{teamLabel(curTeam)}</div>
-            <div style={{ fontFamily: "'Bungee'", fontSize: 60, color: turnScore >= 0 ? "#35E08A" : "#FF5D8F", marginTop: 8 }}>
+            <div style={{ fontFamily: "'Bungee'", fontSize: 60, color: turnScore >= 0 ? "#A3E635" : "#FF5D8F", marginTop: 8 }}>
               {turnScore > 0 ? "+" : ""}{turnScore}
             </div>
-            <div className="cp-sub">
+            <div className="small-note" style={{ marginTop: 4 }}>
               {turnCounts.correct} correct · {turnCounts.skips} skip{turnCounts.skips === 1 ? "" : "s"}{turnCounts.skips > 0 ? " (first one free)" : ""}
               {diffMode === "highstakes" ? ` · ${activeDiff} (+${ptsPer}/correct)` : ""}
             </div>
-            <div className="cp-sub">🎤 {curGiver?.name} → 👂 {curGuesser?.name}</div>
+            <div className="small-note" style={{ marginTop: 2 }}>🎤 {curGiver?.name} → 👂 {curGuesser?.name}</div>
           </div>
 
           <Scoreboard label="Scoreboard (after this turn)" showDiffs />
@@ -1292,9 +1452,9 @@ export default function App() {
           <button className="big-btn" onClick={beginGame}>PLAY AGAIN (SAME TEAMS)</button>
           <button className="secondary-btn" onClick={() => { setLbTab("players"); setScreen("leaderboard"); }}>🏆 LEADERBOARDS</button>
           <div style={{ marginTop: 12 }}>
-            <button className="link-btn" onClick={endToSetup}>Change teams or settings</button>
+            <button className="link-btn" onClick={() => setScreen("type")}>Change teams or settings</button>
             {" · "}
-            <button className="link-btn" onClick={refreshPhrases}>Refresh phrase pool</button>
+            <button className="link-btn" onClick={endToTitle}>Back to title</button>
           </div>
         </>
       )}
