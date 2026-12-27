@@ -1,0 +1,126 @@
+{
+  "Holidays & Celebrations": {
+    "Kids": [
+      "Christmas morning presents", "Stocking stuffers", "Milk and cookies for Santa", "Reindeer food", "Elf on the Shelf ideas", "Christmas tree lights", "Star on top", "Ornament breaking", "Candy canes", "Gingerbread house",
+      "Ugly sweater", "Christmas pajamas", "Wrapping paper fight", "Bow on your head", "Shaking presents", "Peeking at gifts", "Naughty or nice list", "Mall Santa", "Christmas parade", "Snow globe",
+      "New Year's countdown", "Staying up till midnight", "Noisemakers", "Confetti drop", "Party poppers", "Sparkling juice toast", "Resolution promise", "Valentine's cards for class", "Candy hearts", "Be mine",
+      "Cupid's arrow", "Secret admirer", "Shamrock", "Leprechaun trap", "Pot of gold", "Pinch for no green", "Lucky charms", "Easter egg hunt", "Easter basket", "Chocolate bunny ears first",
+      "Dyeing eggs", "Egg on a spoon race", "Peeps", "Jelly beans", "April Fools prank", "Whoopee cushion", "Fake bug trick", "Mother's Day breakfast in bed", "Handmade card", "Macaroni necklace",
+      "Father's Day tie", "World's best dad mug", "Fourth of July sparklers", "Fireworks finale", "Parade candy", "Face paint flags", "Watermelon seed spitting", "Backyard barbecue", "Water balloon toss", "Glow sticks at dark",
+      "Halloween costume", "Trick or treat", "Candy haul", "Pillowcase of candy", "Jack-o-lantern carving", "Pumpkin guts", "Haunted house scare", "Spooky decorations", "Fake spider webs", "Witch hat",
+      "Vampire cape", "Zombie walk", "Candy corn debate", "Full size candy bar house", "Costume parade at school", "Thanksgiving turkey", "Wishbone pull", "Kids table", "Mashed potato volcano", "Pumpkin pie",
+      "Macy's parade balloons", "Turkey hand drawing", "Saying what you're thankful for", "Food coma nap", "Birthday party bounce house", "Pin the tail", "Musical chairs", "Goodie bags", "Blowing out candles", "Birthday wish secret",
+      "Cake smash photo", "Piñata swing", "Party hats", "Balloon animals", "Magician at the party", "Sleepover birthday", "Half birthday", "Golden birthday", "Surprise party shhh", "Happy Birthday singing"
+    ],
+    "Easy": [
+      "Mistletoe kiss", "Eggnog", "Fruitcake regift", "White elephant exchange", "Secret Santa at work", "Christmas card photo", "Matching family pajamas", "Tree farm trip", "Fake versus real tree", "Tangled lights",
+      "Black Friday lines", "Cyber Monday deals", "Last minute shopping", "Gift receipt", "Re-gifting", "Stocking by the fire", "Yule log video", "Christmas Eve service", "Midnight mass", "Caroling",
+      "Hanukkah candles", "Menorah lighting", "Dreidel game", "Gelt chocolate coins", "Latkes", "Eight nights", "Kwanzaa candles", "Diwali lights", "Lunar New Year", "Red envelopes",
+      "Dragon dance", "Lantern festival", "Mardi Gras beads", "Fat Tuesday", "King cake baby", "Cinco de Mayo", "Day of the Dead", "Sugar skulls", "Marigolds", "Ofrenda photos",
+      "New Year's kiss", "Ball drop", "Auld Lang Syne", "Champagne cork pop", "Hangover brunch", "Gym resolution crowd", "Dry January", "Galentine's Day", "Single awareness day", "Heart shaped pizza",
+      "Dozen roses", "Box of chocolates", "Love letter", "Proposal on Valentine's", "Anniversary dinner", "St. Patrick's parade", "Green beer", "Corned beef and cabbage", "Kiss me I'm Irish", "Four leaf clover hunt",
+      "Easter Sunday best", "Egg roll on the lawn", "Passover seder", "Matzo", "Four questions", "Ramadan fasting", "Iftar dinner", "Eid celebration", "Henna designs", "New crescent moon",
+      "Memorial Day cookout", "Flags on graves", "Moment of silence", "Labor Day weekend", "Last pool day", "White after Labor Day", "Veterans Day thank you", "Twenty-one gun salute", "Taps playing", "Poppy pins",
+      "Graduation caps in the air", "Tassel turn", "Pomp and Circumstance", "Diploma handshake", "Grad party signs", "Baby shower games", "Gender reveal smoke", "Bridal shower", "Bachelor party", "Bachelorette sash",
+      "Wedding toast", "Best man speech", "Bouquet toss", "Garter toss", "First dance", "Father daughter dance", "Cutting the cake", "Cake in the face", "Just married car", "Honeymoon send off"
+    ],
+    "Medium": [
+      "Advent calendar chocolate", "Twelve days of Christmas", "Partridge in a pear tree", "Nutcracker ballet", "Messiah sing along", "Live nativity", "Polar Express pajama night", "Christmas market", "Mulled cider", "Wassailing",
+      "Boxing Day", "Feast of the Seven Fishes", "Midnight run tamales", "Las Posadas", "Three Kings Day", "Epiphany cake", "Candlemas", "Groundhog Day shadow", "Six more weeks of winter", "Punxsutawney Phil",
+      "Leap day birthday", "Pi Day pie", "May the Fourth", "Talk Like a Pirate Day", "National Donut Day", "Festivus airing of grievances", "Friendsgiving potluck", "Turkey trot race", "Pardoned turkey", "Black Friday doorbusters",
+      "Small Business Saturday", "Giving Tuesday", "Office holiday party", "Spiked punch", "Mistletoe awkwardness", "Year in review letter", "Family newsletter brag", "Awkward family photo", "Cousin assigned seating", "Political talk at dinner",
+      "Toast etiquette", "Raise your glass", "Clinking glasses", "Speech too long", "Open bar line", "Cash bar groan", "Plus one drama", "Seating chart puzzle", "Kids table promotion", "Wedding crashers",
+      "Save the date magnet", "RSVP deadline", "Registry scanning", "Honeymoon fund", "Destination wedding cost", "Elopement announcement", "Courthouse wedding", "Golden anniversary", "Silver anniversary", "Renewal of vows",
+      "Quinceañera waltz", "Sweet sixteen", "Bar mitzvah", "Bat mitzvah", "First communion", "Confirmation", "Baptism gown", "Bris", "Naming ceremony", "Godparent duty",
+      "Housewarming plant", "Retirement party clock", "Gold watch", "Farewell potluck", "Going away card", "Promotion toast", "New job flowers", "First day photos", "Last day of school", "Hundredth day of school",
+      "Homecoming mums", "Prom proposal", "Promposal signs", "Corsage and boutonniere", "Limo rental", "After prom", "Senior skip day", "Spring break trip", "Summer solstice", "Winter solstice",
+      "Juneteenth cookout", "Red drink tradition", "Indigenous Peoples Day", "Earth Day cleanup", "Arbor Day sapling", "Flag Day", "Patriot Day remembrance", "Rosh Hashanah apples and honey", "Yom Kippur fast", "Sukkah building"
+    ],
+    "Hard": [
+      "Krampusnacht", "Feast of St. Nicholas", "Shoes out for candy", "La Befana", "Yule goat", "Mari Lwyd", "Hogmanay first footing", "Burns Night haggis", "Address to a Haggis", "Auld lang syne verses",
+      "Twelfth Night", "Wassail bowl", "Mumming", "Boxing Day hunt debate", "Watch night service", "Polar bear plunge", "Tournament of Roses", "Rose Bowl tradition", "Mummers Parade", "Possum drop controversy",
+      "Lupercalia origins", "St. Valentine beheading", "Courtly love", "Vinegar valentines", "Leap year proposals", "Sadie Hawkins dance", "White Day in Japan", "Qixi festival", "Tanabata wishes", "Dia dos Namorados",
+      "Nowruz haft-sin table", "Holi color throwing", "Songkran water fights", "Vesak lanterns", "Obon festival", "Qingming tomb sweeping", "Hungry Ghost Festival", "Mid-Autumn mooncakes", "Chuseok", "Golden Week",
+      "Semana Santa processions", "Carnival in Rio", "Venice masquerade", "Fastnacht", "Shrove Tuesday pancakes", "Ash Wednesday", "Lent sacrifice", "Palm Sunday fronds", "Maundy Thursday", "Easter Vigil",
+      "Walpurgis Night", "Beltane fires", "Maypole dancing", "Midsummer crown", "Fete de la Musique", "Bastille Day", "Running of the Bulls", "La Tomatina", "Oktoberfest tapping", "Dirndl and lederhosen",
+      "Guy Fawkes Night", "Bonfire effigies", "Remember remember", "All Saints Day", "All Souls Day", "Samhain origins", "Celtic new year", "Soul cakes", "Mischief Night", "Devil's Night",
+      "Las Fallas burning", "Up Helly Aa", "Viking fire festival", "Timkat", "Epiphany plunge", "Theophany blessing", "Orthodox Christmas", "Old New Year", "Maslenitsa blini", "Nowruz jumping fires",
+      "Potlatch tradition", "Powwow etiquette", "Sun Dance", "Green Corn Ceremony", "First salmon ceremony", "Luau imu pig", "Lei Day", "Merrie Monarch hula", "Matariki", "Waitangi Day",
+      "Jubilee years", "Saturnalia role reversal", "Feast of Fools", "Lord of Misrule", "Charivari", "Debutante ball", "Cotillion", "First Night sober celebration", "Watch party etiquette", "Golden hour toast"
+    ],
+    "Advanced": [
+      "Liturgical calendar", "Movable feasts", "Computus calculation", "Paschal full moon", "Gregorian reform", "Julian drift", "Intercalary month", "Lunisolar calendar", "Metonic cycle", "Epact",
+      "Saturnalia to Christmas debate", "Sol Invictus", "Mithraic parallels", "Syncretism", "Christianization of pagan rites", "Yule etymology", "Koliada", "Dionysia festivals", "Eleusinian Mysteries", "Panathenaea",
+      "Hajj rites", "Tawaf circuits", "Eid al-Adha sacrifice", "Ashura observances", "Mawlid debates", "Laylat al-Qadr", "Itikaf retreat", "Zakat al-Fitr", "Shab-e-Barat", "Muharram processions",
+      "Kumbh Mela gathering", "Ratha Yatra chariots", "Thaipusam kavadi", "Ganesh visarjan", "Navaratri nights", "Durga puja pandals", "Kartik Purnima", "Chhath Puja", "Pongal boiling over", "Onam boat races",
+      "Seder order meaning", "Afikoman hiding", "Elijah's cup", "Counting the Omer", "Lag BaOmer bonfires", "Shavuot all-nighter", "Tisha B'Av mourning", "Tashlich casting", "Kol Nidre", "Simchat Torah hakafot",
+      "Vesak thrice-blessed", "Kathina robes", "Uposatha days", "Losar rituals", "Butter sculpture festival", "Monlam prayer festival", "Sky burial customs", "Obon bon odori", "Toro nagashi lanterns", "Shichi-go-san",
+      "Coming of Age Day", "Seijin no Hi", "Quinceañera mass meaning", "Rumspringa", "Amish barn raising", "Shivaree", "Handfasting origins", "Jumping the broom history", "Polterabend plate smashing", "Charivari rough music",
+      "Potlatch ban history", "Ghost Dance movement", "Green Corn busk", "Kinaaldá ceremony", "Vision quest", "Walkabout tradition", "Land diving Pentecost", "Naghol towers", "Crow Fair", "Gathering of Nations",
+      "Jubilee debt forgiveness", "Sabbatical year", "Shmita", "Yovel trumpet", "First fruits offerings", "Lammas loaf", "Harvest home", "Ember days", "Rogation processions", "Beating the bounds",
+      "Secular ritual theory", "Liminality in rites", "Communitas", "Rites of passage stages", "Separation transition incorporation", "Invented traditions", "Hobsbawm thesis", "Civil religion", "Hallmark holiday critique", "Ritual calendar drift"
+    ]
+  },
+  "Fashion & Shopping": {
+    "Kids": [
+      "Light-up sneakers", "Velcro shoes", "Shoes on the wrong feet", "Double knot laces", "Crocs and socks", "Jibbitz charms", "Flip flops", "Rain boots", "Snow boots", "Cleats",
+      "Superhero cape", "Princess dress", "Tutu", "Costume box", "Dress up like mom", "Clip-on tie", "Bow tie", "Suspenders", "Overalls", "Matching family outfits",
+      "Hand-me-downs", "Growth spurt pants", "Rolled up sleeves", "Too big to grow into", "Picture day outfit", "School uniform", "Pajama day", "Backwards day clothes", "Inside out shirt", "Mismatched socks on purpose",
+      "Favorite shirt every day", "Lucky socks", "Tooth fairy pillow", "Backpack with wheels", "Lunchbox choice", "Trapper keeper", "New school supplies", "Back to school shopping", "Trying on jeans ugh", "Mom licking thumb to clean face",
+      "Shopping cart car", "Riding in the cart", "Free cookie from bakery", "Grocery store candy begging", "Checkout tantrum", "Toy aisle detour", "Birthday money burning", "Piggy bank raid", "Gumball machine quarter", "Claw machine try",
+      "Mall food court", "Pretzel stand", "Smoothie stop", "Escalator ride", "Elevator button race", "Mall play place", "Window shopping", "Mannequin wave", "Fitting room hide and seek", "Mirror funny faces",
+      "Sticker shopping", "Squishmallow hunt", "Trading card packs", "Blind box surprise", "Mystery toy", "Gift card from grandma", "Allowance spending", "Lemonade stand money", "Garage sale treasure", "Dollar store spree",
+      "Tooth gap smile photo", "First haircut", "Barber lollipop", "Hair bow collection", "Headband with ears", "Character t-shirt", "Dinosaur hoodie", "Unicorn backpack", "Sparkly everything", "Glow in the dark pajamas",
+      "Jelly shoes", "Slap bracelet", "Friendship bracelets trade", "Mood ring", "Silly glasses", "Fake mustache", "Temporary tattoo sleeve", "Face paint request", "Halloween costume aisle", "Trying on dad's shoes",
+      "Shopping list helper", "Coupon cutting with grandma", "Paying with exact change", "Keep the change", "Receipt as bookmark", "Bag carrying contest", "One trip from the car", "New shoes run faster", "Cape makes you fly", "Tags itch"
+    ],
+    "Easy": [
+      "Skinny jeans", "Baggy jeans", "Ripped jeans", "Mom jeans", "Bell bottoms", "Leggings as pants", "Yoga pants", "Sweatpants day", "Cargo shorts", "Jorts",
+      "Hoodie weather", "Oversized hoodie", "Graphic tee", "Plain white tee", "Polo shirt", "Flannel shirt", "Denim jacket", "Leather jacket", "Puffer coat", "Trench coat",
+      "Little black dress", "Sundress", "Maxi dress", "Jumpsuit", "Romper", "Blazer", "Suit and tie", "Tuxedo", "Bow tie event", "Cufflinks",
+      "High heels", "Stilettos", "Wedges", "Ballet flats", "Loafers", "Sneakerhead", "High tops", "Slip-ons", "Combat boots", "Cowboy boots",
+      "Baseball cap", "Snapback", "Beanie", "Bucket hat", "Fedora", "Sun hat", "Visor", "Beret", "Headband", "Scrunchie",
+      "Hoop earrings", "Stud earrings", "Statement necklace", "Layered necklaces", "Charm bracelet", "Ankle bracelet", "Wedding ring", "Engagement ring", "Watch collection", "Smartwatch band",
+      "Designer handbag", "Crossbody bag", "Tote bag", "Clutch", "Fanny pack", "Backpack purse", "Wallet chain", "Money clip", "Card holder", "Coin purse",
+      "Shopping spree", "Retail therapy", "Window shopping", "Impulse buy", "Buyer's remorse", "Return line", "Store credit", "Gift receipt", "Price tag still on", "Final sale",
+      "Clearance rack", "Sale section", "Half off", "Buy one get one", "Doorbuster", "Flash sale", "Coupon code", "Promo code", "Free shipping minimum", "Cart abandonment",
+      "Thrift store find", "Consignment shop", "Garage sale haggling", "Flea market", "Vintage shop", "Hand-me-down designer", "Outlet mall", "Department store", "Boutique", "Pop-up shop"
+    ],
+    "Medium": [
+      "Capsule wardrobe", "Closet purge", "Does it spark joy", "Donate pile", "Seasonal rotation", "Wardrobe staples", "Investment piece", "Cost per wear", "Fast fashion guilt", "Slow fashion",
+      "Business casual confusion", "Smart casual", "Black tie optional", "Cocktail attire", "Dress code violation", "Casual Friday", "Zoom shirt", "Waist up dressing", "Athleisure everywhere", "Loungewear era",
+      "Dry clean only", "Hand wash cold", "Shrunk in the dryer", "Dye transfer disaster", "Lint roller addict", "Pilling sweater", "Loose thread pull", "Missing button jar", "Hemming jeans", "Tailored fit",
+      "Off the rack", "Made to measure", "Bespoke suit", "Alterations appointment", "Bridal fitting", "Tux rental", "Suit separates", "Break in the shoes", "Blister band-aids", "Heel inserts",
+      "Outfit repeating", "Outfit of the day", "Get ready with me", "Haul video", "Try-on haul", "Unboxing designer", "Dupe versus authentic", "Logomania", "Quiet luxury look", "Stealth wealth",
+      "Street style photos", "Fashion week front row", "Runway to retail", "See now buy now", "Capsule collection drop", "Collab sneakers", "Limited release", "Resale market", "Sneaker bots", "Sold out in seconds",
+      "Size inconsistency", "Vanity sizing", "Petite section", "Tall section", "Plus size range", "Inclusive sizing", "Gender neutral line", "Unisex fit", "True to size reviews", "Runs small warning",
+      "Loyalty points", "Rewards member", "Birthday discount", "Abandoned cart email", "Wish list stalking", "Price drop alert", "Price matching", "Haggling at the market", "Bundle deal", "Upsell at checkout",
+      "Personal shopper", "Stylist box subscription", "Keep or return", "Curated picks", "Style quiz", "Mystery box", "Subscribe and save", "Auto-ship", "Free returns policy", "Return fraud crackdown",
+      "Mall walking", "Dying malls", "Anchor store closing", "Food court nostalgia", "Online versus in-store", "Buy online pickup in store", "Curbside pickup", "Same day delivery", "Package tracking refresh", "Porch pirate season"
+    ],
+    "Hard": [
+      "Haute couture", "Prêt-à-porter", "Atelier", "Maison", "Creative director shuffle", "Fashion house heritage", "Archive pieces", "Runway exclusives", "Couture week", "Petites mains",
+      "Pattern drafting", "Draping on the form", "Muslin toile", "French seams", "Bias cut", "Godet insert", "Princess seams", "Dart manipulation", "Grading sizes", "Tech pack",
+      "Selvedge denim", "Raw denim fades", "Sanforized", "Whiskering", "Chain stitch hem", "Japanese denim loom", "Twill weave", "Herringbone pattern", "Houndstooth", "Glen plaid",
+      "Merino wool grades", "Cashmere ply", "Pima cotton", "Supima", "Egyptian cotton thread count", "Linen slubs", "Silk momme weight", "Vegan leather debate", "Full grain leather", "Patina development",
+      "Goodyear welt", "Blake stitch", "Cordwainer", "Lasted shoes", "Shoe trees", "Cedar inserts", "Resoling worth it", "Cobbler visit", "Break-in period", "Toe box shape",
+      "Trend forecasting", "Color of the year", "Pantone drop", "Mood boards", "Trend cycles shrinking", "Microtrends", "Core suffix trends", "Aesthetic wars", "Algorithm fashion", "Haul culture backlash",
+      "Deadstock fabric", "Upcycled collection", "Circular fashion", "Take-back programs", "Textile recycling", "Greenwashing claims", "Supply chain audit", "Garment worker wages", "Rana Plaza legacy", "Transparency index",
+      "Grey market goods", "Parallel imports", "Authentication service", "Legit check", "Superfake bags", "Serial number check", "Date code stamps", "Receipt provenance", "Resale authentication", "Counterfeit raids",
+      "Visual merchandising", "Planogram", "Loss leader strategy", "Shrinkage inventory", "Mystery shopper", "Conversion rate retail", "Average basket size", "Footfall traffic", "Endcap placement", "Impulse zone checkout",
+      "Archive runway resale", "Grail piece", "Holy grail find", "Estate sale picking", "Dead mall liquidation", "Sample sale crush", "Friends and family discount", "Employee hold", "Back room ask", "Final markdown math"
+    ],
+    "Advanced": [
+      "Sumptuary laws", "Sartorial hierarchy", "Livery origins", "Dandyism", "Beau Brummell", "Savile Row bespoke", "Neapolitan shoulder", "Spalla camicia", "Drape cut", "English versus Italian tailoring",
+      "Dior's New Look", "Chanel's jersey revolution", "Poiret corset liberation", "Schiaparelli surrealism", "Balenciaga's architecture", "Yves Saint Laurent Le Smoking", "Halston minimalism", "Studio 54 style", "Japanese avant-garde", "Antwerp Six",
+      "Deconstructionism Margiela", "Rei Kawakubo lumps", "Yohji's black", "Issey Miyake pleats", "A-POC concept", "Comme des Garçons codes", "Archive fashion collecting", "Museum acquisitions", "Met Gala themes", "Costume Institute",
+      "Textile mordants", "Natural dye indigo vats", "Madder root reds", "Cochineal", "Tyrian purple", "Ikat resist dyeing", "Shibori techniques", "Batik wax", "Jacquard loom punch cards", "Dobby weave",
+      "Worth and the first label", "Licensing empire collapse", "Pierre Cardin lesson", "Halstonization", "Brand dilution", "Masstige strategy", "Diffusion lines", "Bridge collections", "Vertical integration Zara", "SPA model",
+      "Hype cycle drops", "Artificial scarcity", "Raffle culture", "Chrome Hearts pricing", "Veblen goods", "Giffen paradox fashion", "Conspicuous consumption", "Inconspicuous consumption shift", "Taste signaling", "Cultural capital Bourdieu",
+      "Zeitgeist dressing", "Hemline index theory", "Lipstick effect", "Recession core", "Normcore manifesto", "Gorpcore", "Avant basic critique", "Trickle down theory Simmel", "Bubble up streetwear", "Trickle across",
+      "Pattern piracy history", "Design piracy acts", "Trademark versus copyright fashion", "Trade dress protection", "Red sole litigation", "Useful article doctrine", "Star Athletica ruling", "Fashion law niche", "Licensing royalties", "Celebrity muse contracts",
+      "RFID inventory", "Smart fitting rooms", "Virtual try-on AR", "Digital fashion NFTs", "Metaverse skins", "3D knitting machines", "Zero waste pattern cutting", "Subtraction cutting", "TR cutting Julian Roberts", "Parametric design",
+      "Anthropology of adornment", "Dress as communication", "Enclothed cognition", "Uniform psychology", "Power dressing studies", "Modesty fashion market", "Adaptive fashion design", "Universal design clothing", "Sensory friendly garments", "Magnetic closures innovation"
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "Food & Drink": {
+    "Kids": [
+      "Pizza slice", "Pepperoni", "Chicken nuggets", "Dino nuggets", "Mac and cheese", "Grilled cheese", "Peanut butter and jelly", "Hot dog", "Hamburger", "French fries",
+      "Ketchup", "Mustard", "Ranch dip", "Spaghetti and meatballs", "Taco night", "Quesadilla", "Burrito", "Nachos", "Popcorn", "Pretzel",
+      "Goldfish crackers", "Fruit snacks", "Juice pouch", "Chocolate milk", "Strawberry milk", "Apple slices", "Banana", "Grapes", "Watermelon slice", "Orange slices at halftime",
+      "Carrot sticks", "Celery with peanut butter", "Ants on a log", "String cheese", "Yogurt tube", "Cereal with marshmallows", "Pancakes", "Waffles", "French toast", "Scrambled eggs",
+      "Bacon", "Toast with butter", "Bagel", "Donut with sprinkles", "Muffin", "Cupcake", "Birthday cake", "Ice cream cone", "Ice cream sundae", "Banana split",
+      "Sprinkles", "Whipped cream", "Cherry on top", "Milkshake", "Root beer float", "Slushie", "Snow cone", "Popsicle", "Fudgesicle", "Cotton candy",
+      "Candy cane", "Gummy bears", "Gummy worms", "Sour candy", "Lollipop", "Jawbreaker", "Bubble gum", "Chocolate chip cookie", "Oreo and milk", "Brownies",
+      "S'mores", "Marshmallow", "Graham cracker", "Hot chocolate", "Apple juice", "Lemonade", "Fruit punch", "Capri Sun", "Happy Meal", "Kids menu",
+      "Drive-through window", "Pizza delivery guy", "Lunchables", "School lunch tray", "Snack time", "Dessert first", "Eat your vegetables", "Broccoli trees", "Mashed potatoes", "Corn on the cob",
+      "Spicy food dare", "Brain freeze slurp", "Secret family recipe", "Licking the spoon", "Cookie dough", "Baking with grandma", "Pancake flip", "Sandwich cut diagonal", "Pizza crust leftover", "Dipping sauce"
+    ],
+    "Easy": [
+      "Sushi", "Ramen", "Dumplings", "Egg rolls", "Fried rice", "Fortune cookie", "Pad thai", "Curry", "Burrito bowl", "Guacamole",
+      "Salsa", "Queso", "Tortilla chips", "Fajitas", "Enchiladas", "Meatloaf", "Pot roast", "Fried chicken", "Mashed potatoes and gravy", "Biscuits",
+      "Cornbread", "Mac salad", "Coleslaw", "Potato salad", "Deviled eggs", "Barbecue ribs", "Pulled pork", "Brisket", "Chicken wings", "Buffalo sauce",
+      "Blue cheese", "Caesar salad", "Garden salad", "Croutons", "Salad dressing", "Soup and salad", "Tomato soup", "Chicken noodle soup", "Clam chowder", "Chili",
+      "Garlic bread", "Breadsticks", "Lasagna", "Alfredo", "Pesto", "Meatball sub", "Philly cheesesteak", "Club sandwich", "BLT", "Grilled chicken",
+      "Steak", "Medium rare", "Well done", "Baked potato", "Sweet potato fries", "Onion rings", "Mozzarella sticks", "Jalapeño poppers", "Loaded fries", "Food truck",
+      "Buffet", "All you can eat", "Appetizers", "Main course", "Dessert menu", "Doggy bag", "Leftovers night", "Takeout boxes", "Chopsticks", "Soy sauce",
+      "Wasabi", "Ginger ale", "Sweet tea", "Iced coffee", "Latte", "Cappuccino", "Espresso shot", "Decaf", "Energy drink", "Smoothie",
+      "Protein shake", "Orange juice pulp", "Coconut water", "Sparkling water", "Tap water", "Ice cubes", "Bendy straw", "Coffee creamer", "Sugar packet", "Salt and pepper",
+      "Hot sauce", "Sriracha", "Maple syrup", "Honey", "Jam", "Nutella", "Avocado toast", "Everything bagel", "Cream cheese", "Breakfast burrito"
+    ],
+    "Medium": [
+      "Brunch reservations", "Bottomless mimosas", "Happy hour specials", "Early bird dinner", "Chef's special", "Daily soup", "Market price", "Separate checks", "Splitting the bill", "Tipping twenty percent",
+      "Secret menu item", "Off-menu order", "Hold the onions", "Extra cheese please", "On the side", "Substitutions", "Allergy warning", "Gluten free option", "Dairy free", "Plant based",
+      "Impossible burger", "Cauliflower crust", "Zoodles", "Meal kit delivery", "Grocery haul", "Farmers market run", "Organic aisle", "Free range eggs", "Grass fed beef", "Wild caught salmon",
+      "Food coma", "Second helping", "Thirds", "Cheat day", "Midnight fridge raid", "Hangry", "Stress eating", "Comfort food", "Guilty pleasure snack", "Emotional support fries",
+      "Taco Tuesday deal", "Pizza Friday tradition", "Sunday roast", "Potluck dish", "Casserole for the neighbors", "Signature dish", "Family recipe box", "Grandma's cooking", "Home cooked meal", "Burnt the dinner",
+      "Smoke alarm chef", "Kitchen disaster", "Recipe fail", "Pinterest fail", "Overcooked pasta", "Undercooked chicken", "Too much salt", "Needs more garlic", "Taste test", "Secret ingredient",
+      "Slow cooker dump meal", "One pot wonder", "Sheet pan dinner", "Air fryer everything", "Cast iron cornbread", "Marinating overnight", "Low and slow", "Sear the steak", "Rest the meat", "Deglaze the pan",
+      "Wine pairing", "House red", "Craft beer flight", "IPA snob", "Seasonal brew", "Mocktail menu", "Virgin margarita", "Espresso martini", "Old fashioned", "On the rocks",
+      "Dirty martini", "With a twist", "Last call", "Open bar", "Cash bar", "Designated driver drinks free", "Bar snacks", "Peanuts and pretzels", "Trivia night wings", "Karaoke and nachos",
+      "Street tacos", "Gas station sushi", "Airport food prices", "Stadium hot dog", "Movie theater butter", "Fair food", "Deep fried Oreo", "Funnel cake", "Corn dog stand", "Elephant ear"
+    ],
+    "Hard": [
+      "Umami bomb", "Flavor profile", "Mouthfeel", "Al dente bite", "Caramelization", "Maillard reaction", "Deglazing", "Reduction sauce", "Emulsification", "Broken sauce",
+      "Mise en place", "Prep station", "Line cook", "Expediter", "Eighty-six it", "In the weeds", "Behind you hot", "Yes chef", "Open kitchen", "Chef's table",
+      "Tasting menu", "Prix fixe", "Amuse-bouche", "Palate cleanser", "Intermezzo", "Small plates", "Shared plates concept", "Farm to table", "Nose to tail", "Root to stem",
+      "Sous vide bath", "Reverse sear", "Dry brine", "Wet brine", "Spatchcock", "Confit", "Braise", "Blanch and shock", "Par-baked", "Proofing dough",
+      "Sourdough starter", "Autolyse", "Crumb structure", "Open crumb", "Scoring the loaf", "Dutch oven bake", "Laminated dough", "Croissant layers", "Choux pastry", "Tempered chocolate",
+      "Ganache", "Crème anglaise", "Pâte à bombe", "Italian meringue", "Soft peaks", "Stiff peaks", "Folding not stirring", "Overworked gluten", "Resting the batter", "Bloom the gelatin",
+      "Charcuterie spread", "Cured meats", "Prosciutto", "Soppressata", "Aged cheddar", "Triple cream brie", "Rind on or off", "Pairing board", "Accoutrements", "Cornichons",
+      "Natural wine", "Orange wine", "Tannins", "Dry finish", "Oaky notes", "Decanting", "Sommelier pick", "Corkage fee", "House pour", "Vintage year",
+      "Single origin beans", "Pour over ritual", "Cold brew concentrate", "Nitro coffee", "Flat white", "Cortado", "Affogato", "Third wave coffee", "Latte art", "Burnt espresso",
+      "Ghost kitchen", "Dark kitchen brand", "Michelin star chase", "James Beard award", "Pop-up dinner", "Supper club", "Omakase counter", "Izakaya night", "Tapas crawl", "Aperitivo hour"
+    ],
+    "Advanced": [
+      "Molecular gastronomy", "Spherification", "Liquid nitrogen dessert", "Foam and gel plating", "Deconstructed classic", "Edible flowers garnish", "Tweezers plating", "Negative space plating", "Tasting spoon course", "Fourteen course degustation",
+      "Maillard versus caramelization", "Water activity", "Sous vide pasteurization", "Enzymatic browning", "Retrogradation", "Starch gelatinization", "Protein denaturation", "Fat washing", "Clarified milk punch", "Consommé raft",
+      "Escoffier brigade", "Garde manger", "Saucier station", "Tournant", "Commis chef", "Stagiaire", "Trailing a kitchen", "Family meal", "Covers per night", "Turn and burn",
+      "Mother sauces", "Espagnole", "Velouté", "Béchamel", "Hollandaise split", "Beurre blanc", "Beurre monté", "Gastrique", "Agrodolce", "Chimichurri",
+      "Nixtamalization", "Masa harina", "Mole negro", "Achiote paste", "Epazote", "Kombu dashi", "Katsuobushi", "Ichiban dashi", "Umami synergy", "MSG rehabilitation",
+      "Koji fermentation", "Lacto-fermented pickles", "Wild fermentation", "Brine percentage", "Kahm yeast", "Scoby hotel", "Secondary fermentation", "Malolactic fermentation", "Brettanomyces", "Lees aging",
+      "Terroir expression", "Biodynamic vineyard", "Pét-nat", "Méthode champenoise", "Disgorgement", "Dosage level", "Solera system", "Amaro bitterness", "Fernet handshake", "Bartender's choice",
+      "Single udder butter", "Raw milk cheese", "Affinage cave", "Washed rind funk", "Cheese mites", "Protected designation", "DOP certification", "Appellation rules", "Heritage breed pork", "Dry aged funk",
+      "Caviar service", "Mother of pearl spoon", "Bluefin auction", "Ike jime technique", "Dry aged fish", "Nose to tail butchery", "Whole animal program", "Offal menu", "Sweetbreads", "Bone marrow luge",
+      "Zero waste kitchen", "Trash cooking movement", "Food cost percentage", "Menu engineering", "Loss leader dish", "Ghost pepper scale", "Scoville units", "Capsaicin tolerance", "Supertaster gene", "Miracle berry tasting"
+    ]
+  },
+  "Animals & Nature": {
+    "Kids": [
+      "Puppy", "Kitten", "Bunny rabbit", "Hamster", "Guinea pig", "Goldfish", "Turtle", "Parrot", "Pony", "Baby chick",
+      "Duckling", "Piglet", "Lamb", "Baby goat", "Calf", "Fawn", "Cub", "Joey in a pouch", "Tadpole", "Caterpillar",
+      "Butterfly", "Ladybug", "Firefly", "Grasshopper", "Ant hill", "Bumblebee", "Spider web", "Worm after rain", "Snail trail", "Roly poly bug",
+      "Frog on a lily pad", "Toad", "Lizard", "Gecko", "Chameleon changing colors", "Snake shedding skin", "Dinosaur bones", "T-rex arms", "Triceratops horns", "Woolly mammoth",
+      "Lion's roar", "Tiger stripes", "Zebra stripes", "Giraffe's long neck", "Elephant trunk", "Hippo yawn", "Rhino horn", "Monkey swinging", "Gorilla chest pound", "Sloth moving slow",
+      "Panda eating bamboo", "Koala hugging a tree", "Kangaroo hop", "Penguin waddle", "Polar bear", "Seal clapping", "Walrus tusks", "Dolphin jump", "Whale spout", "Shark fin",
+      "Octopus arms", "Starfish", "Jellyfish sting", "Crab walking sideways", "Lobster claws", "Clownfish", "Seahorse", "Puffer fish", "Stingray", "Sea turtle",
+      "Owl hoot", "Eagle soaring", "Woodpecker pecking", "Hummingbird", "Flamingo on one leg", "Peacock feathers", "Rooster crow", "Chicken coop", "Birdhouse", "Bird nest with eggs",
+      "Squirrel burying nuts", "Chipmunk cheeks", "Raccoon in the trash", "Skunk spray", "Porcupine quills", "Hedgehog ball", "Beaver dam", "Otter floating", "Fox den", "Deer in headlights",
+      "Rainbow after rain", "Puddle splashing", "Mud pie", "Four seasons", "Falling leaves", "First snow", "Icicles", "Spring flowers", "Dandelion wish", "Cloud shapes"
+    ],
+    "Easy": [
+      "Wolf pack", "Grizzly bear", "Black bear", "Moose antlers", "Elk", "Bison", "Coyote howl", "Bobcat", "Mountain lion", "Wild boar",
+      "Cheetah sprint", "Leopard spots", "Jaguar", "Hyena laugh", "Wildebeest", "Gazelle", "Antelope", "Warthog", "Meerkat lookout", "Ostrich",
+      "Emu", "Toucan beak", "Parakeet", "Cockatoo", "Macaw", "Pelican pouch", "Seagull stealing fries", "Pigeon", "Crow", "Raven",
+      "Bat cave", "Vampire bat", "Mole tunnel", "Groundhog", "Prairie dog", "Armadillo", "Opossum playing dead", "Weasel", "Ferret", "Mink",
+      "Salmon swimming upstream", "Trout", "Catfish whiskers", "Bass fishing", "Eel", "Piranha teeth", "Swordfish", "Marlin", "Tuna", "Anchovy",
+      "Coral reef colors", "Sea anemone", "Barnacles", "Plankton", "Krill", "Manta ray", "Hammerhead shark", "Great white", "Orca pod", "Humpback whale",
+      "Rainforest canopy", "Jungle vines", "Swamp gator", "Crocodile tears", "Komodo dragon", "Iguana", "Boa constrictor", "Cobra hood", "Rattlesnake rattle", "Python",
+      "Tarantula", "Scorpion sting", "Praying mantis", "Dragonfly", "Moth to a flame", "Cricket chirp", "Cicada summer", "Termite mound", "Wasp nest", "Beehive",
+      "Honeycomb", "Queen bee", "Pollination", "Milkweed", "Monarch migration", "Robin in spring", "Blue jay", "Cardinal", "Sparrow", "Finch",
+      "Oak tree", "Pine cone", "Maple leaf", "Weeping willow", "Redwood giant", "Cactus needles", "Tumbleweeed", "Fern", "Moss on rocks", "Mushroom ring"
+    ],
+    "Medium": [
+      "Apex predator", "Food chain", "Food web", "Herbivore", "Carnivore", "Omnivore", "Scavenger", "Predator and prey", "Natural selection", "Survival of the fittest",
+      "Camouflage", "Mimicry", "Warning colors", "Playing dead", "Fight or flight", "Hibernation", "Migration season", "Nocturnal animals", "Diurnal", "Echolocation",
+      "Pack mentality", "Alpha wolf myth", "Herd immunity... of sheep", "Flock of birds", "Murmuration", "School of fish", "Pod of whales", "Pride of lions", "Murder of crows", "Gaggle of geese",
+      "Endangered species", "Extinct animals", "Conservation effort", "Wildlife sanctuary", "National park ranger", "Poaching problem", "Habitat loss", "Reintroduced wolves", "Invasive species", "Native plants",
+      "Mating dance", "Courtship display", "Nesting season", "Egg clutch", "Litter of puppies", "Marsupial pouch", "Metamorphosis", "Chrysalis", "Molting", "Antler shed",
+      "Territorial marking", "Scent glands", "Pheromones", "Alpha male standoff", "Pecking order", "Dominance display", "Submission roll", "Grooming ritual", "Symbiosis", "Parasite",
+      "Venom versus poison", "Antivenom", "Constrictor squeeze", "Ambush predator", "Pursuit predator", "Keystone species", "Indicator species", "Umbrella species", "Trophic cascade", "Yellowstone wolves effect",
+      "Tide pool ecosystem", "Kelp forest", "Mangrove roots", "Estuary nursery", "Wetland filter", "Old growth forest", "Understory", "Forest floor", "Canopy layer", "Emergent layer",
+      "Watershed moment", "Erosion", "Sediment", "Glacier melt", "Permafrost", "Drought cycle", "Wildfire season", "Controlled burn", "Lightning strike", "Flash flood",
+      "Compost pile", "Earthworm castings", "Pollinator garden", "Bee colony collapse", "Monarch waystation", "Birdwatching list", "Trail camera", "Catch and release", "Leave no trace", "Junior ranger badge"
+    ],
+    "Hard": [
+      "Bioluminescence", "Anglerfish lure", "Deep sea vents", "Abyssal zone", "Twilight zone ocean", "Pressure adaptation", "Countershading", "Aposematism", "Batesian mimicry", "Müllerian mimicry",
+      "Convergent evolution", "Divergent evolution", "Adaptive radiation", "Darwin's finches", "Galápagos tortoise", "Endemic species", "Speciation", "Hybrid vigor", "Genetic bottleneck", "Founder effect",
+      "Eusocial insects", "Hive mind", "Waggle dance", "Royal jelly", "Drone bees", "Swarm intelligence", "Ant supercolony", "Leafcutter farm", "Fungus farming ants", "Honeydew ranching",
+      "Crepuscular animals", "Cathemeral", "Torpor", "Brumation", "Estivation", "Diapause", "Circadian rhythm", "Zeitgeber", "Photoperiodism", "Magnetic navigation",
+      "Electroreception", "Lateral line", "Jacobson's organ", "Infrared pits", "Ultrasonic calls", "Infrasound elephants", "Whale song dialects", "Dolphin signature whistle", "Mimic octopus", "Cuttlefish hypnosis",
+      "Apex mesopredator release", "Rewilding debate", "Wildlife corridor", "Habitat fragmentation", "Edge effect", "Island biogeography", "Carrying capacity", "Boom and bust cycle", "Predator satiation", "Masting trees",
+      "Mycorrhizal network", "Wood wide web", "Allelopathy", "Nitrogen fixation", "Carbon sink", "Peat bog", "Methane seep", "Nurse log", "Pioneer species", "Climax community",
+      "Riparian zone", "Benthic zone", "Pelagic fish", "Anadromous salmon", "Catadromous eels", "Upwelling zone", "Red tide bloom", "Dead zone", "Ocean acidification", "Coral bleaching",
+      "CITES treaty", "Red list status", "Critically endangered", "Functionally extinct", "Lazarus species", "De-extinction debate", "Frozen zoo", "Seed vault", "Ex situ conservation", "Flagship species",
+      "Thermoregulation", "Ectotherm", "Endotherm", "Gigantothermy", "Allen's rule", "Bergmann's rule", "Sexual dimorphism", "Lek mating", "Brood parasitism", "Kleptoparasitism"
+    ],
+    "Advanced": [
+      "Extremophiles", "Tardigrade cryptobiosis", "Thermophile vents", "Halophile", "Chemosynthesis", "Methanogens", "Archaea domain", "Horizontal gene transfer", "Endosymbiosis theory", "Mitochondrial Eve",
+      "Punctuated equilibrium", "Red Queen hypothesis", "Fisherian runaway", "Handicap principle", "Kin selection", "Hamilton's rule", "Reciprocal altruism", "Evolutionarily stable strategy", "Frequency dependent selection", "Balancing selection",
+      "Phenotypic plasticity", "Epigenetic inheritance", "Baldwin effect", "Niche construction", "Extended phenotype", "Beaver dam phenotype", "Coevolutionary arms race", "Pollinator syndrome", "Obligate mutualism", "Fig wasp contract",
+      "Trophic mismatch", "Phenological shift", "Range shift poleward", "Assisted migration", "Genetic rescue", "Inbreeding depression", "Outbreeding depression", "Hybrid zone", "Ring species", "Cryptic species complex",
+      "eDNA sampling", "Camera trap grid", "Mark recapture", "Telemetry collar", "Stable isotope analysis", "Otolith rings", "Dendrochronology", "Palynology", "Coprolite analysis", "Subfossil lemurs",
+      "Pleistocene megafauna", "Overkill hypothesis", "Ghost of predation past", "Anachronistic fruit", "Avocado and gomphotheres", "Osage orange mystery", "Island dwarfism", "Island gigantism", "Foster's rule", "Insular woodiness",
+      "Mast seeding synchrony", "Predator swamping", "Cicada prime numbers", "Semelparity", "Iteroparity", "R and K selection", "Life history tradeoffs", "Senescence theories", "Negligible senescence", "Immortal jellyfish",
+      "Holobiont concept", "Microbiome transplant", "Germ free mice", "Gut brain axis", "Zoonotic spillover", "Reservoir host", "Vector competence", "Dilution effect", "One Health approach", "Sentinel species",
+      "Umwelt concept", "Theory of mind animals", "Mirror test", "Cephalopod cognition", "Corvid tool use", "Cultural transmission orcas", "Dialects in birdsong", "Vocal learning clades", "Play behavior function", "Grief in elephants",
+      "Biophilia hypothesis", "Shifting baseline syndrome", "Ecological amnesia", "Novel ecosystem", "Anthropocene marker", "Holocene extinction", "Background extinction rate", "Living fossil", "Coelacanth discovery", "Wollemi pine"
+    ]
+  }
+}

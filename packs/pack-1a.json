@@ -1,0 +1,170 @@
+{
+  "Sports & Games": {
+    "Kids": [
+      "Soccer ball", "Basketball hoop", "Trampoline", "Monkey bars", "Swing set", "Playground slide", "Seesaw", "Sandbox", "Recess", "Gym class",
+      "Field day", "Water balloons", "Pool noodle", "Cannonball", "Belly flop", "Goggles", "Floaties", "Hula hoop", "Pogo stick", "Scooter",
+      "Training wheels", "Roller skates", "Ice skating rink", "Sledding", "Snowball fight", "Building a snowman", "Snow fort", "Water gun", "Freeze dance", "Cartwheel",
+      "Somersault", "Handstand", "Backflip", "Monkey in the middle", "Legos", "Hot Wheels", "Toy cars", "Action figure", "Pokémon cards", "Trading cards",
+      "Mario Kart", "Minecraft", "Roblox", "Nerf battle", "Pillow fort", "Blanket fort", "Obstacle course", "Jumping jacks", "Push-ups", "Race to the fence",
+      "Piggyback ride", "Leap frog", "Wheelbarrow race", "Egg toss", "Water slide", "Slip and slide", "Bounce house", "Ball pit", "Mini golf", "Go-karts",
+      "Laser tag", "Paintball", "Bumper cars", "Ferris wheel", "Roller coaster", "Merry-go-round", "Carnival games", "Ring toss", "Duck pond game", "Prize tickets",
+      "Bowling pins", "Kickball game", "T-ball", "Little League", "Soccer practice", "Swim lessons", "Karate class", "Dance class", "Cheer squad", "Team captain",
+      "Picking teams", "Time out", "Do-over", "Cheating", "Sore loser", "Good game", "High five", "Fist bump", "Victory dance", "Gold star",
+      "Freeze tag", "Flashlight tag", "Sharks and minnows", "Mother may I", "Follow the leader", "Hot lava", "The floor is lava", "Staring contest champ", "Rock skipping", "Catching fireflies",
+      "Jump rope rhymes", "Double Dutch", "Chinese jump rope", "Wall ball", "Handball", "Gaga ball", "Nine square", "Spikeball", "Cornhole toss", "Ladder golf"
+    ],
+    "Easy": [
+      "Badminton", "Lacrosse", "Rugby", "Cricket", "Softball", "Track", "Diving", "Rowing", "Sailing", "Judo",
+      "Fencing", "Polo", "Curling", "Biking", "Hiking", "Jogging", "Stretching", "Weights", "Pull-ups", "Sit-ups",
+      "Scoreboard clock", "Stadium lights", "Locker room", "Bleachers", "Concessions", "Foam finger", "Face paint", "Team colors", "Season tickets", "Front office",
+      "Goal post", "Free kick", "Corner flag", "Yellow flag", "End zone", "Base path", "Home plate", "Dugout", "On deck", "Batting helmet",
+      "Shin guards", "Mouthguard", "Wristbands", "Knee pads", "Elbow pads"
+    ],
+    "Medium": [
+      "Walk-off win", "Buzzer sounds", "Shot clock", "Triple threat", "Give and go", "Box out", "Rebound machine", "Bench points", "Starting five", "Sixth man award",
+      "Two-point stance", "Red zone", "Fourth and goal", "Punt return", "Kickoff return", "Flag on the play", "Chain gang", "Goal line stand", "Victory formation", "Kneel down",
+      "Change-up pitch", "Full count", "Double header", "Rain delay", "Ground rule double", "Warning track", "Batting average", "Pinch runner", "Squeeze bunt", "Called strike",
+      "Card counting", "Wild card round", "Winner's bracket", "Loser's bracket", "Round robin", "Sudden victory", "Rubber match", "Grudge match", "Title defense", "Undisputed champ",
+      "Game seven", "Series sweep", "Comeback win", "Upset alert", "Home crowd"
+    ],
+    "Hard": [
+      "Pick and pop", "Iso play", "Zone defense", "Man-to-man", "Press break", "Backdoor cut", "Euro step", "Step-back jumper", "Floater", "Putback dunk",
+      "Catch and shoot", "Heat check", "Garbage time", "Load management", "Flop", "And-one", "Four-point play", "Shot clock violation", "Goaltending", "Charge call",
+      "Immaculate reception", "Hail Mary answered", "Butt fumble", "Icing the kicker", "Two-point try", "Fake punt", "Flea flicker", "Hook and ladder", "Hard count", "Play clock",
+      "Can of corn catch", "Painting the corner", "Payoff pitch", "Quality start", "Blown save", "Cycle hitter", "Golden sombrero", "Small ball", "Moneyball", "Hot stove season",
+      "Photo finish win", "Dark horse team", "Bracket buster", "Glass cannon", "Clutch gene"
+    ],
+    "Advanced": [
+      "Caught in a pickle", "Uncle Charlie", "Eephus pitch", "Vulcan changeup", "Spitball", "Corked bat", "Tommy John surgery", "Rule 5 draft", "Arbitration hearing", "Qualifying offer",
+      "Nickel defense", "Dime package", "Mike linebacker", "A-gap blitz", "Cover two shell", "Tampa two", "Zone read option", "RPO play", "Pistol formation", "Jet sweep",
+      "Pick six return", "Illegal touching", "Intentional grounding", "Tuck rule", "Fair catch kick", "Drop kick", "Onside recovery", "Squib kick", "Coffin corner punt", "Pooch kick",
+      "Zugzwang position", "Smothered mate", "Back-rank mate", "Windmill tactic", "Zwischenzug", "Prophylaxis", "Overloading the defender", "Tempo gain", "Poisoned pawn", "Exchange sacrifice",
+      "Nash equilibrium", "Metagame", "Min-maxing", "Speedrun record", "Frame data"
+    ]
+  },
+  "Pop Culture": {
+    "Kids": [
+      "YouTube video", "YouTuber", "MrBeast", "Gaming channel", "Unboxing toys", "Slime video", "Satisfying video", "Emoji movie night", "Movie marathon", "Popcorn and a movie",
+      "Bluey", "Paw Patrol", "Peppa Pig", "Sonic the Hedgehog", "Pikachu", "Charizard", "Pokédex", "Squirtle", "Ash Ketchum", "Gotta catch em all",
+      "Elsa", "Olaf", "Let It Go", "Moana's boat", "Maui", "Simba", "Nemo", "Dory", "Lightning McQueen", "Buzz Lightyear",
+      "Woody the cowboy", "Mr. Potato Head", "Minions", "Gru", "Despicable Me", "Shrek's swamp", "Donkey from Shrek", "Kung Fu Panda", "Po the panda", "Baby Shark",
+      "Cocomelon", "SpongeBob's pineapple", "Patrick Star", "Squidward", "Krabby Patty", "Plankton", "Dora the Explorer", "Backpack and map", "Swiper no swiping", "Boots the monkey",
+      "Harry Potter's scar", "Hogwarts", "Magic wand", "Hermione", "Dumbledore", "Quidditch", "Sorting Hat", "Golden Snitch", "Invisibility cloak", "Platform nine and three quarters",
+      "Grogu", "Baby Yoda's pod", "Lightsaber", "Darth Vader's mask", "Chewbacca", "R2-D2", "BB-8", "The Force", "Stormtrooper", "Millennium Falcon",
+      "Spider-Man's web", "Hulk smash", "Captain America's shield", "Thor's hammer", "Iron Man's suit", "Batmobile", "Batcave", "Superman's cape", "Wonder Woman's lasso", "Superhero landing",
+      "Comic books", "Graphic novel", "Dog Man", "Captain Underpants", "Diary of a Wimpy Kid", "Percy Jackson", "Goosebumps books", "Book fair", "Scholastic catalog", "Library card",
+      "Taylor Swift concert", "Friendship bracelets", "Kidz Bop", "Talent show act", "Lip sync battle", "Dance challenge", "Fortnite dance", "Griddy dance", "Victory royale", "Level up"
+    ],
+    "Easy": [
+      "Microphone drop", "Stage lights", "Tour poster", "Album cover", "Band t-shirt", "Concert tickets", "Front row seats", "Crowd surfing", "Glow sticks", "Confetti cannon",
+      "Movie poster", "Ticket stub", "Red velvet rope", "Flash photography", "Interview", "Magazine cover", "Billboard", "Fan mail", "Poster on the wall", "Celebrity look-alike",
+      "Dance moves", "Theme song", "Catchy chorus", "Humming a tune", "Stuck in your head", "Volume up", "Skip the ad", "Shuffle play", "Repeat song", "Playlist name",
+      "Famous couple", "Stage name", "Tour bus life", "Backup dancers", "Drummer"
+    ],
+    "Medium": [
+      "Grammy speech", "Album of the year", "Song of the summer", "Chart topper", "Debut album", "World tour", "Meet and greet", "VIP pass", "Merch table", "Opening night",
+      "Oscar nominee", "Best picture", "Movie critic", "Rotten Tomatoes score", "Opening weekend", "Casting rumor", "Director's chair", "Table read", "Screen test", "Award season buzz",
+      "Reality show drama", "Reunion episode", "Spin-off series", "Guest judge", "Celebrity cameo", "Host monologue", "Musical guest", "Live from New York", "Game show host", "Lightning round",
+      "Fan convention", "Autograph line", "Photo op", "Panel discussion", "Celebrity podcast", "Exclusive interview", "Breaking the internet", "Trending topic", "Viral moment", "Stan account",
+      "Paparazzi chase", "Body double", "Movie magic", "Behind the scenes tour", "Press tour"
+    ],
+    "Hard": [
+      "Concept album rollout", "Surprise drop", "Deluxe edition", "Vault tracks", "Easter egg hunt", "Album era", "Fan theories", "Lyric decoding", "Hidden track", "Vinyl exclusive",
+      "Box office flop", "Sleeper hit summer", "Franchise reboot", "Origin story movie", "Post-credit tease", "Cinematic universe fatigue", "Recasting controversy", "Director's cut release", "Test audience", "Focus group notes",
+      "Parasocial fans", "Stan wars", "Fandom drama", "Ship name", "Cancel campaign", "Apology video", "Notes app apology", "Soft launch relationship", "Hard launch couple", "PR relationship",
+      "Nepo baby debate", "Industry plant", "One-album wonder", "Sophomore slump", "Critical darling", "Commercial flop", "Cult following", "Comeback single", "Legacy act", "Farewell tour scam",
+      "Lip sync scandal", "Hologram concert", "Residency show", "Supergroup", "Side project"
+    ],
+    "Advanced": [
+      "Payola scandal", "Masters dispute", "Re-recorded albums", "Catalog sale", "Streaming royalties", "Mechanical licensing", "Sync placement", "Needle drop", "Interpolation", "Sample clearance",
+      "Auteur director", "Final cut privilege", "Development hell", "Script doctor", "Uncredited rewrite", "Pickup shots", "Day-and-date release", "Four-quadrant movie", "Counterprogramming", "Awards campaign budget",
+      "Method acting stories", "Chameleon actor", "Typecast forever", "Range debate", "Scene partner", "Table stakes role", "Against type casting", "Prestige television", "Peak TV era", "Streaming bubble",
+      "Media literacy discourse", "Parasocial breakup", "Milkshake duck", "Main character syndrome", "Discourse fatigue", "Hot take economy", "Thinkpiece cycle", "Press junket fatigue", "Streisand effect moment", "Manufactured beef",
+      "EGOT chase", "Category fraud", "For your consideration ads", "Snub narrative", "Lifetime achievement award"
+    ]
+  },
+  "Geography": {
+    "Kids": [
+      "Treasure map", "X marks the spot", "Pirate ship", "Desert island", "Palm tree", "Coconut", "Seashells", "Sandcastle", "Beach towel", "Boogie board",
+      "Tide pools", "Starfish", "Crab on the beach", "Lifeguard tower", "Lighthouse beam", "Ferry boat", "Rowboat", "Canoe", "Paddle boat", "Fishing dock",
+      "Campfire", "Tent", "Sleeping bag", "Marshmallow roast", "Trail mix", "Hiking trail", "Waterfall splash", "Rope bridge", "Tree house", "Secret cave",
+      "Mountain top", "Snowy mountain", "Ski lift ride", "Hot cocoa lodge", "Forest", "Woods", "Pine tree", "Log cabin", "Riverbank", "Skipping rocks",
+      "Pond frogs", "Duck pond", "Butterfly garden", "Flower field", "Corn maze", "Pumpkin patch", "Apple orchard", "Petting zoo", "Farm animals", "Barnyard",
+      "Big city lights", "Skyscraper windows", "Taxi cab", "Subway ride", "City bus", "Crosswalk", "Street signs", "Traffic light", "Fire station", "Police station",
+      "School bus route", "Neighborhood", "Cul-de-sac", "Mailman's route", "Front yard", "Backyard fence", "Sidewalk chalk", "Lemonade stand", "Garage sale signs", "Ice cream truck",
+      "Zoo trip", "Aquarium", "Dolphin show", "Shark tank", "Penguin exhibit", "Monkey house", "Lion's den", "Elephant ears", "Giraffe's neck", "Safari ride",
+      "Amusement park", "Water park", "Theme park map", "Souvenir shop", "Gift shop", "Postcard rack", "Road trip snacks", "Are we there yet", "License plate game", "Rest stop break",
+      "Globe spinning", "Map colors", "Compass rose", "North Pole letters", "Earth from space", "The equator line", "Seven continents", "Ocean waves", "Island hopping trip", "World flags"
+    ],
+    "Easy": [
+      "Thailand", "Vietnam", "Peru", "Chile", "Cuba", "Norway", "Sweden", "Finland", "Poland", "Austria",
+      "Scotland", "Wales", "Morocco", "Nigeria", "Ethiopia", "Argentina's flag", "Swiss Alps", "Dutch windmills", "Greek islands", "Irish countryside",
+      "Boston", "Seattle", "Denver", "Atlanta", "Dallas", "Phoenix", "Nashville", "New Orleans", "San Diego", "Portland",
+      "Volcano eruption", "Sand dunes", "Coral reef", "Riverbed", "Mountain range",
+      "Street map", "Road atlas", "Mile marker", "Exit sign", "Scenic overlook"
+    ],
+    "Medium": [
+      "Golden Gate fog", "Brooklyn Bridge", "Space Needle", "Gateway Arch", "Mount Vernon", "Liberty Bell", "Alamo", "French Quarter", "Venice Beach", "Napa Valley",
+      "Great Smoky Mountains", "Grand Teton", "Zion National Park", "Bryce Canyon", "Arches National Park", "Redwood forest", "Sequoia trees", "Joshua Tree", "Everglades airboat", "Outer Banks",
+      "Amalfi Coast", "Santorini sunset", "Swiss chalet", "German castle", "Scottish highlands", "Irish pub crawl", "Portuguese tiles", "Norwegian fjords", "Icelandic hot spring", "Northern lights tour",
+      "Tokyo crossing", "Kyoto temples", "Great Barrier snorkel", "Sydney Opera House", "Table Mountain", "Serengeti safari", "Nile cruise", "Petra ruins", "Angkor Wat", "Ha Long Bay",
+      "Time zone change", "International flight", "Customs line", "Currency exchange", "Travel visa"
+    ],
+    "Hard": [
+      "Continental drift", "Pangea", "Ring of Fire quakes", "Richter scale", "Aftershock", "Fault line crack", "Magma chamber", "Lava flow", "Geyser eruption", "Hot spring pools",
+      "Watershed", "Headwaters", "River delta", "Oxbow lake", "Floodplain", "Levee break", "Aquifer", "Groundwater", "Water table", "Drainage basin",
+      "Trade winds", "Jet stream", "Gulf Stream", "El Niño", "La Niña", "Monsoon season", "Doldrums", "Rain shadow effect", "Lake effect snow", "Microclimate",
+      "Landlocked nations", "Island nation", "City-state", "Territory dispute", "Border checkpoint", "Buffer zone", "No man's land", "Demilitarized zone", "Exclave", "Capital relocation",
+      "Twin cities", "Sister cities", "Port of call", "Shipping lanes", "Panama Canal locks"
+    ],
+    "Advanced": [
+      "Köppen climate zones", "Orographic lift", "Katabatic winds", "Chinook winds", "Sirocco", "Harmattan", "Permafrost thaw", "Solifluction", "Esker", "Drumlin field",
+      "Moraine deposit", "Glacial erratic", "Cirque basin", "Hanging valley", "U-shaped valley", "Fjordland", "Archipelagic state", "Atoll formation", "Guyot", "Seamount chain",
+      "Transform boundary", "Subduction trench", "Rift valley", "Horst and graben", "Caldera collapse", "Lahar flow", "Pyroclastic surge", "Tephra cloud", "Shield volcano", "Stratovolcano",
+      "Gerrymandered district", "Census tract", "Metropolitan statistical area", "Urban heat island", "Greenbelt policy", "Brownfield site", "Land reclamation", "Polder", "Terpen mounds", "Qanat irrigation",
+      "Antipodal points", "Great circle route", "Rhumb line", "Mercator distortion", "Gall-Peters debate"
+    ]
+  },
+  "Household": {
+    "Kids": [
+      "Bunk bed", "Top bunk", "Night light", "Stuffed animals", "Teddy bear", "Toy box", "Messy room", "Clean your room", "Under the bed", "Closet monster",
+      "Pillow fight", "Fort building", "Couch cushions fort", "Hide under covers", "Tucked in", "Bedtime story", "Goodnight kiss", "Wake up call", "Alarm goes off", "Five more minutes",
+      "Cereal bowl", "Spilled milk", "Sippy cup", "Juice box", "Crazy straw", "Pancake breakfast", "Syrup", "Peanut butter sandwich", "Crusts cut off", "Lunchbox note",
+      "Cookie jar", "Sneaking snacks", "Fridge magnets", "Grocery cart ride", "Helping with dishes", "Setting the table", "Chore chart", "Allowance day", "Taking out trash", "Feeding the dog",
+      "Dog bowl", "Cat tower", "Fish tank", "Hamster wheel", "Pet hamster", "Goldfish bowl", "Dog leash", "Walking the dog", "Litter box duty", "Bird cage",
+      "Bath time", "Bubble bath", "Rubber ducky", "Shampoo mohawk", "Towel cape", "Brushing teeth", "Losing a tooth", "Tooth under pillow", "Hair brush fight", "Tangled hair",
+      "Band-aid on knee", "Scraped knee", "Boo-boo", "Thermometer check", "Sick day", "Chicken soup day", "Staying home from school", "Cartoons on the couch", "Blanket burrito", "Movie night snacks",
+      "Remote control fight", "TV time limit", "Video game time", "Charging the tablet", "Headphones on", "Volume too loud", "Screen time over", "Go play outside", "Front door slam", "Doorbell ditch",
+      "Backyard swing", "Garden hose spray", "Sprinkler run", "Mud pies", "Digging holes", "Bug catching jar", "Firefly jar", "Worm hunting", "Garden helper", "Watering flowers",
+      "Family photo wall", "Height marks on wall", "Crayon on the wall", "Refrigerator art", "Macaroni art", "Craft table", "Glitter everywhere", "Glue stick", "Scissors and paper", "Homework desk"
+    ],
+    "Easy": [
+      "Dustpan", "Mop bucket", "Clothespin", "Clothesline", "Welcome sign", "House key", "Key hook", "Shoe mat", "Umbrella stand", "Coat hooks",
+      "Oven mitt", "Pot holder", "Apron", "Recipe box", "Cookbook", "Timer", "Kitchen scale", "Mixing spoon", "Serving tray", "Napkin holder",
+      "Dish rack", "Drying towel", "Soap dispenser", "Scrub pad", "Trash bag", "Twist tie", "Bag clips", "Pantry shelf", "Cereal boxes", "Canned goods",
+      "Lamp shade", "Light switch plate", "Wall outlet", "Phone charger cord", "Junk mail pile",
+      "Door mat", "Porch light", "House number", "Garden gnome army", "Flower bed"
+    ],
+    "Medium": [
+      "Smoke detector beep", "Dead battery chirp", "Burnt out bulb", "Flickering light", "Tripped breaker", "Reset button", "Pilot light", "Water shutoff valve", "Leaky faucet drip", "Running toilet",
+      "Clogged drain", "Hair in the drain", "Plunger rescue", "Overflowing toilet", "Squeaky door hinge", "Sticky drawer", "Loose doorknob", "Stripped screw", "Wobbly table leg", "Furniture pads",
+      "Spring cleaning", "Deep clean day", "Decluttering", "Donation pile", "Hand-me-downs", "Storage unit", "Moving boxes", "Bubble wrap", "Packing tape", "Labeled boxes",
+      "House hunting", "Open house tour", "For sale sign", "Moving day", "Housewarming gift", "New neighbors", "Borrowing tools", "Lending a ladder", "Block party", "Neighborhood watch",
+      "Mortgage payment", "Rent due", "Utility bill", "Water bill", "Electric bill"
+    ],
+    "Hard": [
+      "Load-bearing wall", "Open floor plan", "Galley kitchen", "Breakfast nook", "Bonus room", "Finished basement", "Walk-out basement", "In-law suite", "Jack and Jill bathroom", "Powder room",
+      "Shiplap wall", "Accent wall", "Crown molding install", "Chair rail", "Board and batten", "Subway tile", "Herringbone floor", "Luxury vinyl plank", "Engineered hardwood", "Carpet padding",
+      "HVAC filter", "Furnace tune-up", "Duct cleaning", "Radiant heat floors", "Tankless water heater", "Smart thermostat schedule", "Zoned heating", "Attic insulation", "Weatherproofing", "Draft stopper",
+      "Contractor quote", "Permit inspection", "Change order", "Punch list", "Demo day", "Load of debris", "Dumpster rental", "Renovation budget", "Over budget", "DIY disaster",
+      "Home equity", "Refinancing", "Escrow account", "Closing costs", "Final walkthrough"
+    ],
+    "Advanced": [
+      "Wainscoting detail", "Coffered ceiling", "Tray ceiling", "Clerestory windows", "Transom light", "Pocket door", "Dutch door", "Butler's pantry", "Scullery", "Larder",
+      "Dovetail joints", "Mortise and tenon", "Tongue and groove", "Floating floor", "Screed", "Self-leveling compound", "Thinset mortar", "Grout float", "Tile spacers", "Wet saw",
+      "GFCI outlet", "Junction box", "Romex wiring", "Pigtail splice", "Service panel upgrade", "Arc fault breaker", "Low-voltage lighting", "Three-way switch", "Dimmer compatibility", "Smart home hub",
+      "French drain install", "Sump pit", "Vapor barrier", "Sill plate", "Rim joist", "Cantilevered deck", "Ledger board", "Flashing tape", "Ice and water shield", "Drip edge",
+      "Feng shui layout", "Vastu shastra", "Biophilic design", "Japandi style", "Brutalist furniture"
+    ]
+  }
+}

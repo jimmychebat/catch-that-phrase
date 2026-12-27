@@ -1,0 +1,207 @@
+{
+  "TV & Film": {
+    "Kids": [
+      "Movie theater seats", "3D glasses on", "Giant popcorn bucket", "Slushie", "Candy at the movies", "Previews", "Shhh it's starting", "The big screen glow", "Aisle seat", "Spilled popcorn",
+      "Disney castle intro", "Pixar lamp", "Opening song", "Sing-along version", "Credits dance", "After-credits scene wait", "DVD menu", "Pause for bathroom", "Rewind it", "Watch it again",
+      "Encanto", "We Don't Talk About Bruno", "Frozen sing-along", "Toy Story toys", "Finding Dory", "Inside Out feelings", "Turning Red panda", "Luca's summer", "Coco's guitar", "Remember Me song",
+      "Spidey and friends", "Paw Patrol tower", "Gabby's Dollhouse", "Wild Kratts", "Odd Squad", "Sesame Street gang", "Elmo's world", "Cookie Monster's cookies", "Big Bird", "Bert and Ernie",
+      "Scooby snacks", "Mystery Machine", "Ruh-roh", "Jinkies", "Those meddling kids", "Tom chasing Jerry", "Road Runner beep beep", "Wile E. Coyote", "Acme anvil", "Bugs Bunny's carrot",
+      "Pokémon episode", "Ash and Pikachu", "Team Rocket blasting off", "Anime hair", "Studio Ghibli magic", "Totoro's umbrella", "Spirited Away bathhouse", "Howl's castle", "Ninja cartoon", "Dragon Ball power up",
+      "Cartoon theme song", "Saturday morning cartoons", "Cereal and cartoons", "TV sleepover", "Family movie night", "Picking the movie", "Movie night vote", "Blanket on the couch", "Lights off for the movie", "Too scary pause it",
+      "Jump scare scream", "Hiding behind a pillow", "Covering your eyes", "Peeking through fingers", "Happy ending sigh", "Crying at a movie", "Laughing so hard", "Quoting the movie", "Favorite character", "Dressing as a character",
+      "Spoiling the ending", "No spoilers", "Plot twist gasp", "The hero wins", "The bad guy loses", "Sidekick jokes", "Talking animal movie", "Dinosaur movie roar", "Robot movie", "Space movie",
+      "Behind the scenes clips", "Blooper laughs", "Deleted scenes", "Director yelling action", "Cut and print", "Movie set tour", "Costume department", "Green screen magic", "Stunt scene", "Slow motion scene"
+    ],
+    "Easy": [
+      "Season pass", "Episode recap", "Previously on", "Next episode button", "Autoplay countdown", "Skip intro", "Subtitles on", "Closed captions", "Volume bar", "Buffering wheel",
+      "Channel guide", "Prime time", "Late night TV", "Morning show", "News anchor", "Weather report", "Sports highlights", "Commercial jingle", "Infomercial", "Breaking news banner",
+      "Couch critic", "Binge session", "One more episode", "Fell asleep watching", "Lost the remote again", "Screen glow", "TV tray dinner", "Watch party", "Group chat reactions", "Live tweeting",
+      "Hallmark movie", "Holiday special", "Halloween episode", "Bottle rocket plot", "Series premiere"
+    ],
+    "Medium": [
+      "The Office cold open", "Dwight's beet farm", "Michael Scott moment", "Jim's camera look", "Pam and Jim", "That's what she said", "Dunder Mifflin", "World's best boss mug", "Parkour episode", "Fire drill chaos",
+      "Central Perk couch", "Ross's pivot", "Smelly Cat", "We were on a break", "Chandler's sarcasm", "Joey doesn't share food", "How you doin", "Monica's apartment", "The Rachel haircut", "Thanksgiving episode",
+      "Stranger Things upside down", "Eleven's nosebleed", "Demogorgon", "Hawkins lab", "Running up that hill", "Vecna's curse", "Hellfire Club", "Steve's hair", "Dustin and Eddie", "Christmas lights wall",
+      "Iron Throne", "Winter is here", "Mother of Dragons", "The Red Wedding", "Jon Snow knows nothing", "Walter White's hat", "Heisenberg", "Say my name", "Los Pollos Hermanos", "Better call Saul",
+      "Ted Lasso's biscuits", "Believe sign", "Roy Kent chant", "Diamond dogs", "Total football"
+    ],
+    "Hard": [
+      "Bottle episode budget", "Cold open", "Tag scene", "A-plot and B-plot", "Monster of the week", "Mythology episode", "Backdoor pilot", "Clip show", "Flashback structure", "In medias res opening",
+      "Unreliable narrator film", "Nonlinear timeline", "Twist villain", "Red herring clue", "Chekhov's gun payoff", "Foreshadowing shot", "Dramatic irony", "Fourth wall break", "Smash cut", "Match cut transition",
+      "Tracking shot", "Long take", "Dutch angle", "Dolly zoom vertigo", "Jump cut style", "Montage sequence", "Training montage", "Needle drop moment", "Diegetic music", "Score swell",
+      "Practical effects", "Miniature models", "Stop motion film", "Rotoscope animation", "Motion capture suit", "Uncanny valley CGI", "De-aging effects", "Day for night shot", "Golden hour filming", "Magic hour",
+      "Festival darling", "Limited release", "Wide release", "Awards screener", "Opening weekend tracking"
+    ],
+    "Advanced": [
+      "Mise-en-scène analysis", "Auteur theory debate", "French New Wave", "Italian neorealism", "German expressionism", "Film noir shadows", "Femme fatale archetype", "MacGuffin device", "Deus ex machina ending", "Denouement scene",
+      "Kuleshov effect", "Montage theory", "Persistence of vision", "Aspect ratio change", "Academy ratio", "Anamorphic lens flare", "Deep focus shot", "Rack focus pull", "Chiaroscuro lighting", "Rembrandt lighting",
+      "Foley artist work", "ADR session", "Looping dialogue", "Room tone", "Wild sound", "Final mix", "Color timing", "Digital intermediate", "Dailies review", "Second unit footage",
+      "Above the line costs", "Completion bond", "Negative pickup deal", "Back-end points", "First dollar gross", "Pay or play contract", "Turnaround clause", "Option expired", "Spec script sale", "Packaging deal",
+      "Criterion Collection", "Director's commentary", "Restoration print", "Lost film", "Vault fire"
+    ]
+  },
+  "Memes": {
+    "Kids": [
+      "Skibidi", "Ohio meme", "Sigma face", "Rizz", "Gyat", "Fanum tax", "Mewing jawline", "Looksmaxxing", "Aura points", "Negative aura",
+      "Brainrot", "Only in Ohio", "What the sigma", "Grimace shake", "NPC streamer", "Lip bite challenge", "Griddy in the end zone", "Default dance", "Emote battle", "Victory royale scream",
+      "Sus", "Among Us crewmate", "Imposter vibes", "Emergency meeting", "Vent jump", "Red is sus", "Eject the imposter", "Task bar", "Pet among us", "Dead body reported",
+      "Roblox face", "Oof sound", "Noob", "Pro gamer move", "Touch grass challenge", "Ratio'd in comments", "W in the chat", "Big L", "No cap fr", "On god",
+      "Bussin fr fr", "Sheesh sound", "Bro really said", "Nah he tweakin", "It's giving", "Slay queen", "Period sis", "Bestie vibes", "Main character walk", "Villain arc loading",
+      "POV videos", "Day in my life", "Get ready with me", "Storytime video", "Mukbang videos", "ASMR slime", "Oddly satisfying slime", "Kinetic sand cutting", "Soap cutting video", "Rainbow loom",
+      "Fidget spinner", "Pop it fidget", "Squishmallow collection", "Beanie boo eyes", "Silly bandz", "Sticker collection", "Slime recipe", "DIY slime fail", "Glitter bomb", "Mystery box opening",
+      "Unspeakable", "Aphmau", "FGTeeV", "Royalty family", "Like and subscribe", "Smash that button", "Notification squad", "Comment below", "Road to a million", "Subscriber count",
+      "Minecraft parody song", "Creeper aw man", "Chicken jockey", "Diamond sword", "Ender dragon", "Villager noise", "Baby Gronk", "The Rizzler", "Costco guys", "Boom or doom",
+      "Dog making faces", "Cat knocking things over", "Talking dog buttons", "Guilty dog face", "Cat loaf", "Dog zoomies", "Screaming goat", "Dramatic hamster", "Side eye dog", "Raccoon eating"
+    ],
+    "Easy": [
+      "Thumbs up emoji", "Laughing face", "Heart react", "Fire react", "Hundred emoji", "Praying hands", "Side eye emoji", "Melting face", "Skull react", "Crying laughing",
+      "Group chat name", "Left the chat", "Added to the group", "Admin powers", "Pinned message", "Typing dots", "Seen checkmarks", "Voice message", "Accidental send", "Unsend panic",
+      "Profile picture", "Status update", "Story reply", "Close friends list", "Finsta", "Streaks", "Snap score", "Bitmoji", "Memoji", "Avatar creator",
+      "Phone at the table", "Screen time report shame", "Do not disturb", "Battery anxiety", "Low power mode"
+    ],
+    "Medium": [
+      "Distracted boyfriend format", "Drake yes no", "Expanding brain levels", "Two buttons sweat", "Change my mind table", "Is this a butterfly", "Woman yelling cat table", "Stonks man", "Confused math overlay", "Blinking guy reaction",
+      "This is fine fire", "Galaxy brain take", "Big brain moment", "Smooth brain", "Brain worms", "Chad walk", "Gigachad jaw", "Wojak feels", "Doomer hours", "Bloomer energy",
+      "Caught in 4k", "Down bad", "Living rent free", "Understood the assignment", "Ate and left no crumbs", "It's the audacity for me", "Tell me without telling me", "Nobody gonna say it", "The way I gasped", "I'm deceased",
+      "Gatekeep girlboss", "Delulu era", "Canon event", "Lore drop", "Character development", "Villain origin story", "Roman Empire thoughts", "Beige flag energy", "Icks list", "Green forest flags",
+      "Doomscrolling at 2am", "Chronically online take", "Terminally online", "Touch grass advice", "Log off bestie"
+    ],
+    "Hard": [
+      "Loss comic", "Is this loss", "Absolute unit lad", "Heckin chonker", "Danger noodle", "Trash panda raccoon", "Formerly chuck's", "Doge to the moon", "Much wow very meme", "Cheems and swole doge",
+      "Harambe tributes", "Dat boi frog", "Here come dat boi", "Ugandan knuckles", "Do you know the way", "Big chungus", "Moth lamp", "Surreal meme hours", "Deep fried filter", "Nuked meme",
+      "Monkey puppet side eye", "Awkward look monkey", "Anakin Padme garden", "For the better right", "Always has been astronaut", "Wait it's all Ohio", "Spider-Man pointing", "Pigeon butterfly guy", "Car salesman slaps roof", "This bad boy can fit",
+      "Diamond hands apes", "To the moon stonks", "Paper hands sold", "Rug pull crypto", "HODL gang", "WSB degenerates", "Short squeeze saga", "Wen lambo", "NFT right click save", "Bored ape divorce",
+      "Poe's law", "Godwin's law", "Streisand effect", "Milkshake duck arc", "Main character of twitter"
+    ],
+    "Advanced": [
+      "All your base", "Leeroy Jenkins charge", "Over nine thousand scouter", "The cake is a lie", "Arrow in the knee", "Press F to pay respects", "Git gud scrub", "No scope 360", "Teabagging lobby", "Camping spawn",
+      "Rickroll bait and switch", "Duckroll origins", "Lolcats grammar", "I can has cheezburger", "Rage comic faces", "Trollface problem", "Me gusta face", "Forever alone guy", "Y U NO guy", "Philosoraptor questions",
+      "Advice animals era", "Scumbag Steve hat", "Good Guy Greg", "Overly attached girlfriend", "Bad luck Brian photos", "Success kid fist", "Ermahgerd gersberms", "Doge shiba original", "Grumpy cat no", "Keyboard cat play off",
+      "Numa Numa guy", "Star Wars kid", "Chocolate rain song", "Double rainbow guy", "Leave Britney alone", "Charlie the unicorn", "Salad fingers", "Badger badger mushroom", "Peanut butter jelly time", "Nyan cat loop",
+      "Copypasta navy seal", "Creepypasta hours", "SCP containment", "Backrooms levels", "Liminal space photos"
+    ]
+  },
+  "Miscellaneous": {
+    "Kids": [
+      "Show and tell", "Field trip", "Permission slip", "School assembly", "Fire drill", "Substitute teacher", "Pop quiz", "Gold star sticker", "Perfect attendance", "Honor roll",
+      "Spelling bee", "Science fair volcano", "Book report", "Flash cards", "Multiplication tables", "Cursive writing", "Pencil sharpener", "Eraser shavings", "Glue stick cap", "Crayon box",
+      "Backpack hooks", "Cubby", "Locker combination", "Hall pass", "Line leader", "Door holder", "Classroom pet", "Class clown jokes", "Teacher's pet", "Detention slip",
+      "Cafeteria tray", "Mystery meat", "Chocolate milk carton", "Trading lunch snacks", "Lunch table friends", "Food fight", "Recess bell", "Snow day announcement", "Early dismissal", "Summer vacation countdown",
+      "Birthday cupcakes at school", "Pizza party", "Ice cream sundae bar", "Pajama day", "Crazy hair day", "Twin day", "Spirit week", "School picture day", "Picture day smile", "Yearbook signing",
+      "Tooth fairy money", "Loose tooth wiggle", "Santa's cookies", "Elf on the shelf", "Christmas morning", "Present shaking", "Wrapping paper mess", "Stocking candy", "Easter egg hunt", "Candy basket",
+      "Trick or treat bag", "Costume parade", "Candy trading", "Haunted house dare", "Scary stories", "Flashlight under chin", "Sleepover games", "Truth or dare", "Pillow fight battle", "Staying up late",
+      "Secret handshake", "Pinky promise", "Best friends forever", "Friendship necklace", "Clubhouse rules", "No girls allowed sign", "Secret password", "Walkie talkies", "Paper airplane", "Paper fortune teller",
+      "Cooties", "Tattletale", "Copycat", "Jinx you owe me a soda", "Rock paper scissors shoot", "Eeny meeny miny moe", "Not it", "Called shotgun", "Race you there", "Last one there's a rotten egg",
+      "Lemonade stand profits", "Piggy bank savings", "Tooth money", "Birthday money", "Allowance negotiation", "Chore trade", "Grounded", "Time out chair", "Saying sorry", "Making up"
+    ],
+    "Easy": [
+      "Wishing on a star", "Birthday candles wish", "Lucky penny heads up", "Rabbit's foot", "Broken mirror", "Black cat crossing", "Walking under a ladder", "Spilled salt toss", "Wish bone pull", "Dandelion wish",
+      "Thank you card", "Get well card", "Sympathy card", "Congrats balloon", "Welcome home banner", "Surprise party shush", "Party hat elastic", "Cake smash", "Candle relight trick", "Gift receipt",
+      "Lost keys", "Found money", "Junk drawer dig", "Couch cushion coins", "Pocket lint", "Spare change jar", "Penny jar", "Rainy day fund", "Shopping list", "Impulse candy",
+      "Small talk weather", "Awkward silence", "Elevator eyes", "Nod hello", "Wave at stranger"
+    ],
+    "Medium": [
+      "Bucket list trip", "Vision board", "New year new me", "Resolution fail", "Gym in January", "Dry January", "No spend month", "Digital detox weekend", "Early bird special", "Night owl hours",
+      "Icebreaker question", "Two truths and a lie", "Never have I ever", "Would you rather", "Hot seat questions", "Twenty questions", "I spy game", "License plate bingo", "Punch buggy", "Shotgun rules",
+      "White elephant steal", "Secret Santa reveal", "Gift card regift", "Last minute gift", "Gas station gift", "It's the thought that counts", "Keeping the receipt", "Exchange line", "Store credit only", "Final sale regret",
+      "Lost and found bin", "Finders keepers", "Dibs", "Shotgun called", "Rock paper scissors for it", "Flip a coin", "Draw straws", "Odd one out", "Tie breaker", "Rematch demand",
+      "Urban legend retold", "Campfire ghost story", "Friend of a friend story", "Too good to be true", "Believe it or not"
+    ],
+    "Hard": [
+      "Beginner's luck strikes", "Sophomore jinx", "Jinxed it", "Spoke too soon", "Famous last words", "Tempting fate", "Pushing your luck", "Quit while ahead", "Double or nothing", "All or nothing bet",
+      "Playing devil's advocate", "Benefit of the doubt", "Burden of proof", "Grain of salt", "Food for thought", "Elephant in the room", "Skeleton in the closet", "Can of worms opened", "Pandora's box", "Slippery slope argument",
+      "Six degrees of separation", "Small world moment", "Deja vu feeling", "Tip of the tongue", "Brain fart moment", "Senior moment", "Freudian slip", "Knock on wood habit", "Jinx insurance", "Crossed fingers behind back",
+      "Murphy's law strikes", "Sod's law", "Butterfly effect", "Domino effect", "Snowball effect", "Ripple effect", "Chain reaction", "Perfect storm", "Lightning in a bottle", "Catch lightning twice",
+      "Reading tea leaves", "Crystal ball gazing", "Magic 8 ball shake", "Ouija board slide", "Tarot card pull"
+    ],
+    "Advanced": [
+      "Occam's razor cut", "Hanlon's razor", "Dunning-Kruger peak", "Imposter syndrome spiral", "Analysis paralysis loop", "Decision fatigue", "Choice overload", "Sunk cost trap", "Opportunity cost math", "Diminishing returns curve",
+      "Cognitive dissonance", "Confirmation bias bubble", "Survivorship bias planes", "Anchoring effect", "Framing effect", "Placebo effect", "Nocebo effect", "Pygmalion effect", "Hawthorne effect", "Bystander effect",
+      "Schrodinger's cat box", "Trolley problem debate", "Ship of Theseus", "Prisoner's dilemma", "Tragedy of the commons", "Zero sum thinking", "Game theory play", "Nash equilibrium point", "Pareto principle", "Eighty twenty rule",
+      "Memento mori reminder", "Carpe diem seize it", "Amor fati", "Hedonic treadmill", "Eudaimonia", "Zeitgeist shift", "Weltschmerz", "Schadenfreude grin", "Fernweh wanderlust", "Hygge cozy",
+      "Red tape maze", "Kafkaesque office", "Catch-22 loop", "Sisyphean inbox", "Gordian knot solution"
+    ]
+  },
+  "Beauty": {
+    "Kids": [
+      "Glitter nail polish", "Nail stickers", "Press-on gems", "Painting mom's nails", "Toe separators", "Smudged polish", "Blowing on nails", "Nail polish smell", "Peeling polish", "Rainbow nails",
+      "Lip smackers", "Fruity lip balm", "Glitter lip gloss", "Sticky lip gloss", "Chapstick pocket", "Cherry chapstick", "Lip gloss collection", "Roll-on glitter", "Body glitter", "Temporary tattoos",
+      "Face paint butterfly", "Face paint whiskers", "Halloween makeup", "Clown makeup", "Vampire fangs", "Fake scars", "Costume wig", "Colored hairspray", "Crazy hair day spikes", "Mohawk gel",
+      "Ponytail palm tree", "Pigtails", "Braided hair", "French braid mom", "Hair beads", "Butterfly clips", "Scrunchie collection", "Hair ties on wrist", "Detangling spray", "Ouch brushing knots",
+      "Crimped hair", "Curling with rags", "Bedhead morning", "Cowlick", "Bangs trim gone wrong", "Cutting own hair", "Gum in hair", "Peanut butter gum trick", "First haircut", "Barber chair booster",
+      "Bubblegum toothpaste", "Sparkly toothbrush", "Two minute timer brushing", "Mouthwash swish", "Flossing fight", "Retainer case", "Braces colors", "Rubber band braces", "Tooth gems", "Vampire teeth",
+      "Bath bomb fizz", "Glitter bath", "Mermaid shampoo", "No tears shampoo", "Shampoo horns", "Bubble beard", "Towel turban", "Fuzzy robe", "Slippers with ears", "Spa day with mom",
+      "Perfume spray cloud", "Body spray overload", "Mom's lipstick raid", "Makeup on the mirror", "Play makeup kit", "Pretend salon", "Dress up box", "Princess dress", "Plastic high heels", "Clip-on earrings",
+      "Friendship bracelet stack", "Beaded necklace", "Mood ring colors", "Locket necklace", "Charm bracelet", "Sticker earrings", "First ear piercing", "Sunscreen nose", "Aloe after sunburn", "After swim hair",
+      "Freckles", "Dimples", "Missing tooth smile", "School picture comb", "Hair gel spikes", "Matching mom's bun", "Twinning outfits", "Mismatched socks style", "Light-up shoes", "Velcro shoes"
+    ],
+    "Easy": [
+      "Makeup mirror lights", "Magnifying mirror", "Compact mirror", "Makeup wipes", "Cotton swabs", "Headband for washing", "Claw clip twist", "Messy bun day", "Air dry hair", "Towel dry",
+      "Face wash morning", "Splash of cold water", "Moisturizer dab", "Chapped lips", "Winter dry skin", "Lotion hands", "Cracked heels", "Foot cream", "Hand sanitizer dry hands", "Cuticle cream",
+      "Perfume counter", "Free sample", "Tester bottle", "Smell test", "Signature scent search", "Cologne cloud", "Too much perfume", "Scented lotion", "Vanilla body spray", "Fresh out the shower",
+      "Haircut day", "Trim the ends", "Salon gossip", "Shampoo chair", "Blow dry finish"
+    ],
+    "Medium": [
+      "Skincare fridge", "Ten step routine", "Double cleanse night", "Makeup remover balm", "Micellar water swipe", "Toner pads", "Essence layer", "Serum dropper", "Eye cream tap", "Neck cream",
+      "Sheet mask selfie", "Overnight mask", "Lip mask", "Under eye patches", "Pimple patch star", "Spot treatment dot", "Skin cycling", "Barrier repair", "Double moisture", "Dewy glow goal",
+      "Contour blend", "Nose contour", "Blush placement", "Lifted look", "Fox eye trend", "Siren eyes", "Doe eyes", "Latte makeup look", "Clean girl bun", "Glazed donut skin",
+      "Gel manicure lamp", "Builder gel", "Nail art french twist", "Chrome nails", "Cat eye nails", "Dip powder", "Nail salon playlist", "Pedicure massage chair", "Callus remover", "Paraffin wax dip",
+      "Root touch up kit", "Gray coverage", "Toner wash", "Purple shampoo", "Bond repair treatment"
+    ],
+    "Hard": [
+      "Skin barrier damage", "Over-exfoliation", "Retinol purge", "Tretinoin prescription", "Azelaic acid", "Niacinamide serum", "Vitamin C oxidized", "SPF reapplication", "Chemical vs mineral sunscreen", "White cast",
+      "Slugging night", "Skin flooding", "Moisture sandwich", "Tranexamic acid", "Peptide cream", "Growth factor serum", "LED face mask", "Red light therapy", "Microcurrent device", "Gua sha routine",
+      "Lash lift and tint", "Brow lamination", "Henna brows", "Powder brows", "Microblading touch up", "Lash tech appointment", "Classic vs volume lashes", "Lash fill", "Russian volume", "Wispy lash map",
+      "Balayage appointment", "Money piece highlights", "Reverse balayage", "Color correction day", "Banding fix", "Hot roots", "Toner refresh", "Olaplex treatment", "Keratin smoothing", "Brazilian blowout",
+      "Cowboy copper hair", "Expensive brunette", "Old money blonde", "Mob wife look", "Quiet luxury style"
+    ],
+    "Advanced": [
+      "Dermaplaning session", "Hydrafacial", "Chemical peel levels", "Glycolic resurfacing", "Lactic acid peel", "Jessner peel", "Microneedling pen", "RF microneedling", "Morpheus8", "Ultherapy lift",
+      "Botox units", "Baby botox", "Lip flip", "Masseter botox", "Trap tox", "Filler migration", "Dissolving filler", "Cheek filler", "Tear trough filler", "Profile balancing",
+      "Sculptra sessions", "Profhilo glow", "Skin boosters", "PRP facial", "Vampire facial", "Exosome therapy", "Salmon DNA facial", "Thread lift vectors", "SMAS facelift", "Deep plane facelift",
+      "Trichologist visit", "Scalp analysis", "Minoxidil routine", "Hair porosity test", "Protein overload", "Moisture protein balance", "Curl training", "Denman brush curls", "Diffuser attachment", "Plopping curls",
+      "Fragrance notes pyramid", "Sillage trail", "Dry down phase", "Gourmand fragrance", "Niche perfume house"
+    ]
+  },
+  "Everyday Stuff": {
+    "Kids": [
+      "Getting ready for school", "Missed the bus panic", "Car line dropoff", "Seatbelt click", "Booster seat", "Backseat window games", "Shotgun someday", "Radio song request", "Singing in the car", "Dad's driving playlist",
+      "Shoe on the wrong foot", "Tying shoelaces", "Double knot", "Velcro rip", "Lost jacket", "Lost and found dig", "Inside out shirt", "Backwards pants", "Growth spurt pants", "Hand-me-down jeans",
+      "Picky eater", "Hidden vegetables", "No dessert till dinner", "Clean plate club", "Trying one bite", "Secret ketchup everything", "Mac and cheese night", "Pizza Friday", "Taco Tuesday", "Breakfast for dinner",
+      "Spilled juice", "Dropped ice cream cone", "Five second rule", "Dog ate my food", "Sneaking food to the dog", "Licking the bowl", "Cookie dough spoon", "Popsicle drips", "Brain freeze scream", "Watermelon seeds",
+      "Loose tooth at lunch", "Growing pains", "Scraped elbow", "Cool bandaid choice", "Kiss it better", "Ouchie ice pack", "Doctor visit sticker", "Shot day bravery", "Eye chart letters", "Hearing test beeps",
+      "Hide and seek counting", "Ready or not here I come", "Found you", "Best hiding spot", "Base is safe", "Olly olly oxen free", "Flashlight under blanket", "Reading past bedtime", "One more chapter", "Nightlight shadows",
+      "Monster check under bed", "Closet door open crack", "Bad dream", "Mom's bed climb in", "Thunderstorm cuddle", "Power outage candles", "Flashlight shadow puppets", "Counting between thunder", "Rain on the window", "Puddle jumping",
+      "Snow day pajamas inside out", "Ice on the window", "Scarf over nose", "Mitten clips", "Snow pants waddle", "Hot chocolate marshmallows", "Wet socks", "Muddy shoes at the door", "Tracking in mud", "Take your shoes off",
+      "Grocery store begging", "Cereal aisle stare", "Free cookie at bakery", "Riding the cart", "Checkout candy trap", "Forgot the list again", "Paper or plastic", "Helping carry bags", "One trip challenge", "Egg carton check",
+      "Family game night", "Board game fight", "Flipping the board", "Winning dance", "Losing pouty face", "One more game plea", "Clean up as a game", "Race to clean up", "Sock basketball", "Laundry basket ride"
+    ],
+    "Easy": [
+      "Hitting every red light", "Green light streak", "Left blinker forever", "Parallel parking audience", "Circling the lot", "Front row spot", "Meter running out", "Parking app", "Valet ticket", "Lost in the garage",
+      "Phone face down", "Group text explosion", "Wrong group chat", "Typo in important text", "Autocorrect betrayal", "Voice memo instead", "Accidental facetime", "Butt dial grandma", "Read receipt pressure", "Draft never sent",
+      "Coffee order ready", "Name spelled wrong on cup", "Extra shot day", "Decaf by mistake", "Drive-through line wrap", "Forgot the straw", "Napkin stack", "Sauce packets hoard", "Extra fries at the bottom", "Cold fries sadness",
+      "Password reset email", "Forgot password again", "Security questions", "Robot checkbox", "Prove you're human"
+    ],
+    "Medium": [
+      "Inbox zero dream", "Reply all accident", "CC versus BCC", "Email signature overthink", "Per my last email", "Circling back", "Touching base", "Out of office reply", "Meeting that's an email", "Calendar tetris",
+      "Snooze spiral", "Alarm labeled wake up", "Five alarms set", "Sleep through all of them", "Jolt awake late", "No traffic miracle", "Every light green", "Parking spot karma", "Elevator just opened", "Caught the train barely",
+      "Laundry mountain", "Single sock mystery", "Static cling", "Shrunk sweater", "Pink white load", "Forgot wet clothes", "Rewash cycle", "Lint trap satisfaction", "Folding fitted sheets", "Chair of clothes",
+      "Meal prep Sunday", "Takeout guilt", "Delivery fee math", "Tip screen flip", "Grocery delivery substitutions", "Expired coupon", "Rewards card scan", "Receipt a mile long", "Self checkout error", "Unexpected item bagging area",
+      "Package out for delivery", "Delivered photo of door", "Porch pirate fear", "Signature required miss", "Pickup locker code"
+    ],
+    "Hard": [
+      "Decision fatigue dinner", "Analysis paralysis menu", "Choice overload streaming", "Scroll forever watch nothing", "Rewatch comfort show", "Algorithm knows me", "Autoplay rabbit hole", "Just one more video", "Blue light insomnia", "Revenge bedtime procrastination",
+      "Sunday scaries", "Monday dread", "Wednesday hump", "Friday feeling", "Long weekend math", "PTO guilt", "Quiet quitting energy", "Bare minimum Monday", "Girl dinner night", "Rot day Sunday",
+      "Phone eats first", "Golden hour selfie", "Photo dump curation", "Finsta honesty", "Story for the plot", "Soft launch post", "Vague booking", "Humble brag post", "Engagement bait", "Comment section lurking",
+      "Window seat fight", "Middle seat misery", "Armrest diplomacy", "Recline debate", "Boarding group shuffle", "Gate change sprint", "Baggage carousel stare", "First bag out lottery", "TSA bin chaos", "Shoes off line",
+      "Tab hoarding", "Hundred tabs open", "Bookmark graveyard", "Read later never", "Screenshot folder abyss"
+    ],
+    "Advanced": [
+      "Circadian rhythm reset", "Sleep debt interest", "REM rebound", "Melatonin timing", "Caffeine half life", "Adenosine buildup", "Cortisol awakening", "Blue light myth debate", "Sleep hygiene audit", "Polyphasic experiment",
+      "Habit stacking", "Atomic habits loop", "Cue routine reward", "Temptation bundling", "Implementation intention", "Two minute rule", "Eat the frog", "Pomodoro sprint", "Time blocking calendar", "Deep work hours",
+      "Parkinson's law deadline", "Pareto inbox", "Eisenhower matrix", "Urgent versus important", "Touch it once rule", "Inbox zero methodology", "GTD capture", "Second brain notes", "Zettelkasten method", "Digital garden",
+      "Hedonic adaptation", "Lifestyle inflation creep", "Latte factor debate", "Compound interest magic", "Dollar cost averaging", "Emergency fund months", "Sinking funds", "Zero based budget", "Envelope method", "Pay yourself first",
+      "Diderot effect", "Planned obsolescence", "Right to repair", "Warranty void sticker", "Extended warranty call"
+    ]
+  }
+}

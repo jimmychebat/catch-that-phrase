@@ -1,0 +1,126 @@
+{
+  "History & Politics": {
+    "Kids": [
+      "The White House", "The president", "Voting booth", "Ballot box", "Election day", "Campaign signs", "I Voted sticker", "The flag", "Pledge of Allegiance", "Fifty stars",
+      "Thirteen stripes", "Bald eagle", "Uncle Sam poster", "Statue of Liberty's torch", "Liberty Bell crack", "Mount Rushmore faces", "The Capitol dome", "Washington Monument", "Lincoln Memorial", "The Oval Office",
+      "Air Force One", "Secret Service", "First Lady", "First dog", "The National Anthem", "Fourth of July fireworks", "Founding Fathers", "The Constitution", "The Declaration of Independence", "Quill pen signature",
+      "Knights in armor", "Castle moat", "Drawbridge", "King's crown", "Queen's throne", "Royal scepter", "Court jester", "Medieval feast", "Sword in the stone", "Dragon on the flag",
+      "Pirates and treasure", "Walk the plank", "Pirate flag", "Viking ship", "Viking helmet", "Roman soldier", "Gladiator arena", "Chariot race", "Egyptian pyramids", "Mummy wrap",
+      "Pharaoh's mask", "Sphinx riddle", "Hieroglyphics", "Great Wall of China", "Samurai sword", "Ninja", "Castle in Japan", "Totem pole", "Teepee", "Covered wagon",
+      "Oregon Trail", "Gold rush pan", "Pony Express", "Telegraph beeps", "Steam train", "Model T car", "Old timey photos", "Black and white TV", "Rotary phone", "Record player",
+      "Knight's shield", "Bow and arrow", "Catapult", "Cannon ball", "Musket", "Tri-corner hat", "Powdered wig", "Boston Tea Party", "Tea in the harbor", "Paul Revere's lantern",
+      "Moon landing", "One small step", "Astronaut flag plant", "Rocket launch countdown", "Space race", "Dinosaur dig", "Fossil hunting", "Cave paintings", "Stone tools", "Woolly mammoth hunt",
+      "Time capsule burial", "Museum field trip", "History class", "Timeline project", "Wax museum day", "Dressing as a president", "Reciting the presidents", "State capitals quiz", "Melting pot", "Give me liberty"
+    ],
+    "Easy": [
+      "Mayor", "Governor", "Senator", "Congress", "Supreme Court", "The Pentagon", "Capitol Hill", "City hall", "Town meeting", "School board",
+      "Campaign trail", "Debate stage", "Podium", "Stump speech", "Kissing babies", "Shaking hands", "Yard signs", "Bumper stickers", "Campaign buttons", "Rally crowd",
+      "Polling place", "Voter registration", "Absentee ballot", "Mail-in voting", "Exit polls", "Election night", "Swing state", "Red state blue state", "Battleground state", "Landslide victory",
+      "Recount", "Concession speech", "Victory speech", "Inauguration day", "Oath of office", "So help me God", "Term limits", "Second term", "Lame duck", "Approval rating",
+      "Democracy", "Republic", "Monarchy", "Dictator", "Empire", "Revolution", "Civil war", "World war", "Cold war", "Peace treaty",
+      "Declaration signing", "Bill of Rights", "First Amendment", "Freedom of speech", "Right to vote", "Civil rights march", "I Have a Dream", "Underground Railroad", "Emancipation", "Juneteenth",
+      "Ellis Island", "Immigration line", "Citizenship test", "Melting pot nation", "The Mayflower", "Pilgrims and Plymouth", "Thanksgiving origins", "Colonial times", "Thirteen colonies", "Redcoats",
+      "Minutemen", "Crossing the Delaware", "Valley Forge winter", "Yorktown surrender", "Louisiana Purchase", "Lewis and Clark trail", "Alamo stand", "Gettysburg Address", "Four score", "Honest Abe",
+      "Rosie the Riveter", "Victory garden", "D-Day beaches", "V-J Day kiss", "Berlin Wall fall", "Iron Curtain", "Checkpoint Charlie", "Space race rivals", "Sputnik beep", "Duck and cover",
+      "Suffragettes", "Women's vote", "Prohibition", "Speakeasy", "Roaring twenties", "Great Depression", "Dust Bowl", "New Deal", "Baby boom", "Woodstock"
+    ],
+    "Medium": [
+      "Checks and balances", "Three branches", "Separation of powers", "Executive branch", "Legislative branch", "Judicial branch", "Veto power", "Override the veto", "Executive order", "Pocket veto",
+      "House of Representatives", "Senate floor", "Filibuster", "Cloture vote", "Majority leader", "Minority whip", "Speaker of the House", "Gavel bang", "Roll call vote", "Voice vote",
+      "Bill becomes a law", "Committee hearing", "Markup session", "Floor debate", "Amendment process", "Rider attached", "Pork barrel", "Earmarks", "Omnibus bill", "Government shutdown",
+      "Electoral College", "Popular vote", "Electors", "270 to win", "Faithless elector", "Gerrymandered map", "Redistricting", "Census count", "Reapportionment", "Safe seat",
+      "Primary season", "Caucus night", "Super Tuesday", "Delegates", "Convention balloons", "Running mate", "Ticket balance", "October surprise", "Attack ads", "Super PAC",
+      "Cabinet meeting", "Secretary of State", "Attorney General", "Chief of Staff", "Press Secretary", "Briefing room", "State of the Union", "Designated survivor", "Motorcade", "Marine One",
+      "Supreme Court nominee", "Confirmation hearing", "Precedent", "Landmark case", "Dissenting opinion", "Majority opinion", "Judicial review", "Marbury v. Madison", "Brown v. Board", "Miranda rights",
+      "Magna Carta", "Divine right of kings", "Guillotine", "Storming the Bastille", "Reign of Terror", "Napoleon's exile", "Waterloo", "Trafalgar", "Spanish Armada", "Hundred Years War",
+      "Renaissance Florence", "Medici family", "Printing press revolution", "Ninety-five Theses", "Spanish Inquisition", "Age of Exploration", "Conquistadors", "Aztec empire", "Inca roads", "Silk Road trade",
+      "Trench warfare", "Armistice Day", "Treaty of Versailles", "League of Nations", "Pearl Harbor", "Manhattan Project", "Marshall Plan", "NATO founding", "United Nations", "Universal Declaration"
+    ],
+    "Hard": [
+      "Federalist Papers", "Anti-Federalists", "Articles of Confederation", "Constitutional Convention", "Great Compromise", "Three-Fifths Compromise", "Connecticut Compromise", "Bill of attainder", "Ex post facto", "Habeas corpus",
+      "Enumerated powers", "Implied powers", "Elastic clause", "Commerce clause", "Supremacy clause", "Tenth Amendment", "Federalism", "States' rights", "Nullification crisis", "Secession",
+      "Reconstruction era", "Carpetbaggers", "Jim Crow laws", "Plessy v. Ferguson", "Separate but equal", "Poll tax", "Literacy tests", "Grandfather clause", "Voting Rights Act", "Civil Rights Act",
+      "Gilded Age", "Robber barons", "Trust busting", "Muckrakers", "Progressive Era", "Square Deal", "Teapot Dome scandal", "Smoke-filled room", "Political machine", "Tammany Hall",
+      "Yellow journalism", "Manifest destiny", "Monroe Doctrine", "Roosevelt Corollary", "Big stick diplomacy", "Dollar diplomacy", "Isolationism", "Lend-Lease", "Containment policy", "Domino theory",
+      "Iron triangle", "Revolving door", "Lobbying disclosure", "Dark money", "Citizens United", "Campaign finance reform", "Soft money", "Hard money limits", "FEC filing", "Lame duck session",
+      "Parliamentary system", "Coalition government", "Vote of no confidence", "Snap election", "Hung parliament", "Shadow cabinet", "Backbenchers", "Question time", "Westminster system", "Proportional representation",
+      "Realpolitik", "Détente", "Glasnost", "Perestroika", "Brinkmanship", "Mutually assured destruction", "Cuban Missile Crisis", "Bay of Pigs", "U-2 incident", "Hotline to Moscow",
+      "Peloponnesian War", "Delian League", "Athenian democracy", "Ostracism vote", "Roman Senate", "Twelve Tables", "Pax Romana", "Crossing the Rubicon", "Ides of March", "Bread and circuses",
+      "Congress of Vienna", "Balance of power", "Concert of Europe", "Bismarck's alliances", "Scramble for Africa", "Berlin Conference", "Opium Wars", "Meiji Restoration", "Boxer Rebellion", "Russo-Japanese War"
+    ],
+    "Advanced": [
+      "Westphalian sovereignty", "Social contract theory", "Leviathan argument", "Natural rights doctrine", "Consent of the governed", "Tyranny of the majority", "Tocqueville's observations", "Burkean conservatism", "Jacobin radicalism", "Thermidorian reaction",
+      "Hegelian dialectic", "Dialectical materialism", "Vanguard party", "Permanent revolution", "Kulaks", "Five Year Plans", "Great Leap Forward", "Cultural Revolution", "Little Red Book", "Gang of Four",
+      "Weimar hyperinflation", "Beer Hall Putsch", "Enabling Act", "Night of the Long Knives", "Appeasement at Munich", "Molotov-Ribbentrop Pact", "Katyn massacre", "Nuremberg trials", "Denazification", "Stunde Null",
+      "Bretton Woods system", "Gold standard exit", "Nixon shock", "Petrodollar", "Smithsonian Agreement", "Plaza Accord", "Washington Consensus", "Structural adjustment", "Shock therapy economics", "Oligarch privatization",
+      "Peace of Augsburg", "Defenestration of Prague", "Thirty Years War", "Cardinal Richelieu", "Raison d'état", "Sun King absolutism", "Glorious Revolution", "English Bill of Rights", "Act of Union", "Corn Laws repeal",
+      "Dreyfus Affair", "J'accuse", "Entente Cordiale", "Triple Alliance", "Schlieffen Plan", "Zimmermann Telegram", "Fourteen Points", "Mandate system", "Sykes-Picot Agreement", "Balfour Declaration",
+      "Iron law of oligarchy", "Duverger's law", "Overton window", "Hotelling's law politics", "Median voter theorem", "Arrow's impossibility", "Condorcet paradox", "First past the post", "Ranked choice voting", "Approval voting",
+      "Gerrymander origins Elbridge Gerry", "Cracking and packing", "Majority-minority district", "Baker v. Carr", "One person one vote", "Shelby County ruling", "Preclearance formula", "Independent commission", "Efficiency gap", "Wasted votes measure",
+      "Suez Crisis", "Non-Aligned Movement", "Bandung Conference", "Decolonization wave", "Partition of India", "Mau Mau uprising", "Algerian War", "Velvet Revolution", "Solidarity movement", "Tiananmen Square",
+      "Peace of Utrecht", "Diplomatic immunity origins", "Vienna Convention", "Helsinki Accords", "Camp David Accords", "Oslo Accords", "Good Friday Agreement", "Dayton Agreement", "Two plus Four Treaty", "Montevideo criteria"
+    ]
+  },
+  "Science & Tech": {
+    "Kids": [
+      "Volcano experiment", "Baking soda and vinegar", "Magnets", "Magnifying glass", "Microscope slide", "Telescope", "Binoculars", "Compass needle", "Thermometer", "Measuring cup",
+      "Science fair project", "Hypothesis guess", "Lab goggles", "Beaker", "Test tube", "Eyedropper", "Petri dish", "Safety first", "Mixing colors", "Food coloring drops",
+      "Slime recipe", "Oobleck", "Lava lamp jar", "Mentos and soda", "Invisible ink", "Growing crystals", "Bean sprout in a cup", "Ant farm", "Butterfly kit", "Tadpole tank",
+      "Solar system model", "The sun", "Full moon", "Moon phases", "Shooting star wish", "Big Dipper", "Constellations", "Planets in order", "Saturn's rings", "Mars the red planet",
+      "Rocket ship", "Countdown to blastoff", "Astronaut helmet", "Zero gravity float", "Space station", "Moon rocks", "Alien life", "UFO sighting", "Robot arm", "Remote control robot",
+      "Gravity drop test", "Sink or float", "Ramp and ball", "Paper airplane physics", "Static electricity hair", "Balloon rub trick", "Lightning and thunder", "Rainbow prism", "Shadow puppets", "Echo in a canyon",
+      "Dinosaur fossil dig", "Amber with a bug", "Rock collection", "Geode crack", "Crystals and gems", "Sea shells", "Shark teeth hunt", "Bug catcher", "Leaf rubbing", "Cloud watching",
+      "Tablet charger", "Video call grandma", "Wi-Fi password", "Robot vacuum", "Smart speaker question", "Voice assistant", "Emoji keyboard", "Selfie camera", "Drone flight", "GPS directions",
+      "Video game controller", "Charging port", "Low battery warning", "Screen brightness", "Headphone jack", "Bluetooth pairing", "Password hint", "Screen saver", "Computer mouse", "Keyboard shortcuts",
+      "Recycling bin sort", "Solar panel roof", "Windmill farm", "Electric car plug", "3D printer", "Coding class", "Typing practice", "Calculator tricks", "Microwave popcorn science", "Freezer ice experiment"
+    ],
+    "Easy": [
+      "Gravity", "Friction", "Momentum", "Inertia", "Force field", "Magnetic pull", "North and south poles", "Electric current", "Light switch circuit", "Battery power",
+      "Solar energy", "Wind power", "Water wheel", "Steam engine", "Combustion engine", "Electric motor", "Gears turning", "Pulley system", "Lever and fulcrum", "Wheel and axle",
+      "Atoms", "Molecules", "Elements", "Periodic table", "H2O", "Oxygen", "Carbon", "Helium balloon", "Hydrogen", "Gold symbol Au",
+      "Solid liquid gas", "Melting point", "Boiling point", "Freezing point", "Evaporation", "Condensation", "Precipitation", "Water cycle", "Photosynthesis", "Chlorophyll green",
+      "Food chain", "Ecosystem", "Habitat", "Adaptation", "Evolution", "DNA strand", "Genes", "Chromosomes", "Cells", "Nucleus",
+      "Bacteria", "Virus", "Germs", "Vaccine shot", "Antibodies", "Immune system", "Heartbeat", "Lungs breathing", "Brain signals", "Nervous system",
+      "Skeleton bones", "Muscles flexing", "Digestion", "Taste buds", "Five senses", "Eyesight", "Eardrum", "Reflexes", "Funny bone", "Growing pains",
+      "Laptop", "Smartphone", "Tablet", "Smartwatch", "Wireless earbuds", "USB drive", "Hard drive", "The cloud", "Download", "Upload",
+      "Search engine", "Web browser", "Website", "App store", "Software update", "Screenshot", "Copy and paste", "Spell check", "Autocorrect", "Airplane mode",
+      "Electric vehicle", "Self-driving car", "Rocket booster", "Satellite dish", "Space telescope", "Mars rover", "Solar eclipse glasses", "Weather radar", "Richter scale", "Lab experiment"
+    ],
+    "Medium": [
+      "Scientific method", "Control group", "Variables", "Peer review", "Published study", "Reproducibility", "Sample size", "Placebo pill", "Double blind study", "Correlation not causation",
+      "Newton's laws", "Equal and opposite reaction", "Terminal velocity", "Centripetal force", "Torque", "Kinetic energy", "Potential energy", "Conservation of energy", "Entropy", "Absolute zero",
+      "Speed of light", "Light years away", "Sound waves", "Doppler effect", "Sonic boom", "Ultrasound", "Infrared camera", "Ultraviolet rays", "X-ray vision", "Electromagnetic spectrum",
+      "Chemical reaction", "Catalyst", "pH scale", "Acid and base", "Litmus test", "Oxidation rust", "Combustion", "Exothermic", "Endothermic", "Noble gases",
+      "Cell division", "Mitosis", "Stem cells", "Mutation", "Natural selection", "Fossil record", "Carbon dating", "Half-life", "Radioactive decay", "Geiger counter",
+      "Plate tectonics", "Continental drift", "Seismic waves", "Epicenter", "Magma chamber", "Ring of Fire", "Erosion", "Sediment layers", "Ice cores", "Greenhouse effect",
+      "Carbon footprint", "Renewable energy", "Fossil fuels", "Nuclear reactor", "Hydroelectric dam", "Geothermal vents", "Biofuel", "Carbon capture", "Ozone layer", "Acid rain",
+      "Operating system", "Source code", "Programming language", "Debugging", "Algorithm", "Server room", "Data center", "Encryption", "Firewall", "Two-factor authentication",
+      "Phishing email", "Computer virus", "Malware", "Spam filter", "Cookies pop-up", "Incognito mode", "Bandwidth", "Streaming quality", "Buffering", "Dead zone",
+      "Artificial intelligence", "Machine learning", "Chatbot", "Facial recognition", "Virtual reality headset", "Augmented reality", "Drone delivery", "3D printed house", "Smart home", "Wearable tech"
+    ],
+    "Hard": [
+      "Quantum mechanics", "Wave-particle duality", "Double slit experiment", "Schrödinger's cat", "Heisenberg uncertainty", "Quantum entanglement", "Superposition", "Quantum tunneling", "Planck's constant", "Photoelectric effect",
+      "General relativity", "Special relativity", "Time dilation", "Spacetime curvature", "Gravitational waves", "Event horizon", "Singularity", "Hawking radiation", "Wormhole theory", "Twin paradox",
+      "Dark matter", "Dark energy", "Big Bang", "Cosmic microwave background", "Redshift", "Expanding universe", "Hubble constant", "Supernova", "Neutron star", "Pulsar",
+      "Periodic trends", "Electron shells", "Valence electrons", "Covalent bond", "Ionic bond", "Hydrogen bonding", "Isotopes", "Avogadro's number", "Molarity", "Stoichiometry",
+      "CRISPR editing", "Gene therapy", "mRNA vaccines", "PCR test", "Genome sequencing", "Double helix", "Protein folding", "Enzyme lock and key", "ATP energy", "Krebs cycle",
+      "Neurons firing", "Synapses", "Neurotransmitters", "Dopamine hit", "Myelin sheath", "Neuroplasticity", "Placebo effect brain", "REM sleep", "Circadian clock", "Blood-brain barrier",
+      "Machine learning model", "Neural network", "Training data", "Overfitting", "Large language model", "Hallucination problem", "Turing test", "Moore's law", "Transistor density", "Semiconductor fab",
+      "Open source", "Version control", "Git commit", "API call", "Cloud computing", "Edge computing", "Latency", "Load balancing", "Database query", "SQL injection",
+      "Blockchain ledger", "Cryptocurrency mining", "Proof of work", "Private key", "End-to-end encryption", "Zero-day exploit", "Ransomware attack", "White hat hacker", "Penetration testing", "Bug bounty",
+      "Orbital mechanics", "Escape velocity", "Geostationary orbit", "Slingshot maneuver", "Reusable rockets", "Ion propulsion", "James Webb mirrors", "Exoplanet transit", "Goldilocks zone", "Fermi paradox"
+    ],
+    "Advanced": [
+      "Standard Model", "Higgs boson", "Quark flavors", "Gluons", "Neutrino oscillation", "Antimatter asymmetry", "Supersymmetry", "String theory", "Loop quantum gravity", "Theory of everything",
+      "Quantum field theory", "Feynman diagrams", "Renormalization", "Gauge symmetry", "Spontaneous symmetry breaking", "Quantum chromodynamics", "Pauli exclusion", "Fermions and bosons", "Dirac equation", "Casimir effect",
+      "Quantum computing qubits", "Quantum supremacy", "Error correction codes", "Decoherence", "Shor's algorithm", "Grover's algorithm", "Topological qubits", "Quantum annealing", "Bell inequality", "EPR paradox",
+      "Epigenetics", "Methylation", "Histone modification", "Telomere shortening", "Senescent cells", "Apoptosis", "Autophagy", "Proteostasis", "Horizontal gene transfer", "Endosymbiosis",
+      "P versus NP", "Halting problem", "Gödel incompleteness", "Turing completeness", "Lambda calculus", "Big O notation", "NP-hard problems", "Traveling salesman", "Computational complexity", "Church-Turing thesis",
+      "Transformer architecture", "Attention mechanism", "Backpropagation", "Gradient descent", "Reinforcement learning", "Generative adversarial networks", "Diffusion models", "Embedding space", "Fine-tuning", "RLHF alignment",
+      "CRISPR off-target effects", "Gain of function debate", "Prion misfolding", "Retrovirus integration", "Reverse transcriptase", "Monoclonal antibodies", "Immunotherapy checkpoint", "CAR-T cells", "Organoids", "Xenotransplantation",
+      "Dark photon searches", "WIMPs detection", "Axions", "Baryon asymmetry", "Inflation theory", "Multiverse hypothesis", "Anthropic principle", "Boltzmann brain", "Heat death", "False vacuum decay",
+      "Nuclear fusion ignition", "Tokamak confinement", "Inertial confinement", "Breakeven point", "Tritium breeding", "Small modular reactors", "Thorium cycle", "Breeder reactors", "Nuclear waste glassification", "ITER project",
+      "Von Neumann architecture", "Memristors", "Neuromorphic chips", "Photonic computing", "DNA data storage", "Reversible computing", "Landauer's limit", "Carbon nanotubes", "Graphene properties", "Metamaterials"
+    ]
+  }
+}

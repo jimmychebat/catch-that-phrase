@@ -1,0 +1,44 @@
+# Codemagic CI config — builds the iOS app in the cloud (no Mac needed)
+# and uploads it to TestFlight / App Store Connect.
+#
+# One-time setup in the Codemagic web UI (see the guide Claude sent you):
+#   1. Connect this GitHub repo as an application.
+#   2. Teams > Integrations > App Store Connect: add an API key and name it
+#      exactly:  FumbleMumble-ASC
+#   3. Start a build with the "ios-release" workflow.
+workflows:
+  ios-release:
+    name: Fumble Mumble iOS (TestFlight)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: FumbleMumble-ASC
+    environment:
+      node: 22.14.0
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.fumblemumble.app
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Build web app
+        script: npm run build
+      - name: Sync Capacitor iOS project
+        script: npx cap sync ios
+      - name: Set build number
+        script: |
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER
+      - name: Apply signing profiles
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integrations
+        submit_to_testflight: true

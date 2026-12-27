@@ -1,0 +1,126 @@
+{
+  "Music": {
+    "Kids": [
+      "Singing in the shower", "Singing into a hairbrush", "Dance party", "Freeze dance song", "Kidz Bop version", "Theme song", "Happy Birthday song", "The ABC song", "Twinkle Twinkle", "Wheels on the Bus",
+      "Old MacDonald", "Baby Shark doo doo", "If You're Happy and You Know It", "Head Shoulders Knees and Toes", "Hokey Pokey", "Chicken Dance", "Macarena", "Cha Cha Slide", "Cupid Shuffle", "Limbo song",
+      "Piano keys", "Playing the recorder", "Kazoo", "Tambourine", "Maracas", "Triangle ding", "Xylophone", "Drum set", "Banging pots and pans", "Air drums",
+      "Air guitar", "Guitar strumming", "Ukulele", "Violin lessons", "Trumpet", "Tuba", "Flute", "Harmonica", "Bells", "Whistle",
+      "Music class", "School choir", "Talent show song", "School musical", "Band practice", "Marching band", "Piano recital", "Stage fright", "Taking a bow", "Standing ovation",
+      "Microphone", "Karaoke night", "Lyrics on screen", "Off key singing", "Earworm song", "Song stuck in your head", "Humming", "Whistling a tune", "Clapping along", "Snapping fingers",
+      "Beatboxing", "Rapping fast", "Mumbling the words", "Making up words", "La la la", "Volume too loud", "Mom's car radio", "Skip this song", "Play it again", "Favorite song",
+      "Headphones too big", "Earbuds", "Speaker", "Alexa play music", "Music video dance", "Learning the dance", "TikTok song", "Slowed down version", "Sped up version", "Remix",
+      "Jingle bells", "Christmas carols", "Caroling door to door", "Frosty the Snowman", "Rudolph song", "National anthem", "Take Me Out to the Ballgame", "Stadium chant", "We Will Rock You stomps", "Sweet Caroline ba ba ba",
+      "Lullaby", "Rock a bye baby", "Music box", "Wind up toy song", "Ice cream truck song", "Ringtone", "Alarm sound", "Doorbell chime", "Elevator music", "Hold music"
+    ],
+    "Easy": [
+      "Rock band", "Pop star", "Country singer", "Rapper", "DJ booth", "Boy band dance", "Girl group", "Lead singer", "Backup singers", "Garage band",
+      "Drummer", "Bass player", "Guitarist", "Keyboard player", "Guitar solo", "Drum solo", "Acoustic version", "Unplugged", "Electric guitar", "Amplifier",
+      "Concert crowd", "Mosh pit", "Crowd surfing", "Stage dive", "Encore chant", "Lighters in the air", "Phone flashlights", "Front row", "Nosebleed seats", "Merch table",
+      "Tour bus", "World tour", "Sold out show", "Opening act", "Headliner", "Festival weekend", "Lineup poster", "Set list", "Soundcheck", "Backstage pass",
+      "Album drop", "New single", "Music video", "Record deal", "Recording studio", "Gold record", "Platinum album", "Grammy award", "One hit wonder", "Greatest hits album",
+      "Radio station", "Top 40", "Request line", "Morning show DJ", "Traffic report jingle", "Commercial jingle", "Theme music", "Soundtrack", "Movie score", "Background music",
+      "Playlist shuffle", "Repeat one", "Skip button", "Volume knob", "Bass boost", "Subwoofer", "Surround sound", "Car speakers", "Rolled down windows music", "Road trip playlist",
+      "Slow dance song", "First dance", "Wedding DJ", "Father daughter dance", "Prom theme song", "Graduation song", "Breakup song", "Love song", "Sad song cry", "Hype song",
+      "Workout playlist", "Running music", "Study music", "Spa music", "Meditation sounds", "White noise", "Rain sounds", "Lo-fi beats", "Jazz night", "Blues bar",
+      "Church choir", "Gospel music", "Hymn book", "Organ pipes", "Street performer", "Open guitar case tips", "Subway musician", "Whistle while you work", "Shower concert", "Car karaoke"
+    ],
+    "Medium": [
+      "Verse chorus verse", "Catchy hook", "The bridge", "Key change", "Final chorus", "Fade out ending", "Acapella group", "Harmony", "Melody line", "Backbeat",
+      "Drop the beat", "Bass drop", "Four on the floor", "Off beat clap", "On the one", "Tempo change", "Slow it down", "Double time", "Half time feel", "Syncopation",
+      "Falsetto", "Vocal run", "Riff", "Ad libs", "Vocal fry", "Belting the note", "High note attempt", "Voice crack", "Pitchy performance", "Auto-Tune rescue",
+      "Lip sync concert", "Backing track", "Live band versus track", "In ear monitors", "Feedback squeal", "Mic check one two", "Dead mic", "Cord wrap", "Roadie life", "Load in day",
+      "Vinyl collection", "Record player", "Crate digging", "B-side gem", "Hidden track", "Liner notes", "Album art", "Concept album", "Double album", "Deluxe edition tracks",
+      "Cover song", "Tribute band", "Mashup", "Sampled beat", "Interpolated melody", "Remix culture", "Acoustic cover", "Stripped down version", "Orchestral version", "Live album",
+      "Genre blending", "Crossover hit", "Country goes pop", "Rap rock era", "Indie darling", "Underground scene", "Local band", "Battle of the bands", "Open mic night", "House show",
+      "Chart debut", "Billboard number one", "Streaming numbers", "Viral sound", "Sleeper hit", "Summer anthem", "Song of the year", "Album of the year", "Best new artist", "Grammy snub",
+      "Stan playlist", "Deep cut fans", "Casual listener", "Gatekeeping music", "Sellout accusation", "Artistic direction", "Reinvention era", "Comeback single", "Farewell tour", "Reunion rumors",
+      "Perfect pitch", "Tone deaf", "Music theory class", "Reading sheet music", "Playing by ear", "Muscle memory solo", "Practice scales", "Metronome click", "Garage rehearsal", "Noise complaint"
+    ],
+    "Hard": [
+      "Time signature", "Odd meter", "Seven eight time", "Polyrhythm", "Cross rhythm", "Rubato", "Staccato", "Legato", "Crescendo", "Diminuendo",
+      "Major to minor shift", "Relative minor", "Modal mixture", "Borrowed chord", "Secondary dominant", "Circle of fifths", "Perfect cadence", "Deceptive cadence", "Suspended chord", "Power chord",
+      "Drop D tuning", "Open tuning", "Capo placement", "Barre chord struggle", "Fingerpicking pattern", "Palm muting", "Pinch harmonic", "Whammy bar", "Wah pedal", "Distortion pedal",
+      "Pedalboard", "Tone chasing", "Tube amp warmth", "Analog versus digital", "Tape saturation", "Compression squash", "Sidechain pumping", "Reverb tail", "Delay throw", "Dry vocal",
+      "Mixing session", "Mastering engineer", "Loudness war", "Dynamic range", "Frequency masking", "EQ carving", "Mud in the low mids", "Airy highs", "Mono compatibility", "Reference track",
+      "Demo versus final", "Scratch vocal", "Comping takes", "Punch in", "Overdubs", "Click track", "Scratch track", "One take wonder", "Studio magic", "Happy accident",
+      "Session musician", "Ghost producer", "Songwriting camp", "Co-write split", "Publishing rights", "Sync licensing", "Mechanical royalties", "Performance royalties", "Catalog sale", "Masters ownership",
+      "A and R meeting", "Development deal", "360 deal", "Independent release", "Distribution deal", "Label advance", "Recouping the advance", "Tour support", "Per diem life", "Merch cut",
+      "Interpolation credit", "Sample clearance nightmare", "Uncleared sample lawsuit", "Soundalike", "Blurred lines verdict", "Public domain melody", "Royalty free library", "Production music", "Needle drop fee", "Cue sheet",
+      "Shoegaze wall of sound", "Post rock build", "Math rock riff", "Microtonal experiment", "Drone piece", "Minimalist phase music", "Spectralism", "Musique concrète", "Prepared piano", "Circuit bending"
+    ],
+    "Advanced": [
+      "Twelve tone row", "Serialism", "Atonality", "Sprechstimme", "Klangfarbenmelodie", "Aleatoric passage", "Graphic notation", "Extended techniques", "Multiphonics", "Col legno",
+      "Counterpoint species", "Fugue subject", "Stretto entry", "Augmentation", "Diminution", "Retrograde inversion", "Cantus firmus", "Figured bass", "Basso continuo", "Ornamentation trill",
+      "Tempered tuning", "Just intonation", "Pythagorean comma", "Wolf interval", "A440 standard", "Baroque pitch", "Period instruments", "Historically informed performance", "Castrato repertoire", "Bel canto technique",
+      "Leitmotif web", "Through-composed", "Strophic form", "Sonata allegro form", "Development section", "Recapitulation", "Coda extension", "Cyclic form", "Idée fixe", "Program music",
+      "Phrygian dominant", "Lydian brightness", "Mixolydian vamp", "Locrian avoidance", "Octatonic scale", "Whole tone blur", "Pentatonic universality", "Blue notes", "Microtonal bends", "Maqam system",
+      "Raga framework", "Tala cycle", "Gamelan tuning", "Polyphonic singing", "Tuvan throat singing", "Hocket technique", "Call and response roots", "Field holler", "Work song lineage", "Griot tradition",
+      "Modal jazz shift", "Giant Steps changes", "Coltrane matrix", "Tritone substitution", "Rhythm changes", "Bebop vocabulary", "Trading fours", "Walking bassline", "Comping chords", "Shout chorus",
+      "Sheets of sound", "Free jazz skronk", "Harmolodics", "Third stream", "Cool school", "Hard bop", "Post bop", "Fusion era", "Smooth jazz debate", "Jazz police",
+      "Phase music process", "Tape loops", "In C performance", "Minimalism pulse", "Totalism", "New complexity", "Spectral analysis composition", "Stochastic music", "Generative music", "Algorithmic composition",
+      "Neumatic notation", "Gregorian modes", "Organum origins", "Ars nova", "Isorhythm", "Madrigalism", "Word painting", "Affektenlehre", "Doctrine of affections", "Empfindsamer stil"
+    ]
+  },
+  "Famous People": {
+    "Kids": [
+      "Santa Claus", "The Tooth Fairy", "The Easter Bunny", "Mickey Mouse's creator Walt Disney", "MrBeast", "Taylor Swift", "The Rock", "LeBron James", "Steph Curry", "Lionel Messi",
+      "Cristiano Ronaldo", "Serena Williams", "Simone Biles", "Michael Jordan", "Babe Ruth", "Muhammad Ali", "Tom Brady", "Shaq", "Usain Bolt", "Tony Hawk",
+      "George Washington", "Abraham Lincoln", "Benjamin Franklin", "Thomas Edison", "Albert Einstein", "Isaac Newton", "Neil Armstrong", "Amelia Earhart", "Christopher Columbus", "Johnny Appleseed",
+      "Martin Luther King Jr", "Rosa Parks", "Harriet Tubman", "Pocahontas", "Sacagawea", "Helen Keller", "Anne Frank", "Mother Teresa", "Gandhi", "Nelson Mandela",
+      "Queen Elizabeth", "King Tut", "Cleopatra", "Julius Caesar", "Leonardo da Vinci", "Michelangelo", "Mozart", "Beethoven", "Shakespeare", "Dr. Seuss",
+      "Roald Dahl", "J.K. Rowling", "Stan Lee", "Walt Disney", "Jim Henson", "Mister Rogers", "Steve from Blue's Clues", "Ms. Rachel", "Dude Perfect", "Ryan from Ryan's World",
+      "Elsa's voice Idina Menzel", "Dwayne Johnson as Maui", "Jack Black", "Will Smith", "Adam Sandler", "Kevin Hart", "Zendaya", "Tom Holland", "Chris Pratt", "Danny DeVito",
+      "Ariana Grande", "Billie Eilish", "Bruno Mars", "Ed Sheeran", "Katy Perry", "Lady Gaga", "Beyoncé", "Rihanna", "Snoop Dogg", "Weird Al",
+      "Steve Irwin", "Jane Goodall", "Bill Nye the Science Guy", "Neil deGrasse Tyson", "Bob Ross", "Picasso", "Frida Kahlo", "Vincent van Gogh", "Elvis Presley", "Michael Jackson",
+      "The Beatles", "Dolly Parton", "Willie Nelson", "Mr. Beast's chocolate", "Pelé", "Mia Hamm", "Shohei Ohtani", "Caitlin Clark", "Travis Kelce", "Patrick Mahomes"
+    ],
+    "Easy": [
+      "Oprah Winfrey", "Ellen DeGeneres", "Jimmy Fallon", "Jimmy Kimmel", "Stephen Colbert", "Trevor Noah", "Conan O'Brien", "David Letterman", "Jay Leno", "Johnny Carson",
+      "Tom Hanks", "Tom Cruise", "Brad Pitt", "Leonardo DiCaprio", "Johnny Depp", "Robert Downey Jr", "Chris Hemsworth", "Ryan Reynolds", "Hugh Jackman", "Keanu Reeves",
+      "Jennifer Lawrence", "Jennifer Aniston", "Julia Roberts", "Sandra Bullock", "Meryl Streep", "Emma Stone", "Emma Watson", "Scarlett Johansson", "Margot Robbie", "Reese Witherspoon",
+      "Morgan Freeman", "Samuel L. Jackson", "Denzel Washington", "Will Ferrell", "Steve Carell", "Tina Fey", "Amy Poehler", "Melissa McCarthy", "Eddie Murphy", "Robin Williams",
+      "Arnold Schwarzenegger", "Sylvester Stallone", "Bruce Willis", "Harrison Ford", "Clint Eastwood", "Jackie Chan", "Bruce Lee", "Chuck Norris", "Mr. T", "Hulk Hogan",
+      "Kobe Bryant", "Magic Johnson", "Larry Bird", "Kareem Abdul-Jabbar", "Wayne Gretzky", "Derek Jeter", "Peyton Manning", "Aaron Rodgers", "Tiger Woods", "Arnold Palmer",
+      "Venus Williams", "Roger Federer", "Rafael Nadal", "Novak Djokovic", "Michael Phelps", "Katie Ledecky", "Florence Griffith Joyner", "Jesse Owens", "Jackie Robinson", "Lou Gehrig",
+      "Elvis in Vegas", "Frank Sinatra", "Johnny Cash", "Bob Dylan", "Bruce Springsteen", "Madonna", "Prince", "Whitney Houston", "Mariah Carey", "Celine Dion",
+      "Drake", "Kendrick Lamar", "Jay-Z", "Kanye West", "Eminem", "Tupac", "The Notorious B.I.G.", "Cardi B", "Nicki Minaj", "Bad Bunny",
+      "Bill Gates", "Steve Jobs", "Elon Musk", "Jeff Bezos", "Mark Zuckerberg", "Warren Buffett", "Martha Stewart", "Gordon Ramsay", "Guy Fieri", "Kim Kardashian"
+    ],
+    "Medium": [
+      "Abraham Lincoln's hat", "Teddy Roosevelt", "FDR's fireside chats", "JFK", "Jackie Kennedy", "Ronald Reagan", "Barack Obama", "Michelle Obama", "George Washington's teeth", "Alexander Hamilton",
+      "Aaron Burr's duel", "Betsy Ross", "Paul Revere's ride", "Patrick Henry", "John Hancock's signature", "Davy Crockett", "Daniel Boone", "Billy the Kid", "Jesse James", "Wyatt Earp",
+      "Al Capone", "Eliot Ness", "Houdini's escapes", "P.T. Barnum", "Annie Oakley", "Buffalo Bill", "Lewis and Clark", "Ferdinand Magellan", "Marco Polo", "Leif Erikson",
+      "Galileo's telescope", "Copernicus", "Charles Darwin", "Gregor Mendel", "Marie Curie", "Nikola Tesla", "Alexander Graham Bell", "The Wright brothers", "Henry Ford", "Eli Whitney",
+      "Florence Nightingale", "Clara Barton", "Susan B. Anthony", "Elizabeth Cady Stanton", "Frederick Douglass", "Booker T. Washington", "W.E.B. Du Bois", "Thurgood Marshall", "Ruth Bader Ginsburg", "Sandra Day O'Connor",
+      "Winston Churchill", "Napoleon Bonaparte", "Joan of Arc", "William the Conqueror", "Genghis Khan", "Attila the Hun", "Alexander the Great", "Marcus Aurelius", "Socrates", "Aristotle",
+      "Plato's cave", "Confucius", "Buddha", "Marie Antoinette", "Catherine the Great", "Ivan the Terrible", "Henry VIII's wives", "Anne Boleyn", "Mary Queen of Scots", "Queen Victoria",
+      "Ernest Hemingway", "Mark Twain", "Edgar Allan Poe", "Emily Dickinson", "Maya Angelou", "Toni Morrison", "F. Scott Fitzgerald", "John Steinbeck", "George Orwell", "Jane Austen",
+      "Andy Warhol", "Jackson Pollock", "Salvador Dalí", "Claude Monet", "Rembrandt", "Georgia O'Keeffe", "Banksy", "Ansel Adams", "Annie Leibovitz", "Walt Whitman",
+      "Lin-Manuel Miranda", "Steven Spielberg", "Alfred Hitchcock", "Quentin Tarantino", "Greta Gerwig", "Meryl Streep's accents", "Audrey Hepburn", "Marilyn Monroe", "James Dean", "Charlie Chaplin"
+    ],
+    "Hard": [
+      "Nikola Tesla versus Edison", "War of the currents", "Oppenheimer", "Richard Feynman", "Alan Turing", "Ada Lovelace", "Grace Hopper", "Katherine Johnson", "Hedy Lamarr's patent", "Rosalind Franklin",
+      "Watson and Crick", "Jonas Salk", "Louis Pasteur", "Alexander Fleming", "Edward Jenner", "Hippocrates", "Galen", "Vesalius", "Carl Linnaeus", "Alfred Nobel's regret",
+      "Machiavelli", "Thomas Hobbes", "John Locke", "Rousseau", "Voltaire", "Immanuel Kant", "Nietzsche", "Kierkegaard", "Simone de Beauvoir", "Jean-Paul Sartre",
+      "Sigmund Freud", "Carl Jung", "B.F. Skinner", "Ivan Pavlov's dogs", "Jane Addams", "Margaret Mead", "Noam Chomsky", "Marshall McLuhan", "Joseph Campbell", "Carl Sagan",
+      "Hammurabi's code", "Nebuchadnezzar", "Ramses II", "Hatshepsut", "Akhenaten", "Qin Shi Huang", "Sun Tzu", "Saladin", "Charlemagne", "Constantine",
+      "Johannes Gutenberg", "Martin Luther's theses", "John Calvin", "Erasmus", "Thomas More", "Francis Bacon", "René Descartes", "Blaise Pascal", "Isaac Newton's apple", "Gottfried Leibniz",
+      "Simón Bolívar", "Toussaint Louverture", "Emiliano Zapata", "Pancho Villa", "Che Guevara", "Ho Chi Minh", "Mao Zedong", "Deng Xiaoping", "Mikhail Gorbachev", "Lech Wałęsa",
+      "Eleanor Roosevelt's UN work", "Dag Hammarskjöld", "Kofi Annan", "Golda Meir", "Indira Gandhi", "Margaret Thatcher", "Angela Merkel", "Jacinda Ardern", "Volodymyr Zelenskyy", "Desmond Tutu",
+      "Duke Ellington", "Louis Armstrong", "Ella Fitzgerald", "Billie Holiday", "Miles Davis", "John Coltrane", "Nina Simone", "Aretha Franklin", "James Brown", "Chuck Berry",
+      "Jim Thorpe", "Wilma Rudolph", "Roberto Clemente", "Arthur Ashe", "Billie Jean King", "Secretariat's jockey", "Jack Johnson", "Joe Louis", "Rocky Marciano", "Sugar Ray Robinson"
+    ],
+    "Advanced": [
+      "Emmy Noether", "Srinivasa Ramanujan", "Évariste Galois", "Kurt Gödel", "David Hilbert", "Henri Poincaré", "Leonhard Euler", "Carl Friedrich Gauss", "Bernhard Riemann", "Georg Cantor",
+      "Lise Meitner", "Chien-Shiung Wu", "Paul Dirac", "Erwin Schrödinger", "Werner Heisenberg", "Niels Bohr", "Max Planck", "Michael Faraday", "James Clerk Maxwell", "Ernest Rutherford",
+      "Barbara McClintock", "Lynn Margulis", "E.O. Wilson", "Stephen Jay Gould", "Richard Dawkins", "Jennifer Doudna", "Tu Youyou", "Norman Borlaug", "Fritz Haber's paradox", "Rachel Carson",
+      "Ibn Khaldun", "Avicenna", "Averroes", "Al-Khwarizmi", "Omar Khayyam", "Maimonides", "Hypatia of Alexandria", "Eratosthenes", "Archimedes", "Euclid",
+      "Mansa Musa", "Sundiata Keita", "Shaka Zulu", "Haile Selassie", "Kwame Nkrumah", "Patrice Lumumba", "Julius Nyerere", "Wangari Maathai", "Chinua Achebe", "Wole Soyinka",
+      "Murasaki Shikibu", "Sei Shōnagon", "Matsuo Bashō", "Hokusai's wave", "Sen no Rikyū", "Tokugawa Ieyasu", "Oda Nobunaga", "Empress Wu Zetian", "Zheng He's fleet", "Admiral Yi Sun-sin",
+      "Simone Weil", "Hannah Arendt", "Walter Benjamin", "Theodor Adorno", "Michel Foucault", "Jacques Derrida", "Ludwig Wittgenstein", "Bertrand Russell", "John Rawls", "Amartya Sen",
+      "Dmitri Shostakovich", "Igor Stravinsky's riot", "Arnold Schoenberg", "John Cage's silence", "Philip Glass", "Clara Schumann", "Fanny Mendelssohn", "Hildegard von Bingen", "Scott Joplin", "Robert Johnson's crossroads",
+      "Diego Rivera", "Artemisia Gentileschi", "Caravaggio's exile", "Hieronymus Bosch", "Gustav Klimt", "Egon Schiele", "Mark Rothko", "Yayoi Kusama", "Ai Weiwei", "Marina Abramović",
+      "Bass Reeves", "Ida B. Wells", "Mary Seacole", "Bessie Coleman", "Matthew Henson", "Ernest Shackleton", "Roald Amundsen", "Tenzing Norgay", "Junko Tabei", "Valentina Tereshkova"
+    ]
+  }
+}

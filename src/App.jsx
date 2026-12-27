@@ -1,5 +1,14 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import PHRASES from "./phrases.json";
+import { Haptics, ImpactStyle } from "@capacitor/haptics";
+
+/* Native haptic feedback (iOS). Every call is fire-and-forget and swallowed
+   on the web, where the plugin may be unavailable or unsupported. */
+const haptic = {
+  light() { try { Haptics.impact({ style: ImpactStyle.Light }).catch(() => {}); } catch {} },
+  medium() { try { Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {}); } catch {} },
+  heavy() { try { Haptics.impact({ style: ImpactStyle.Heavy }).catch(() => {}); } catch {} },
+};
 
 /* Categories and difficulties are derived from the data file. */
 const CATEGORIES = Object.keys(PHRASES);
@@ -483,6 +492,7 @@ export default function App() {
         if (!tickOn && nt <= 5 && nt > 0) sounds.countdownVoice(nt);
         if (nt <= 0) {
           clearInterval(iv);
+          haptic.heavy();
           sounds.alarm();
           commitTurn();
           setTimeout(() => setScreen("turnend"), 200);
@@ -519,6 +529,7 @@ export default function App() {
   }, [screen, turnSeconds, tickOn]); // eslint-disable-line
 
   const handleCorrect = () => {
+    haptic.medium();
     sounds.correct();
     setTurnScore((s) => s + ptsPer);
     setTurnCounts((c) => ({ ...c, correct: c.correct + 1 }));
@@ -528,6 +539,7 @@ export default function App() {
   };
 
   const handleSkip = () => {
+    haptic.light();
     sounds.skip();
     if (freeSkipUsed) {
       setTurnScore((s) => s - penPer);
@@ -735,7 +747,6 @@ export default function App() {
 
   /* ============================= STYLES ============================= */
   const css = `
-    @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Archivo:wght@500;700;900&display=swap');
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body { background: #061728; }
     .fm-root {
@@ -743,7 +754,8 @@ export default function App() {
       background: radial-gradient(1200px 800px at 50% -10%, #14406B 0%, #0A2540 45%, #061728 100%);
       color: #F3FAFF; font-family: 'Archivo', system-ui, sans-serif;
       display: flex; flex-direction: column; align-items: center;
-      padding: 20px 16px 40px; position: relative; overflow-x: hidden;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+      position: relative; overflow-x: hidden;
     }
     .fm-logo { font-family: 'Bungee', cursive; font-size: clamp(26px, 6vw, 40px); letter-spacing: 1px;
       line-height: 1.08; text-align: center; }
