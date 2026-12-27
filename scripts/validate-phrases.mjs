@@ -47,6 +47,7 @@ for (const cat of categories) {
 
   const seenInCategory = new Map(); // phrase(lowercase) -> tier
   const counts = [];
+  let hinted = 0;
 
   for (const tier of Object.keys(tiers)) {
     const list = tiers[tier];
@@ -56,11 +57,41 @@ for (const cat of categories) {
       continue;
     }
     const seenInTier = new Set();
-    for (const p of list) {
+    for (const entry of list) {
+      /* An entry is "phrase" or ["phrase", "hint"] */
+      let p = entry, hint = null;
+      if (Array.isArray(entry)) {
+        if (entry.length !== 2 || typeof entry[0] !== "string" || typeof entry[1] !== "string") {
+          console.error(`❌ [${cat} > ${tier}] malformed [phrase, hint] entry: ${JSON.stringify(entry)}`);
+          errors++;
+          continue;
+        }
+        p = entry[0]; hint = entry[1];
+      }
       if (typeof p !== "string" || p.trim() === "") {
         console.error(`❌ [${cat} > ${tier}] contains an empty or non-string entry.`);
         errors++;
         continue;
+      }
+      if (hint !== null) {
+        hinted++;
+        if (hint.trim() === "") {
+          console.error(`❌ [${cat} > ${tier}] "${p}" has an empty hint.`);
+          errors++;
+        }
+        /* A hint must never contain a significant word of the phrase itself */
+        const words = p.toLowerCase().match(/[a-z]{4,}/g) || [];
+        const h = hint.toLowerCase();
+        for (const w of words) {
+          if (h.includes(w)) {
+            console.error(`❌ [${cat} > ${tier}] hint for "${p}" gives the answer away (contains "${w}").`);
+            errors++;
+          }
+        }
+        if (hint.length > 90) {
+          console.warn(`⚠️  [${cat} > ${tier}] very long hint for "${p}".`);
+          warnings++;
+        }
       }
       const norm = p.trim().toLowerCase();
       if (seenInTier.has(norm)) {

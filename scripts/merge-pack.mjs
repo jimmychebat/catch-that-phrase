@@ -35,6 +35,8 @@ if (packPaths.length === 0) {
 
 const data = JSON.parse(readFileSync(phrasesPath, "utf8"));
 const norm = (s) => s.trim().toLowerCase();
+/* An entry is "phrase" or ["phrase", "hint"] */
+const phraseOf = (e) => (Array.isArray(e) ? e[0] : e);
 
 let totalAdded = 0, totalSkipped = 0;
 
@@ -60,7 +62,7 @@ for (const packPath of packPaths) {
     /* every phrase already in this category, any tier */
     const existing = new Set();
     for (const tier of Object.keys(data[cat])) {
-      for (const p of data[cat][tier]) existing.add(norm(p));
+      for (const p of data[cat][tier]) existing.add(norm(phraseOf(p)));
     }
     const parts = [];
     for (const tier of Object.keys(pack[cat])) {
@@ -69,11 +71,13 @@ for (const packPath of packPaths) {
       if (!data[cat][tier]) data[cat][tier] = [];
       let added = 0, skipped = 0;
       for (const raw of list) {
-        if (typeof raw !== "string" || !raw.trim()) { skipped++; continue; }
-        const key = norm(raw);
+        const isPair = Array.isArray(raw) && raw.length === 2 && typeof raw[0] === "string" && typeof raw[1] === "string";
+        const phrase = isPair ? raw[0] : raw;
+        if (typeof phrase !== "string" || !phrase.trim()) { skipped++; continue; }
+        const key = norm(phrase);
         if (existing.has(key)) { skipped++; continue; }
         existing.add(key);
-        data[cat][tier].push(raw.trim());
+        data[cat][tier].push(isPair ? [phrase.trim(), raw[1].trim()] : phrase.trim());
         added++;
       }
       totalAdded += added; totalSkipped += skipped;
