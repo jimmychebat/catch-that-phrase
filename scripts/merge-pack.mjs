@@ -24,9 +24,12 @@ import { dirname, join } from "node:path";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const phrasesPath = join(__dirname, "..", "src", "phrases.json");
 
-const packPaths = process.argv.slice(2);
+const args = process.argv.slice(2);
+const allowNew = args.includes("--new-categories");
+const packPaths = args.filter((a) => a !== "--new-categories");
 if (packPaths.length === 0) {
-  console.error("Usage: node scripts/merge-pack.mjs <pack.json> [pack2.json ...]");
+  console.error("Usage: node scripts/merge-pack.mjs [--new-categories] <pack.json> [pack2.json ...]");
+  console.error("  --new-categories  allow packs to create categories that don't exist yet");
   process.exit(1);
 }
 
@@ -47,8 +50,12 @@ for (const packPath of packPaths) {
 
   for (const cat of Object.keys(pack)) {
     if (!data[cat]) {
-      console.warn(`⚠️  [${cat}] is not a category in phrases.json — skipped entirely.`);
-      continue;
+      if (!allowNew) {
+        console.warn(`⚠️  [${cat}] is not a category in phrases.json — skipped (use --new-categories to create it).`);
+        continue;
+      }
+      data[cat] = {};
+      console.log(`  🆕 Created new category: ${cat}`);
     }
     /* every phrase already in this category, any tier */
     const existing = new Set();
