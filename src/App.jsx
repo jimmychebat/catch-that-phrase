@@ -10,6 +10,20 @@ const haptic = {
   heavy() { try { Haptics.impact({ style: ImpactStyle.Heavy }).catch(() => {}); } catch {} },
 };
 
+/* Normalize phrase entries. An entry is either a plain string or a
+   ["phrase", "hint"] pair. Banks are flattened back to strings (so used-phrase
+   tracking, dedupe and counts are unchanged) and hints move to a side lookup. */
+const HINTS = {};
+for (const c of Object.keys(PHRASES)) {
+  for (const d of Object.keys(PHRASES[c])) {
+    PHRASES[c][d] = PHRASES[c][d].map((e) => {
+      if (Array.isArray(e)) { HINTS[`${c}‖${d}‖${e[0]}`] = e[1]; return e[0]; }
+      return e;
+    });
+  }
+}
+const HINTS_PER_TURN = 2;
+
 /* Categories and difficulties are derived from the data file. */
 const CATEGORIES = Object.keys(PHRASES);
 const DIFF_ORDER = ["Kids", "Easy", "Medium", "Hard", "Advanced"];
@@ -253,6 +267,8 @@ export default function App() {
   const [freeSkipUsed, setFreeSkipUsed] = useState(false);
   const [count, setCount] = useState(3);
   const [phraseKey, setPhraseKey] = useState(0);
+  const [hintsLeft, setHintsLeft] = useState(HINTS_PER_TURN);
+  const [hintShown, setHintShown] = useState(false);
   const [recycledNote, setRecycledNote] = useState(false);
   const [confirmAction, setConfirmAction] = useState(null); // "restart" | "end" | "resetstats" | {kind:"removeplayer",id,name}
   const [editScores, setEditScores] = useState(false);
@@ -325,6 +341,7 @@ export default function App() {
       const { pick, nextUsed, recycled } = drawPhrase(roundCategory, activeDiff, prev);
       setPhrase(pick);
       setPhraseKey((k) => k + 1);
+      setHintShown(false);
       if (recycled) setRecycledNote(true);
       return nextUsed;
     });
@@ -390,7 +407,8 @@ export default function App() {
     if (count === 0) {
       const go = setTimeout(() => {
         setTurnScore(0); setTurnCounts({ correct: 0, skips: 0 }); setFreeSkipUsed(false);
-        turnRecRef.current = { correct: 0, skips: 0, penalized: 0, clutch: 0 };
+        setHintsLeft(HINTS_PER_TURN); setHintShown(false);
+        turnRecRef.current = { correct: 0, skips: 0, penalized: 0, clutch: 0, hints: 0 };
         setTimeLeft(turnSeconds);
         timeLeftRef.current = turnSeconds;
         setRecycledNote(false);
@@ -441,6 +459,7 @@ export default function App() {
       if (sg) {
         sg.giverTurns += 1; sg.giverCorrects += rec.correct;
         sg.skips += rec.skips; sg.penaltyPoints += rec.penalized;
+        sg.hintsUsed = (sg.hintsUsed || 0) + (rec.hints || 0);
         sg.clutch += rec.clutch; sg.weightedPoints += wPoints; sg.minutes += minutes;
         if (!sg.bestTurn || rec.correct > sg.bestTurn.corrects)
           sg.bestTurn = { corrects: rec.correct, category: roundCategory, difficulty: activeDiff, partner: partnerName, role: "giver", date: today };
@@ -527,6 +546,16 @@ export default function App() {
     timer = setTimeout(loop, 250);
     return () => { stopped = true; if (timer) clearTimeout(timer); };
   }, [screen, turnSeconds, tickOn]); // eslint-disable-line
+
+  const currentHint = HINTS[`${roundCategory}‖${activeDiff}‖${phrase}`] || null;
+
+  const handleHint = () => {
+    if (!currentHint || hintsLeft <= 0 || hintShown) return;
+    haptic.light();
+    setHintShown(true);
+    setHintsLeft((n) => n - 1);
+    turnRecRef.current.hints = (turnRecRef.current.hints || 0) + 1;
+  };
 
   const handleCorrect = () => {
     haptic.medium();
@@ -870,6 +899,17 @@ export default function App() {
       box-shadow: 0 10px 0 rgba(0,0,0,.25), 0 20px 40px rgba(0,0,0,.35); animation: pop .18s ease; }
     @keyframes pop { from { transform: scale(.94); opacity: .4; } to { transform: scale(1); opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .phrase-card, .countdown-big { animation: none; } }
+    .hint-zone { min-height: 44px; width: 100%; max-width: 520px; display: flex;
+      align-items: center; justify-content: center; margin: 2px 0 6px; }
+    .hint-btn { background: rgba(34,211,238,0.12); border: 2px solid #22D3EE; color: #22D3EE;
+      font-family: 'Bungee', cursive; font-size: 14px; padding: 8px 18px; border-radius: 999px;
+      cursor: pointer; letter-spacing: 1px; }
+    .hint-btn .hint-count { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 12px;
+      opacity: 0.8; margin-left: 6px; text-transform: lowercase; }
+    .hint-text { color: #F3FAFF; background: rgba(34,211,238,0.14); border-left: 3px solid #22D3EE;
+      padding: 8px 14px; border-radius: 10px; font-size: 15px; font-weight: 500; line-height: 1.35;
+      text-align: left; }
+    .hint-spent { color: #F3FAFF; opacity: 0.4; font-size: 13px; font-weight: 700; }
     .action-row { display: flex; gap: 12px; width: 100%; max-width: 520px; margin-top: 18px; }
     .act-btn { flex: 1; border: none; border-radius: 18px; padding: 18px 10px; font-family: 'Bungee'; font-size: 19px;
       cursor: pointer; color: #fff; transition: transform .06s; }
@@ -1588,7 +1628,7 @@ export default function App() {
                     <span className="lb-name"><span className="lb-rank">#{idx + 1}</span>{p.name}</span>
                     <span className="lb-rating">{p.skips}</span>
                   </div>
-                  <div className="lb-sub">skips · −{p.penaltyPoints} penalty point{p.penaltyPoints === 1 ? "" : "s"} taken</div>
+                  <div className="lb-sub">skips · −{p.penaltyPoints} penalty point{p.penaltyPoints === 1 ? "" : "s"} taken · 💡 {p.hintsUsed || 0} hint{(p.hintsUsed || 0) === 1 ? "" : "s"}</div>
                 </div>
               ))}
             </div>
@@ -1759,6 +1799,19 @@ export default function App() {
           </div>
 
           <div className="phrase-card" key={phraseKey}>{phrase}</div>
+          <div className="hint-zone">
+            {currentHint && hintShown && (
+              <div className="hint-text">💡 {currentHint}</div>
+            )}
+            {currentHint && !hintShown && hintsLeft > 0 && (
+              <button className="hint-btn" onClick={handleHint}>
+                💡 HINT <span className="hint-count">{hintsLeft} left</span>
+              </button>
+            )}
+            {currentHint && !hintShown && hintsLeft === 0 && (
+              <div className="hint-spent">💡 no hints left</div>
+            )}
+          </div>
 
           <div className="action-row">
             <button className="act-btn skip-btn" onClick={handleSkip}>
