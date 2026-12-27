@@ -40,6 +40,15 @@ workflows:
         script: keychain add-certificates
       - name: Apply signing profiles
         script: xcode-project use-profiles
+      - name: Xcode diagnostics and package resolution
+        script: |
+          xcodebuild -version
+          echo "===== PROJECT LIST ====="
+          xcodebuild -project ios/App/App.xcodeproj -list
+          echo "===== RESOLVE PACKAGES ====="
+          xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj -scheme App
+          echo "===== SHOW BUILD SETTINGS (first lines) ====="
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -showBuildSettings | head -30
       - name: Build IPA
         script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
     artifacts:
