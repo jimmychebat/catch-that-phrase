@@ -32,10 +32,12 @@ const DUO_MIN_TURNS = 6;
 const CLUTCH_WINDOW = 10; // seconds
 
 const GAME_TYPES = [
-  { id: "same", name: "Classic", desc: "One difficulty for everyone. The classic race against the clock." },
-  { id: "handicap", name: "Handicap", desc: "Each team plays its own difficulty. Level the playing field." },
-  { id: "highstakes", name: "High Stakes", desc: "Pick your difficulty every turn. Harder words = more points. Easy 1 · Medium 2 · Hard 3 · Advanced 5." },
+  { id: "same", name: "Classic", desc: "Teams of two, one difficulty for everyone. The classic race against the clock." },
+  { id: "handicap", name: "Handicap", desc: "Teams of two, each playing its own difficulty. Level the playing field." },
+  { id: "highstakes", name: "High Stakes", desc: "Teams of two. Pick your difficulty every turn — harder words are worth more points." },
+  { id: "squads", name: "Squads", desc: "Two big teams, 2–8 players each. One gives clues, the whole squad guesses, and the giver rotates every round." },
 ];
+const SQUAD_MAX = 8;
 
 /* ============================= PERSISTENCE ============================= */
 const USED_KEY = "ctp_used_v1";
@@ -89,6 +91,7 @@ const makeTeam = () => ({
   diff: "Medium",
   hsDiff: "Medium",
 });
+const makeSquad = (n) => ({ name: `Team ${n}`, players: [], firstGiver: 0, score: 0 });
 
 /* ============================= SOUND ============================= */
 function useSounds() {
@@ -213,8 +216,19 @@ export default function App() {
     DIFFICULTIES.includes(saved?.difficulty) ? saved.difficulty : "Medium"
   );
   const [diffMode, setDiffMode] = useState(
-    ["same", "handicap", "highstakes"].includes(saved?.diffMode) ? saved.diffMode : "same"
+    ["same", "handicap", "highstakes", "squads"].includes(saved?.diffMode) ? saved.diffMode : "same"
   );
+  const [squads, setSquads] = useState(() => {
+    if (saved?.squads?.length === 2) {
+      return saved.squads.map((s, i) => ({
+        ...makeSquad(i + 1),
+        name: typeof s.name === "string" && s.name.trim() ? s.name.slice(0, 16) : `Team ${i + 1}`,
+        players: Array.isArray(s.players) ? s.players.filter((p) => p && p.id && p.name).slice(0, SQUAD_MAX) : [],
+        firstGiver: Number.isInteger(s.firstGiver) ? s.firstGiver : 0,
+      }));
+    }
+    return [makeSquad(1), makeSquad(2)];
+  });
   const [tickOn, setTickOn] = useState(saved?.tickOn ?? true);
 
   /* ---------- game state ---------- */
@@ -251,16 +265,29 @@ export default function App() {
   const penPer = diffMode === "highstakes" ? (HS_PENALTY[activeDiff] || 1) : 1;
 
   const giverIdxOf = (team, r) => (team.firstGiver + (r - 1)) % 2;
-  const curTeam = teams[teamIdx];
-  const curGiver = curTeam?.players[giverIdxOf(curTeam, round)];
-  const curGuesser = curTeam?.players[1 - giverIdxOf(curTeam, round)];
+  /* Squads mode plays on the `squads` pair; every other mode on duo `teams`. */
+  const isSquads = diffMode === "squads";
+  const gameTeams = isSquads ? squads : teams;
+  const setGameTeams = isSquads ? setSquads : setTeams;
+  const labelOf = (t) => (isSquads ? (t.name || "Team") : teamLabel(t));
+  const giverOf = (team, r) => {
+    if (!team) return null;
+    if (!isSquads) return team.players[giverIdxOf(team, r)];
+    if (team.players.length === 0) return null;
+    return team.players[((team.firstGiver % team.players.length) + (r - 1)) % team.players.length];
+  };
+  const guesserOf = (team, r) => (isSquads ? null : team?.players[1 - giverIdxOf(team, r)]);
+  const curTeam = gameTeams[teamIdx];
+  const curGiver = giverOf(curTeam, round);
+  const curGuesser = guesserOf(curTeam, round);
 
   useEffect(() => {
     saveJSON(SETTINGS_KEY, {
       teams: teams.map((t) => ({ players: t.players, firstGiver: t.firstGiver, diff: t.diff, hsDiff: t.hsDiff })),
+      squads: squads.map((s) => ({ name: s.name, players: s.players, firstGiver: s.firstGiver })),
       totalRounds, turnSeconds, difficulty, diffMode, tickOn,
     });
-  }, [teams, totalRounds, turnSeconds, difficulty, diffMode, tickOn]);
+  }, [teams, squads, totalRounds, turnSeconds, difficulty, diffMode, tickOn]);
   useEffect(() => { saveUsed(usedPhrases); }, [usedPhrases]);
 
   const totalPhraseCount = CATEGORIES.reduce(
@@ -300,12 +327,15 @@ export default function App() {
     return pool[rand(pool.length)];
   }, []);
 
-  const canStart = teams.length >= 2 && teams.every((t) => t.players[0] && t.players[1]);
+  const canStart = isSquads
+    ? squads.every((s) => s.players.length >= 2)
+    : teams.length >= 2 && teams.every((t) => t.players[0] && t.players[1]);
 
   const beginGame = () => {
     if (!canStart) return;
     sounds.unlock();
     setTeams((t) => t.map((tm) => ({ ...tm, score: 0 })));
+    setSquads((s) => s.map((sq) => ({ ...sq, score: 0 })));
     setRound(1); setTeamIdx(0);
     setEditScores(false); setConfirmAction(null);
     gameRef.current = { players: {}, committed: false };
@@ -370,11 +400,11 @@ export default function App() {
 
   /* ---------- stats commit for one completed turn ---------- */
   const commitTurn = () => {
-    const team = teams[teamIdx];
-    if (!team || !team.players[0] || !team.players[1]) return;
-    const gIdx = giverIdxOf(team, round);
-    const giver = team.players[gIdx];
-    const guesser = team.players[1 - gIdx];
+    const team = gameTeams[teamIdx];
+    if (!team) return;
+    const giver = giverOf(team, round);
+    const guesser = guesserOf(team, round); // null in Squads — guessing credit is unattributable
+    if (!giver || (!isSquads && !guesser)) return;
     const rec = turnRecRef.current;
     const w = STD_WEIGHT[activeDiff] || 1;
     const wPoints = rec.correct * w - rec.penalized;
@@ -382,7 +412,7 @@ export default function App() {
     const today = new Date().toISOString().slice(0, 10);
 
     const g = gameRef.current;
-    [giver, guesser].forEach((p) => {
+    [giver, guesser].filter(Boolean).forEach((p) => {
       if (!g.players[p.id]) g.players[p.id] = { name: p.name, weightedPoints: 0, minutes: 0, corrects: 0 };
       g.players[p.id].weightedPoints += wPoints;
       g.players[p.id].minutes += minutes;
@@ -397,15 +427,16 @@ export default function App() {
         next.players[p.id].name = p.name;
         return next.players[p.id];
       };
+      const partnerName = guesser ? guesser.name : labelOf(team);
       const sg = touch(giver);
       if (sg) {
         sg.giverTurns += 1; sg.giverCorrects += rec.correct;
         sg.skips += rec.skips; sg.penaltyPoints += rec.penalized;
         sg.clutch += rec.clutch; sg.weightedPoints += wPoints; sg.minutes += minutes;
         if (!sg.bestTurn || rec.correct > sg.bestTurn.corrects)
-          sg.bestTurn = { corrects: rec.correct, category: roundCategory, difficulty: activeDiff, partner: guesser.name, role: "giver", date: today };
+          sg.bestTurn = { corrects: rec.correct, category: roundCategory, difficulty: activeDiff, partner: partnerName, role: "giver", date: today };
       }
-      const su = touch(guesser);
+      const su = guesser ? touch(guesser) : null;
       if (su) {
         su.guesserTurns += 1; su.guesserCorrects += rec.correct;
         su.skips += rec.skips; su.penaltyPoints += rec.penalized;
@@ -413,15 +444,15 @@ export default function App() {
         if (!su.bestTurn || rec.correct > su.bestTurn.corrects)
           su.bestTurn = { corrects: rec.correct, category: roundCategory, difficulty: activeDiff, partner: giver.name, role: "guesser", date: today };
       }
-      if (!giver.guest && !guesser.guest) {
+      if (guesser && !giver.guest && !guesser.guest) {
         const key = duoKeyOf(giver.id, guesser.id);
         if (!next.duos[key]) next.duos[key] = emptyDuoStats([giver.name, guesser.name].sort());
         const d = next.duos[key];
         d.turns += 1; d.minutes += minutes; d.weightedPoints += wPoints;
       }
-      const modeName = diffMode === "highstakes" ? "High Stakes" : diffMode === "handicap" ? "Handicap" : "Classic";
+      const modeName = isSquads ? "Squads" : diffMode === "highstakes" ? "High Stakes" : diffMode === "handicap" ? "Handicap" : "Classic";
       const stamp = {
-        giver: giver.name, guesser: guesser.name,
+        giver: giver.name, guesser: partnerName,
         category: roundCategory, difficulty: activeDiff, date: today, mode: modeName,
       };
       const rb = next.recordBook.bestTurn;
@@ -511,8 +542,8 @@ export default function App() {
   /* ---------- advance after turn ---------- */
   const advance = () => {
     setEditScores(false);
-    setTeams((prev) => prev.map((t, i) => (i === teamIdx ? { ...t, score: t.score + turnScore } : t)));
-    const lastTeam = teamIdx === teams.length - 1;
+    setGameTeams((prev) => prev.map((t, i) => (i === teamIdx ? { ...t, score: t.score + turnScore } : t)));
+    const lastTeam = teamIdx === gameTeams.length - 1;
     if (!lastTeam) {
       setTeamIdx(teamIdx + 1);
       setScreen("preturn");
@@ -534,14 +565,15 @@ export default function App() {
   useEffect(() => {
     if (screen !== "final" || gameRef.current.committed) return;
     gameRef.current.committed = true;
-    const banked = teams.map((t) => t.score);
+    const banked = gameTeams.map((t) => t.score);
     const top = Math.max(...banked);
     setStats((prev) => {
       const next = JSON.parse(JSON.stringify(prev));
-      teams.forEach((team, i) => {
-        if (!team.players[0] || !team.players[1]) return;
+      gameTeams.forEach((team, i) => {
+        const members = team.players.filter(Boolean);
+        if (members.length < 2) return;
         const win = banked[i] === top;
-        team.players.forEach((p) => {
+        members.forEach((p) => {
           if (p.guest) return;
           if (!next.players[p.id]) next.players[p.id] = emptyPlayerStats(p.name);
           const sp = next.players[p.id];
@@ -554,19 +586,19 @@ export default function App() {
             sp.currentStreak = 0;
           }
         });
-        if (!team.players.some((p) => p.guest)) {
-          const key = duoKeyOf(team.players[0].id, team.players[1].id);
-          if (!next.duos[key]) next.duos[key] = emptyDuoStats([team.players[0].name, team.players[1].name].sort());
+        if (!isSquads && !members.some((p) => p.guest)) {
+          const key = duoKeyOf(members[0].id, members[1].id);
+          if (!next.duos[key]) next.duos[key] = emptyDuoStats([members[0].name, members[1].name].sort());
           next.duos[key].gamesPlayed += 1;
           if (win) next.duos[key].gamesWon += 1;
         }
       });
       const rg = next.recordBook?.bestGameScore;
-      const winnersLabel = teams.filter((t, i) => banked[i] === top && t.players[0] && t.players[1]).map(teamLabel).join(" & ");
+      const winnersLabel = gameTeams.filter((t, i) => banked[i] === top && t.players.filter(Boolean).length >= 2).map(labelOf).join(" & ");
       if (winnersLabel && (!rg || top > rg.score)) {
         next.recordBook.bestGameScore = {
           score: top, team: winnersLabel,
-          mode: diffMode === "highstakes" ? "High Stakes" : diffMode === "handicap" ? "Handicap" : "Classic",
+          mode: isSquads ? "Squads" : diffMode === "highstakes" ? "High Stakes" : diffMode === "handicap" ? "Handicap" : "Classic",
           date: new Date().toISOString().slice(0, 10),
         };
       }
@@ -588,7 +620,7 @@ export default function App() {
   /* ---------- score editing (team score only; never touches stats) ---------- */
   const bumpScore = (i, delta) => {
     if (screen === "turnend" && i === teamIdx) setTurnScore((s) => s + delta);
-    else setTeams((prev) => prev.map((t, j) => (j === i ? { ...t, score: t.score + delta } : t)));
+    else setGameTeams((prev) => prev.map((t, j) => (j === i ? { ...t, score: t.score + delta } : t)));
   };
   const displayedScore = (t, i) => t.score + (screen === "turnend" && i === teamIdx ? turnScore : 0);
 
@@ -600,15 +632,27 @@ export default function App() {
     setRoster((r) => ({ players: [...r.players, p] }));
     return p;
   };
-  const usedPlayerIds = new Set(teams.flatMap((t) => t.players.filter(Boolean).map((p) => p.id)));
+  const usedPlayerIds = new Set(gameTeams.flatMap((t) => t.players.filter(Boolean).map((p) => p.id)));
   const assignPlayer = (ti, slot, p) => {
-    setTeams((prev) => prev.map((t, i) => {
-      if (i !== ti) return t;
-      const players = [...t.players]; players[slot] = p;
-      return { ...t, players };
-    }));
+    if (isSquads) {
+      setSquads((prev) => prev.map((s, i) =>
+        i === ti && s.players.length < SQUAD_MAX ? { ...s, players: [...s.players, p] } : s));
+    } else {
+      setTeams((prev) => prev.map((t, i) => {
+        if (i !== ti) return t;
+        const players = [...t.players]; players[slot] = p;
+        return { ...t, players };
+      }));
+    }
     setPicker(null); setNewName("");
   };
+  const removeSquadPlayer = (si, pi) =>
+    setSquads((prev) => prev.map((s, i) =>
+      i === si ? { ...s, players: s.players.filter((_, j) => j !== pi), firstGiver: 0 } : s));
+  const setSquadName = (si, name) =>
+    setSquads((prev) => prev.map((s, i) => (i === si ? { ...s, name: name.slice(0, 16) } : s)));
+  const setSquadFirstGiver = (si, idx) =>
+    setSquads((prev) => prev.map((s, i) => (i === si ? { ...s, firstGiver: idx } : s)));
   const setFirstGiver = (ti, idx) =>
     setTeams((prev) => prev.map((t, i) => (i === ti ? { ...t, firstGiver: idx } : t)));
   /* rename a roster player everywhere: roster, team slots, lifetime stats, duo labels, records */
@@ -618,6 +662,7 @@ export default function App() {
     if (!name || !old || name === old) { setEditingPlayer(null); return; }
     setRoster((r) => ({ players: r.players.map((p) => (p.id === id ? { ...p, name } : p)) }));
     setTeams((ts) => ts.map((t) => ({ ...t, players: t.players.map((p) => (p && p.id === id ? { ...p, name } : p)) })));
+    setSquads((ss) => ss.map((s) => ({ ...s, players: s.players.map((p) => (p.id === id ? { ...p, name } : p)) })));
     setStats((prev) => {
       const next = JSON.parse(JSON.stringify(prev));
       if (next.players[id]) next.players[id].name = name;
@@ -643,6 +688,7 @@ export default function App() {
   const removePlayer = (id) => {
     setRoster((r) => ({ players: r.players.filter((p) => p.id !== id) }));
     setTeams((ts) => ts.map((t) => ({ ...t, players: t.players.map((p) => (p && p.id === id ? null : p)) })));
+    setSquads((ss) => ss.map((s) => ({ ...s, players: s.players.filter((p) => p.id !== id), firstGiver: 0 })));
     setStats((prev) => {
       const next = JSON.parse(JSON.stringify(prev));
       delete next.players[id];
@@ -863,6 +909,12 @@ export default function App() {
     .new-input:focus { border-color: #A3E635; }
     .add-btn { background: #A3E635; border: none; color: #0A2540; border-radius: 12px; padding: 0 16px;
       font-weight: 900; font-size: 14px; cursor: pointer; font-family: inherit; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; background: rgba(243,250,255,0.08);
+      border: 1px solid rgba(243,250,255,0.16); border-radius: 999px; padding: 6px 8px 6px 13px;
+      font-size: 13.5px; font-weight: 700; color: #fff; }
+    .chip-x { background: rgba(243,250,255,0.12); border: none; color: #D8ECFA; width: 22px; height: 22px;
+      border-radius: 50%; font-size: 13px; cursor: pointer; line-height: 1; flex-shrink: 0; }
     .lb-tabs { display: flex; gap: 6px; width: 100%; max-width: 480px; margin-top: 16px; }
     .lb-tab { flex: 1; background: rgba(243,250,255,0.06); border: 1px solid rgba(243,250,255,0.12); color: #BFDDF2;
       border-radius: 12px; padding: 10px 4px; font-size: 11.5px; font-weight: 900; cursor: pointer; font-family: inherit; }
@@ -926,8 +978,8 @@ export default function App() {
   const ringColor = timerPct > 0.34 ? "#A3E635" : timeLeft > 10 ? "#FFC43D" : "#FF5D8F";
   const R = 100, C = 2 * Math.PI * R;
 
-  const effScores = teams.map((t, i) => displayedScore(t, i));
-  const sortedTeams = teams.map((t, i) => ({ ...t, i, eff: effScores[i] })).sort((a, b) => b.eff - a.eff);
+  const effScores = gameTeams.map((t, i) => displayedScore(t, i));
+  const sortedTeams = gameTeams.map((t, i) => ({ ...t, i, eff: effScores[i] })).sort((a, b) => b.eff - a.eff);
   const topScore = sortedTeams[0]?.eff ?? 0;
   const winners = sortedTeams.filter((t) => t.eff === topScore);
 
@@ -947,10 +999,10 @@ export default function App() {
           {editScores ? "✓ Done" : "✏️ Edit"}
         </button>
       </div>
-      {teams.map((t, i) => (
+      {gameTeams.map((t, i) => (
         <div className="score-row" key={i}>
           <span className="name">
-            {teamLabel(t)}{showMic && i === teamIdx ? "  🎤" : ""}
+            {labelOf(t)}{showMic && i === teamIdx ? "  🎤" : ""}
             {showDiffs && diffMode === "handicap" && <span className={`mini-diff d-${t.diff}`}>{t.diff.toUpperCase()}</span>}
           </span>
           {editScores ? (
@@ -1040,7 +1092,7 @@ export default function App() {
               ))}
               <button className="pick-item"
                 onClick={() => {
-                  const guestCount = teams.flatMap((t) => t.players).filter((p) => p && p.guest).length;
+                  const guestCount = gameTeams.flatMap((t) => t.players).filter((p) => p && p.guest).length;
                   const name = (newName.trim() || `Guest ${guestCount + 1}`).slice(0, 18);
                   assignPlayer(picker.teamIdx, picker.slot, { id: newId("g"), name, guest: true });
                 }}>
@@ -1100,7 +1152,7 @@ export default function App() {
           <button className="big-btn" onClick={() => setScreen("type")}>START GAME</button>
           {canStart && (
             <button className="secondary-btn" onClick={beginGame}>
-              ⚡ RUN IT BACK — {teams.map((t) => teamLabel(t)).join(" vs ")}
+              ⚡ RUN IT BACK — {gameTeams.map((t) => labelOf(t)).join(" vs ")}
             </button>
           )}
           <button className="secondary-btn" onClick={() => { setLbTab("players"); setScreen("leaderboard"); }}>🏆 LEADERBOARDS</button>
@@ -1293,10 +1345,10 @@ export default function App() {
         <>
           <div className="wiz-head">
             <button className="back-btn" onClick={() => setScreen("type")} aria-label="Back to game type">←</button>
-            <div className="wiz-title">Build your teams</div>
+            <div className="wiz-title">{isSquads ? "Build your squads" : "Build your teams"}</div>
           </div>
 
-          {diffMode === "same" && (
+          {(diffMode === "same" || isSquads) && (
             <div className="panel">
               <div className="label">Difficulty — one level for everyone</div>
               <div className="diff-grid">
@@ -1314,6 +1366,37 @@ export default function App() {
             </div>
           )}
 
+          {isSquads && (
+            <div className="panel">
+              <div className="label">Two squads — 2 to {SQUAD_MAX} players each</div>
+              {squads.map((s, i) => (
+                <div className="team-block" key={i}>
+                  <input className="team-input" value={s.name} maxLength={16} aria-label={`Squad ${i + 1} name`}
+                    onChange={(e) => setSquadName(i, e.target.value)}
+                    style={{ marginBottom: 10, width: "100%" }} />
+                  <div className="chip-wrap">
+                    {s.players.map((p, pi) => (
+                      <span className="chip" key={p.id}>
+                        {p.name}{p.guest && <span className="guest-tag">GUEST</span>}
+                        <button className="chip-x" onClick={() => removeSquadPlayer(i, pi)}
+                          aria-label={`Remove ${p.name} from squad`}>×</button>
+                      </span>
+                    ))}
+                    {s.players.length === 0 && <span className="small-note" style={{ margin: 0 }}>No players yet.</span>}
+                  </div>
+                  {s.players.length < SQUAD_MAX && (
+                    <button className="ghost-btn" style={{ marginTop: 10 }}
+                      onClick={() => { setPicker({ teamIdx: i, slot: 0 }); setNewName(""); }}>+ Add player</button>
+                  )}
+                </div>
+              ))}
+              <div className="small-note" style={{ marginTop: 4 }}>
+                One player gives clues, the whole squad shouts guesses, and the giver rotates every round. Uneven squads are fine.
+              </div>
+            </div>
+          )}
+
+          {!isSquads && (
           <div className="panel">
             <div className="label">Teams — 2 players each</div>
             {teams.map((t, i) => (
@@ -1348,9 +1431,10 @@ export default function App() {
               <button className="ghost-btn" onClick={addTeam}>+ Add team</button>
             )}
           </div>
+          )}
 
           <button className="big-btn" onClick={() => setScreen("gamesettings")} disabled={!canStart}>NEXT</button>
-          {!canStart && <div className="small-note warn-note">Every team needs 2 players to continue.</div>}
+          {!canStart && <div className="small-note warn-note">{isSquads ? "Each squad needs at least 2 players to continue." : "Every team needs 2 players to continue."}</div>}
           <StepDots step={1} />
         </>
       )}
@@ -1373,8 +1457,11 @@ export default function App() {
               </div>
               <button className="stepper" onClick={() => setTotalRounds((r) => Math.min(10, r + 1))} aria-label="More rounds">+</button>
             </div>
-            {totalRounds % 2 === 1 && (
+            {totalRounds % 2 === 1 && !isSquads && (
               <div className="small-note warn-note">Heads up: with an odd round count, one player gives clues more often than their teammate. An even number keeps roles balanced.</div>
+            )}
+            {isSquads && (
+              <div className="small-note">Squads: the giver rotates through each squad, so everyone gets turns as the game goes on.</div>
             )}
           </div>
 
@@ -1564,7 +1651,7 @@ export default function App() {
         <>
           <div style={{ marginTop: 24, textAlign: "center" }}>
             <div className="eyebrow">Round {round} of {totalRounds} · Up next</div>
-            <div className="up-next">{teamLabel(curTeam)}</div>
+            <div className="up-next">{labelOf(curTeam)}</div>
             <div style={{ marginTop: 14 }}>
               <span className="cat-chip">{roundCategory}</span>
               {diffMode !== "highstakes" && <span className="diff-chip">{activeDiff}</span>}
@@ -1572,19 +1659,20 @@ export default function App() {
             {round === 1 ? (
               <div style={{ maxWidth: 380, margin: "0 auto" }}>
                 <div className="role-line" style={{ marginTop: 18 }}>Who's giving clues first?</div>
-                <div className="giver-pick">
-                  {[0, 1].map((idx) => (
+                <div className="giver-pick" style={isSquads ? { flexWrap: "wrap" } : undefined}>
+                  {curTeam.players.map((p, idx) => p && (
                     <button key={idx} className={"giver-btn" + (curTeam.firstGiver === idx ? " sel" : "")}
-                      onClick={() => setFirstGiver(teamIdx, idx)}>
-                      {curTeam.firstGiver === idx ? "🎤 " : ""}{curTeam.players[idx].name}
+                      style={isSquads ? { flex: "1 1 40%" } : undefined}
+                      onClick={() => (isSquads ? setSquadFirstGiver(teamIdx, idx) : setFirstGiver(teamIdx, idx))}>
+                      {curTeam.firstGiver === idx ? "🎤 " : ""}{p.name}
                     </button>
                   ))}
                 </div>
-                <div className="small-note">Roles swap automatically every round.</div>
+                <div className="small-note">{isSquads ? "The giver rotates through the squad every round." : "Roles swap automatically every round."}</div>
               </div>
             ) : (
               <div className="role-line">
-                🎤 {curGiver?.name} gives <span className="vs">·</span> 👂 {curGuesser?.name} guesses
+                🎤 {curGiver?.name} gives <span className="vs">·</span> 👂 {curGuesser ? `${curGuesser.name} guesses` : "the whole squad guesses"}
               </div>
             )}
           </div>
@@ -1632,7 +1720,7 @@ export default function App() {
       {/* ================= COUNTDOWN ================= */}
       {screen === "countdown" && (
         <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "70vh" }}>
-          <div className="eyebrow">{curGiver?.name} gives · {curGuesser?.name} guesses</div>
+          <div className="eyebrow">{curGiver?.name} gives · {curGuesser ? `${curGuesser.name} guesses` : "the squad guesses"}</div>
           <div className="countdown-big" key={count}>{count === 0 ? "GO!" : count}</div>
         </div>
       )}
@@ -1641,7 +1729,7 @@ export default function App() {
       {screen === "play" && curTeam && (
         <>
           <div className="hud-names">
-            <span className="who">🎤 {curGiver?.name} → {curGuesser?.name}</span>
+            <span className="who">🎤 {curGiver?.name} → {curGuesser ? curGuesser.name : "everyone"}</span>
             <span className="meta">R{round}/{totalRounds} · {activeDiff}</span>
           </div>
           <div className="score-banner">
@@ -1683,7 +1771,7 @@ export default function App() {
         <>
           <div style={{ marginTop: 30, textAlign: "center" }}>
             <div className="eyebrow">Time's up!</div>
-            <div className="up-next">{teamLabel(curTeam)}</div>
+            <div className="up-next">{labelOf(curTeam)}</div>
             <div style={{ fontFamily: "'Bungee'", fontSize: 60, color: turnScore >= 0 ? "#A3E635" : "#FF5D8F", marginTop: 8 }}>
               {turnScore > 0 ? "+" : ""}{turnScore}
             </div>
@@ -1691,13 +1779,13 @@ export default function App() {
               {turnCounts.correct} correct · {turnCounts.skips} skip{turnCounts.skips === 1 ? "" : "s"}{turnCounts.skips > 0 ? " (first one free)" : ""}
               {diffMode === "highstakes" ? ` · ${activeDiff} (+${ptsPer}/correct)` : ""}
             </div>
-            <div className="small-note" style={{ marginTop: 2 }}>🎤 {curGiver?.name} → 👂 {curGuesser?.name}</div>
+            <div className="small-note" style={{ marginTop: 2 }}>🎤 {curGiver?.name} → 👂 {curGuesser ? curGuesser.name : labelOf(curTeam)}</div>
           </div>
 
           <Scoreboard label="Scoreboard (after this turn)" showDiffs />
 
           <button className="big-btn" onClick={advance}>
-            {teamIdx < teams.length - 1 ? `NEXT UP: ${teamLabel(teams[teamIdx + 1]).toUpperCase()}` : round < totalRounds ? `START ROUND ${round + 1}` : "FINAL RESULTS"}
+            {teamIdx < gameTeams.length - 1 ? `NEXT UP: ${labelOf(gameTeams[teamIdx + 1]).toUpperCase()}` : round < totalRounds ? `START ROUND ${round + 1}` : "FINAL RESULTS"}
           </button>
           <GameFooter />
         </>
@@ -1715,7 +1803,7 @@ export default function App() {
           ))}
           <div style={{ marginTop: 40, textAlign: "center" }}>
             <div className="eyebrow">{winners.length > 1 ? "It's a tie!" : "Champions"}</div>
-            <div className="winner-name">{winners.map((w) => teamLabel(w)).join(" & ")}</div>
+            <div className="winner-name">{winners.map((w) => labelOf(w)).join(" & ")}</div>
           </div>
 
           {mvp && (
