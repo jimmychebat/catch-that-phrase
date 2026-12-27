@@ -1,11 +1,11 @@
 # Codemagic CI config — builds the iOS app in the cloud (no Mac needed)
 # and uploads it to TestFlight / App Store Connect.
 #
-# One-time setup in the Codemagic web UI (see the guide Claude sent you):
-#   1. Connect this GitHub repo as an application.
-#   2. Teams > Integrations > App Store Connect: add an API key and name it
-#      exactly:  FumbleMumble-ASC
-#   3. Start a build with the "ios-release" workflow.
+# Requires:
+#   1. App Store Connect API key added in Codemagic, named: FumbleMumble-ASC
+#   2. A secret environment variable CERTIFICATE_PRIVATE_KEY in the
+#      variable group "signing" (an RSA private key; Codemagic uses it to
+#      create the Apple Distribution certificate on the first build).
 workflows:
   ios-release:
     name: Fumble Mumble iOS (TestFlight)
@@ -14,12 +14,13 @@ workflows:
     integrations:
       app_store_connect: FumbleMumble-ASC
     environment:
+      groups:
+        - signing
+      vars:
+        BUNDLE_ID: com.fumblemumble.app
       node: 22.14.0
       xcode: latest
       cocoapods: default
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.fumblemumble.app
     scripts:
       - name: Install dependencies
         script: npm ci
@@ -31,6 +32,12 @@ workflows:
         script: |
           cd ios/App
           agvtool new-version -all $BUILD_NUMBER
+      - name: Initialize keychain
+        script: keychain initialize
+      - name: Fetch or create signing files
+        script: app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+      - name: Add certificates to keychain
+        script: keychain add-certificates
       - name: Apply signing profiles
         script: xcode-project use-profiles
       - name: Build IPA
